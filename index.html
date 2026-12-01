@@ -348,7 +348,23 @@ p { margin: 0; }
 .price-table tbody tr { border-top: 1px solid var(--line); }
 .price-table tbody th { font-weight: 400; }
 .price-table td { font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
-.price-table td.quote { font-size: 17px; font-weight: 500; color: var(--text-2); letter-spacing: -0.01em; }
+.price-table td.quote { font-size: 17px; font-weight: 500; color: var(--text-2); letter-spacing: -0.01em; line-height: 1.2; }
+.price-table td + td, .price-table th + th { padding-left: 16px; }
+/* Schermi stretti (iPhone): "da concordare" va su due righe e il font scende un po' */
+@media (max-width: 560px) {
+  .price-table td.quote { font-size: 15px; }
+  .price-table td.quote .q { display: block; }
+  .price-table td { font-size: 22px; }
+}
+/* iPhone piccoli (SE, mini): righe e intestazioni su una riga sola */
+@media (max-width: 380px) {
+  .price-table th { white-space: nowrap; }
+  .price-table tbody th { font-size: 15px; }
+  .price-table thead th { font-size: 12px; }
+  .price-table td { font-size: 20px; }
+  .price-table td.quote { font-size: 14px; }
+  .price-table td + td, .price-table th + th { padding-left: 10px; }
+}
 .price-table tbody { transition: opacity 0.25s var(--ease); }
 .price-table.is-switching tbody { opacity: 0; }
 
@@ -896,7 +912,9 @@ const QUOTE_TEXT = "da concordare";
   /* ---------- Tabella prezzi ---------- */
   const tbody = $("#price-body");
   const table = $("#price-table");
-  const fmt = (v) => (v == null ? QUOTE_TEXT : v + " €");
+  // "da concordare" → una parola per <span>, così su mobile va a capo in modo pulito
+  const quoteHtml = QUOTE_TEXT.split(" ").map((w) => '<span class="q">' + esc(w) + "</span>").join(" ");
+  const fmt = (v) => (v == null ? quoteHtml : v + " €");
 
   function renderTable(key) {
     const list = PRICE_LISTS[key];
