@@ -435,6 +435,183 @@ p { margin: 0; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   14. LIQUID GLASS
+   Strato finale: trasforma superfici, navbar e controlli in
+   vetro traslucido. Tutti i valori sono nelle variabili --glass-*.
+   ========================================================= */
+:root {
+  --glass-bg: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.38) 100%);
+  --glass-bg-strong: linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.58) 100%);
+  --glass-border: rgba(255,255,255,0.75);
+  --glass-hi: rgba(255,255,255,0.95);       /* riflesso sul bordo superiore */
+  --glass-lo: rgba(255,255,255,0.30);       /* riflesso debole in basso */
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-tint-blue: rgba(0, 113, 227, 0.14);
+  /* macchie di colore dello sfondo */
+  --blob-1: rgba(0, 113, 227, 0.34);
+  --blob-2: rgba(244, 122, 32, 0.26);
+  --blob-3: rgba(52, 199, 89, 0.24);
+  --blob-4: rgba(175, 82, 222, 0.24);
+  --bg: #f4f5f8;
+  --track: rgba(29, 29, 31, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: linear-gradient(180deg, rgba(58,58,62,0.55) 0%, rgba(36,36,40,0.45) 100%);
+    --glass-bg-strong: linear-gradient(180deg, rgba(64,64,70,0.72) 0%, rgba(40,40,46,0.62) 100%);
+    --glass-border: rgba(255,255,255,0.14);
+    --glass-hi: rgba(255,255,255,0.22);
+    --glass-lo: rgba(255,255,255,0.05);
+    --glass-shadow: 0 10px 40px rgba(0,0,0,0.45);
+    --glass-tint-blue: rgba(41, 151, 255, 0.22);
+    --blob-1: rgba(10, 132, 255, 0.30);
+    --blob-2: rgba(255, 149, 0, 0.16);
+    --blob-3: rgba(48, 209, 88, 0.14);
+    --blob-4: rgba(191, 90, 242, 0.20);
+    --bg: #050507;
+    --track: rgba(255,255,255,0.12);
+  }
+}
+
+/* Sfondo: macchie di colore molto sfocate, fisse dietro al vetro */
+body { background: var(--bg); }
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 18%, var(--blob-1), transparent 70%),
+    radial-gradient(34vmax 34vmax at 88% 22%, var(--blob-2), transparent 70%),
+    radial-gradient(40vmax 40vmax at 78% 82%, var(--blob-3), transparent 70%),
+    radial-gradient(36vmax 36vmax at 18% 86%, var(--blob-4), transparent 70%);
+  filter: blur(40px);
+}
+.section--alt { background: transparent; }
+
+/* Ricetta vetro, condivisa */
+.card, .nav__inner, .chip, .segmented, .btn--ghost, .footer__inner, .dev-banner, .stock__bar, .bar {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.card {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), var(--glass-shadow);
+}
+.section--alt .card { background: var(--glass-bg); }
+/* riflesso morbido nella parte alta della card */
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 38%);
+  opacity: 0.7;
+}
+@media (prefers-color-scheme: dark) { .card::before { opacity: 0.18; } }
+.card > * { position: relative; }
+
+/* Navbar: capsula di vetro flottante */
+html { scroll-padding-top: 84px; }
+.nav {
+  background: transparent; border-bottom: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  padding: 12px 12px 0; pointer-events: none;
+}
+.nav__inner {
+  pointer-events: auto;
+  max-width: calc(var(--maxw) - 2 * var(--gutter) + 40px);
+  height: 52px; padding: 0 22px; border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+@media (max-width: 640px) { .nav__inner { padding: 0 18px; height: 48px; } }
+@media (max-width: 420px) { .nav__links .hide-xs { display: none; } }
+
+/* Bottoni */
+.btn--primary {
+  background: linear-gradient(180deg, #1a86f0 0%, #0071e3 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(0,0,0,0.12), 0 6px 18px rgba(0,113,227,0.30);
+}
+.btn--primary:hover { background: linear-gradient(180deg, #2a90f3 0%, #0077ed 100%); }
+.btn--ghost {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+.btn--ghost:hover { background: var(--glass-tint-blue); border-color: var(--glass-border); color: var(--accent-text); }
+
+/* Filtri a pillola */
+.chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 8px rgba(15,23,42,0.05);
+}
+.chip:hover { border-color: var(--glass-border); background: var(--glass-bg-strong); }
+.chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #1a86f0 0%, #0071e3 100%);
+  color: #fff; border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px rgba(0,113,227,0.28);
+}
+
+/* Segmented control di vetro */
+.segmented {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill); padding: 3px;
+  box-shadow: inset 0 1px 2px rgba(15,23,42,0.06), inset 0 1px 0 var(--glass-hi);
+}
+.segmented label { border-radius: var(--r-pill); }
+.segmented__thumb {
+  top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 2));
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 4px 12px rgba(15,23,42,0.12);
+}
+@media (prefers-color-scheme: dark) { .segmented__thumb { background: rgba(120,120,128,0.55); } }
+
+/* Barre: binario di vetro */
+.bar, .stock__bar { background: var(--track); box-shadow: inset 0 1px 2px rgba(15,23,42,0.08); }
+.bar__fill { background: linear-gradient(90deg, #4aa3ff, #0071e3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
+.stock__fill { box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+
+/* Badge un po' traslucidi */
+.badge { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
+
+/* Tabella: separatori più leggeri sul vetro */
+.price-table tbody tr { border-top-color: rgba(29,29,31,0.08); }
+@media (prefers-color-scheme: dark) { .price-table tbody tr { border-top-color: rgba(255,255,255,0.10); } }
+
+/* Foto stampante: ombra più morbida, come appoggiata */
+.machine__img img { filter: drop-shadow(0 40px 50px rgba(15,23,42,0.16)); }
+
+/* Footer: barra di vetro */
+.footer { background: transparent; border-top: 0; padding: var(--s-3) 0 var(--s-4); }
+.footer__inner {
+  padding: 16px 24px; border-radius: var(--r-pill);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+
+/* Banner placeholder di vetro scuro */
+.dev-banner { background: rgba(29,29,31,0.78); border: 1px solid rgba(255,255,255,0.14); }
+
+/* Fallback: browser senza backdrop-filter → vetro più opaco */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgba(255,255,255,0.92); --glass-bg-strong: rgba(255,255,255,0.96); }
+  @media (prefers-color-scheme: dark) { :root { --glass-bg: rgba(36,36,40,0.94); --glass-bg-strong: rgba(44,44,48,0.96); } }
+}
+/* Accessibilità: chi riduce la trasparenza vede superfici piene */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-bg: #ffffff; --glass-bg-strong: #ffffff; }
+  body::before { display: none; }
+  .card::before { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+  :root { --glass-bg: #1c1c1e; --glass-bg-strong: #2c2c2e; }
+}
 </style>
 </head>
 <body class="no-js">
@@ -452,7 +629,7 @@ p { margin: 0; }
       <li class="hide-sm"><a href="#ugelli">Ugelli</a></li>
       <li><a href="#materiali">Materiali</a></li>
       <li><a href="#prezzi">Prezzi</a></li>
-      <li><a href="#come-funziona">Come funziona</a></li>
+      <li class="hide-xs"><a href="#come-funziona">Come funziona</a></li>
     </ul>
   </nav>
 </header>
