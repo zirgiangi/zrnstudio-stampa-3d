@@ -743,6 +743,56 @@ html, body { overflow-x: clip; }
 /* iPhone piccoli: in navbar restano solo Prezzi e Chi sono */
 @media (max-width: 360px) { .nav__links .hide-xxs { display: none; } }
 
+/* =========================================================
+   16. NAVBAR: Home con pannello a comparsa (stile apple.com) + Contatto
+   ========================================================= */
+.nav__inner { position: relative; }
+.nav__links { overflow: visible; gap: clamp(18px, 3vw, 28px); }
+.nav__links a[aria-current="page"] { opacity: 1; color: var(--accent-text); }
+.nav__trigger { font-size: 13px; }
+.nav.is-open .nav__trigger { opacity: 1; color: var(--text); }
+
+.flyout {
+  position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 2;
+  border-radius: 28px; overflow: hidden;
+  background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 60px rgba(15, 23, 42, 0.16);
+  -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.99); transform-origin: top center;
+  transition: opacity 0.28s var(--ease), transform 0.36s var(--ease), visibility 0s linear 0.36s;
+  max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain;
+}
+.nav.is-open .flyout { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s var(--ease), transform 0.36s var(--ease), visibility 0s; }
+.flyout__inner { display: grid; gap: 28px 40px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); padding: 34px 44px 40px; }
+.flyout__title { font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--text-2); margin: 0 0 14px; line-height: 1.3; }
+.flyout ul { list-style: none; margin: 0; padding: 0; }
+.flyout__big li + li { margin-top: 6px; }
+.flyout__big a { display: inline-block; font-size: clamp(22px, 2.4vw, 26px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: var(--text); opacity: 1; padding: 2px 0; }
+.flyout__small li + li { margin-top: 10px; }
+.flyout__small a { display: inline-block; font-size: 13px; font-weight: 600; color: var(--text); opacity: 1; padding: 2px 0; }
+.flyout a:hover { color: var(--accent-text); text-decoration: none; }
+.flyout a[aria-current="true"] { color: var(--accent-text); }
+/* Le voci entrano una dopo l'altra, come su apple.com */
+.flyout li { opacity: 0; transform: translateY(-4px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.nav.is-open .flyout li { opacity: 1; transform: none; }
+.nav.is-open .flyout li:nth-child(2) { transition-delay: 0.03s; } .nav.is-open .flyout li:nth-child(3) { transition-delay: 0.06s; }
+.nav.is-open .flyout li:nth-child(4) { transition-delay: 0.09s; } .nav.is-open .flyout li:nth-child(5) { transition-delay: 0.12s; }
+.nav.is-open .flyout li:nth-child(6) { transition-delay: 0.15s; }
+@media (max-width: 760px) {
+  .flyout__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 26px 26px 30px; }
+  .flyout__col--main { grid-column: 1 / -1; }
+}
+/* Sfondo della pagina sfocato quando il pannello è aperto */
+.nav-scrim {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0;
+  background: rgba(20, 20, 24, 0.18);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  transition: opacity 0.3s var(--ease);
+}
+.menu-open .nav-scrim { opacity: 1; pointer-events: auto; }
+@media (prefers-color-scheme: dark) { .nav-scrim { background: rgba(0, 0, 0, 0.45); } }
+@media (prefers-reduced-motion: reduce) { .flyout, .flyout li, .nav-scrim { transition: none !important; transform: none !important; } }
+
 /* Fallback: browser senza backdrop-filter → vetro più opaco */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-bg: rgba(255,255,255,0.92); --glass-bg-strong: rgba(255,255,255,0.96); }
@@ -768,17 +818,47 @@ html, body { overflow-x: clip; }
 <!-- ============ NAVBAR ============ -->
 <header class="nav">
   <nav class="wrap nav__inner" aria-label="Principale">
-    <a class="nav__brand" href="#top" aria-label="ZRNSTUDIO, torna all'inizio"><svg class="logo logo--nav" viewBox="0 0 530 63" fill="currentColor" aria-hidden="true" focusable="false"><use href="#zrn-logo"/></svg></a>
+    <a class="nav__brand" href="#top" aria-label="ZRNSTUDIO, torna alla home"><svg class="logo logo--nav" viewBox="0 0 530 63" fill="currentColor" aria-hidden="true" focusable="false"><use href="#zrn-logo"/></svg></a>
     <ul class="nav__links">
-      <li class="hide-sm"><a href="#macchina">Macchina</a></li>
-      <li class="hide-sm"><a href="#ugelli">Ugelli</a></li>
-      <li class="hide-xxs"><a href="#materiali">Materiali</a></li>
-      <li><a href="#prezzi">Prezzi</a></li>
-      <li class="hide-xs"><a href="#come-funziona">Come funziona</a></li>
-      <li><a href="chi-sono.html">Chi sono</a></li>
+      <li class="nav__menu" id="nav-menu">
+        <a class="nav__trigger" href="#top" aria-haspopup="true" aria-expanded="false" aria-controls="nav-flyout">Home</a>
+        <!-- Pannello a comparsa (hover su desktop, tocco su mobile) -->
+        <div class="flyout" id="nav-flyout">
+          <div class="flyout__inner">
+            <div class="flyout__col flyout__col--main">
+              <h2 class="flyout__title">Esplora</h2>
+              <ul class="flyout__big">
+                <li><a href="#top">Panoramica</a></li>
+                <li><a href="#macchina">La macchina</a></li>
+                <li><a href="#ugelli">Gli ugelli</a></li>
+                <li><a href="#materiali">Materiali</a></li>
+                <li><a href="#prezzi">Prezzi</a></li>
+                <li><a href="#come-funziona">Come funziona</a></li>
+              </ul>
+            </div>
+            <div class="flyout__col">
+              <h2 class="flyout__title">Link rapidi</h2>
+              <ul class="flyout__small">
+                <li><a href="#stima">Stima dal tuo file</a></li>
+                <li><a href="#prezzi">Listino prezzi</a></li>
+                <li><a class="js-wa" href="#" data-wa-msg="Ciao Gian Gabriele! Ho visto il tuo sito e vorrei stampare una cosa.">Scrivimi su WhatsApp</a></li>
+              </ul>
+            </div>
+            <div class="flyout__col">
+              <h2 class="flyout__title">ZRNSTUDIO</h2>
+              <ul class="flyout__small">
+                <li><a href="chi-sono.html">Contatto</a></li>
+                <li><a href="https://www.instagram.com/zironidesign/" target="_blank" rel="noopener">Instagram</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><a class="nav__link" href="chi-sono.html">Contatto</a></li>
     </ul>
   </nav>
 </header>
+<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
 
 <main id="main">
 
@@ -2048,9 +2128,32 @@ const ESTIMATE = {
     revealEls.forEach((el) => io.observe(el));
   }
 
+  /* ---------- Navbar: pannello "Home" ---------- */
+  (function navFlyout() {
+    const nav = document.querySelector(".nav"), menu = document.getElementById("nav-menu");
+    if (!nav || !menu) return;
+    const trig = menu.querySelector(".nav__trigger"), fly = document.getElementById("nav-flyout"), scrim = document.getElementById("nav-scrim");
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let timer;
+    const isOpen = () => nav.classList.contains("is-open");
+    const open = () => { clearTimeout(timer); nav.classList.add("is-open"); document.documentElement.classList.add("menu-open"); trig.setAttribute("aria-expanded", "true"); };
+    const close = () => { clearTimeout(timer); nav.classList.remove("is-open"); document.documentElement.classList.remove("menu-open"); trig.setAttribute("aria-expanded", "false"); };
+    menu.addEventListener("mouseenter", () => { if (canHover.matches) { clearTimeout(timer); timer = setTimeout(open, 60); } });
+    menu.addEventListener("mouseleave", () => { if (canHover.matches) { clearTimeout(timer); timer = setTimeout(close, 200); } });
+    // Su touch il primo tocco apre il pannello; con il mouse "Home" porta alla home
+    trig.addEventListener("click", (e) => { if (!canHover.matches) { e.preventDefault(); isOpen() ? close() : open(); } else close(); });
+    trig.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(); setTimeout(() => { const f = fly.querySelector("a"); if (f) f.focus(); }, 40); } });
+    menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget)) close(); });
+    fly.addEventListener("focusin", open);
+    trig.addEventListener("focus", () => { if (trig.matches(":focus-visible")) open(); }); // da tastiera: Tab entra nel pannello
+    fly.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
+    scrim.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { close(); trig.focus(); } });
+  })();
+
   /* ---------- Link attivo nella navbar ---------- */
   const navLinks = $$(".nav__links a");
-  const sections = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+  const sections = navLinks.map((a) => { const href = a.getAttribute("href") || ""; return /^#[\w-]+$/.test(href) ? $(href) : null; }).filter(Boolean);
   if ("IntersectionObserver" in window) {
     const navIo = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
