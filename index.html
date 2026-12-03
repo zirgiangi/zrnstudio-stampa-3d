@@ -184,6 +184,17 @@ p { margin: 0; }
    ========================================================= */
 .hero { text-align: center; padding: clamp(80px, 14vw, 160px) 0 clamp(72px, 10vw, 120px); }
 .hero h1 { font-size: var(--h1); }
+.hero__me {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: var(--s-4); padding: 6px 16px 6px 6px; border-radius: 999px;
+  font-size: 15px; font-weight: 500; color: var(--text); background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  transition: transform 0.25s var(--ease);
+}
+.hero__me:hover { text-decoration: none; transform: scale(1.04); }
+.hero__me:active { transform: scale(0.97); }
+.hero__me img { width: 34px; height: 34px; object-fit: contain; }
+.hero__me svg { width: 14px; height: 14px; color: var(--accent-text); }
 .hero__sub { margin: var(--s-3) auto 0; max-width: 620px; font-size: var(--lead); color: var(--text-2); line-height: 1.3; }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin-top: var(--s-5); }
 
@@ -867,7 +878,7 @@ html, body { overflow-x: clip; }
     <div class="wrap reveal">
       <svg class="logo hero__mark" viewBox="0 0 530 63" fill="currentColor" role="img" aria-label="ZRNSTUDIO"><use href="#zrn-logo"/></svg>
       <h1 id="hero-title">Stampa 3D, fatta bene.</h1>
-      <p class="hero__sub">Mi mandi l'idea, ti dico materiale, tempi e prezzo. Poi la stampo.</p>
+      <p class="hero__sub">Ciao, sono Giangi di ZRNSTUDIO. Tu mi mandi l'idea, io ti dico materiale, tempi e prezzo. Poi la stampo e mi prendo i complimenti.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#prezzi">Vedi i prezzi</a>
         <a class="btn btn--ghost js-wa" href="#" data-wa-msg="Ciao! Vorrei un preventivo per una stampa 3D.">
@@ -875,6 +886,11 @@ html, body { overflow-x: clip; }
           Scrivimi su WhatsApp
         </a>
       </div>
+      <a class="hero__me" href="chi-sono.html">
+        <img src="data:image/webp;base64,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" alt="" width="75" height="96">
+        <span>Chi è 'sto Giangi?</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
     </div>
   </section>
 
