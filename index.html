@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZRNSTUDIO · Stampa 3D</title>
-<meta name="description" content="Stampa 3D con Bambu Lab A1: materiali, prezzi chiari e preventivo su WhatsApp.">
+<meta name="description" content="Stampa 3D con Bambu Lab A1: materiali, prezzi chiari e preventivo via email.">
 <!-- Tema automatico: il sito segue la modalità chiara/scura del sistema (prefers-color-scheme), senza interruttori -->
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
@@ -965,7 +965,7 @@ body::before { display: none !important; }
               <ul class="flyout__small">
                 <li><a href="#stima">Stima dal tuo file</a></li>
                 <li><a href="#prezzi">Listino prezzi</a></li>
-                <li><a class="js-wa" href="#" data-wa-msg="Ciao Gian Gabriele! Ho visto il tuo sito e vorrei stampare una cosa.">Scrivimi su WhatsApp</a></li>
+                <li><a class="js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao Gian Gabriele! Ho visto il tuo sito e vorrei stampare una cosa.">Scrivimi una email</a></li>
               </ul>
             </div>
             <div class="flyout__col">
@@ -994,9 +994,9 @@ body::before { display: none !important; }
       <p class="hero__sub">Ciao, sono <span class="giangi" tabindex="0">Giangi<a class="peek" href="chi-sono.html" aria-label="Ma chi sono? Vai al contatto"><span class="peek__face"><img src="data:image/webp;base64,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" alt="" width="100" height="128"></span><span class="peek__bubble">Ma chi sono?</span></a></span> di ZRNSTUDIO. Tu mi mandi l'idea, io ti dico materiale, tempi e prezzo. Poi la stampo e mi prendo i complimenti.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#prezzi">Vedi i prezzi</a>
-        <a class="btn btn--ghost js-wa" href="#" data-wa-msg="Ciao! Vorrei un preventivo per una stampa 3D.">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-          Scrivimi su WhatsApp
+        <a class="btn btn--ghost js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao! Vorrei un preventivo per una stampa 3D.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          Scrivimi una email
         </a>
       </div>
     </div>
@@ -1174,8 +1174,8 @@ body::before { display: none !important; }
             <div class="calc__price" id="calc-price" aria-live="polite" aria-labelledby="calc-label">20 €</div>
             <div class="calc__hint" id="calc-hint"></div>
           </div>
-          <a class="btn btn--primary js-wa" id="calc-wa" href="#" hidden data-wa-msg="">
-            Scrivimi su WhatsApp
+          <a class="btn btn--primary js-mail" id="calc-wa" href="mailto:zirgiangi@gmail.com" hidden data-mail-msg="">
+            Scrivimi una email
           </a>
         </div>
       </div>
@@ -1285,9 +1285,9 @@ body::before { display: none !important; }
               <div class="calc__price is-quote" id="est-price" aria-live="polite" aria-labelledby="est-price-label">—</div>
               <div class="calc__hint" id="est-hint">Carica un file per vedere la stima.</div>
             </div>
-            <a class="btn btn--primary js-wa" id="est-wa" href="#" hidden data-wa-msg="">Mandami il file su WhatsApp</a>
+            <a class="btn btn--primary js-mail" id="est-wa" href="mailto:zirgiangi@gmail.com" hidden data-mail-msg="">Mandamelo via email</a>
           </div>
-          <p class="est__disclaimer">Stima indicativa, calcolata dalla geometria del file. Il prezzo finale te lo confermo su WhatsApp dopo aver preparato la stampa in Bambu Studio.</p>
+          <p class="est__disclaimer">Stima indicativa, calcolata dalla geometria del file. Il prezzo finale te lo confermo via email dopo aver preparato la stampa in Bambu Studio.</p>
         </div>
       </div>
       </div>
@@ -1306,7 +1306,7 @@ body::before { display: none !important; }
         <li class="card step reveal">
           <!-- icona: messaggio con spunta -->
           <svg class="step__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h24a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H17l-7 6v-6H8a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3Z"/><path d="m14 17.5 4 4 8-8"/></svg>
-          <p>Ogni lavoro si conferma su WhatsApp prima di partire.</p>
+          <p>Ogni lavoro si conferma via email prima di partire.</p>
         </li>
         <li class="card step reveal">
           <!-- icona: euro nel cerchio -->
@@ -1332,9 +1332,9 @@ body::before { display: none !important; }
     <div class="wrap reveal">
       <h2 id="final-title">Hai un'idea?<br>Stampiamola.</h2>
       <p>Mandami un file, una foto o anche solo due righe. Ti rispondo io.</p>
-      <a class="btn btn--primary js-wa" href="#" data-wa-msg="Ciao! Ho un'idea da stampare in 3D.">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Scrivimi su WhatsApp
+      <a class="btn btn--primary js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao! Ho un'idea da stampare in 3D.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        Scrivimi una email
       </a>
     </div>
   </section>
@@ -1344,7 +1344,7 @@ body::before { display: none !important; }
 <footer class="footer">
   <div class="footer__wrap">
     <section class="footer__notes" aria-label="Note">
-      <p>* Le stime dal tuo file sono indicative: il prezzo vero te lo confermo su WhatsApp prima di accendere la&nbsp;stampante.</p>
+      <p>* Le stime dal tuo file sono indicative: il prezzo vero te lo confermo via email prima di accendere la&nbsp;stampante.</p>
       <ol>
         <li>Progettazione, finiture e spedizioni non sono incluse nel&nbsp;listino.</li>
         <li>Le scorte dei filamenti cambiano spesso: se un colore ti serve davvero, chiedimelo&nbsp;prima.</li>
@@ -1366,7 +1366,7 @@ body::before { display: none !important; }
       <div>
         <h3 class="footer__title">Contatti</h3>
         <ul>
-          <li><a href="https://wa.me/393338188793" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:zirgiangi@gmail.com">Email</a></li>
           <li><a href="https://www.instagram.com/zironidesign/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="chi-sono.html">Contatto</a></li>
         </ul>
@@ -1395,10 +1395,11 @@ body::before { display: none !important; }
    CONFIGURAZIONE — modifica qui
    ========================================================= */
 
-/* NUMERO WHATSAPP (+39 333 818 8793)
-   Formato: prefisso internazionale senza "+" né spazi.
-   Se il numero non è valido, in basso compare un avviso. */
-const WHATSAPP_NUMBER = "393338188793";
+/* EMAIL DI CONTATTO
+   Tutti i pulsanti "Scrivimi" aprono una email a questo indirizzo,
+   con oggetto e testo già compilati. */
+const CONTACT_EMAIL = "zirgiangi@gmail.com";
+const MAIL_SUBJECT = "Stampa 3D – richiesta dal sito";
 
 /* ---------------------------------------------------------
    MATERIALI
@@ -1542,27 +1543,12 @@ const ESTIMATE = {
   /* ---------- Anno nel footer ---------- */
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- WhatsApp ---------- */
-  const isPlaceholder = /X/i.test(WHATSAPP_NUMBER) || !/^\d{8,15}$/.test(WHATSAPP_NUMBER);
-  function waUrl(msg) {
-    return "https://wa.me/" + WHATSAPP_NUMBER + (msg ? "?text=" + encodeURIComponent(msg) : "");
+  /* ---------- Email ---------- */
+  function mailUrl(msg) {
+    return "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(MAIL_SUBJECT) + (msg ? "&body=" + encodeURIComponent(msg) : "");
   }
-  function setWa(a) {
-    a.href = waUrl(a.dataset.waMsg || "");
-    a.target = "_blank";
-    a.rel = "noopener";
-  }
-  $$(".js-wa").forEach(setWa);
-
-  if (isPlaceholder) {
-    console.warn("[ZRNSTUDIO] WHATSAPP_NUMBER non valido: controllalo in cima allo script.");
-    const b = document.createElement("div");
-    b.className = "dev-banner";
-    b.setAttribute("role", "status");
-    b.innerHTML = '<span><strong>Placeholder attivo:</strong> controlla <code>WHATSAPP_NUMBER</code> in cima allo script.</span><button type="button" aria-label="Chiudi avviso">×</button>';
-    b.querySelector("button").addEventListener("click", () => b.remove());
-    document.body.appendChild(b);
-  }
+  function setMail(a) { a.href = mailUrl(a.dataset.mailMsg || ""); }
+  $$(".js-mail").forEach(setMail);
 
   /* ---------- Segmented control (iOS) ---------- */
   function initSegmented(fs, onChange) {
@@ -1698,8 +1684,8 @@ const ESTIMATE = {
       priceEl.textContent = "Da concordare";
       priceEl.classList.add("is-quote");
       hintEl.textContent = "Sopra le 8 ore il prezzo lo decidiamo insieme.";
-      calcWa.dataset.waMsg = "Ciao! Ho una stampa di circa " + hLabel + " (listino " + list.label + ", ugello " + nozzle + " mm). Possiamo concordare il prezzo?";
-      setWa(calcWa);
+      calcWa.dataset.mailMsg = "Ciao! Ho una stampa di circa " + hLabel + " (listino " + list.label + ", ugello " + nozzle + " mm). Possiamo concordare il prezzo?";
+      setMail(calcWa);
       calcWa.hidden = false;
     } else {
       priceEl.textContent = price + " €";
@@ -1774,7 +1760,7 @@ const ESTIMATE = {
     async function loadFile(file) {
       const ext = (file.name.split(".").pop() || "").toLowerCase();
       if (!["stl", "3mf", "obj", "step", "stp"].includes(ext)) { setStatus("Formato non supportato: usa STL, 3MF, OBJ o STEP.", true); return; }
-      if (file.size > 200 * 1024 * 1024) { setStatus("Il file supera i 200 MB: mandamelo direttamente su WhatsApp.", true); return; }
+      if (file.size > 200 * 1024 * 1024) { setStatus("Il file supera i 200 MB: mandamelo direttamente via email.", true); return; }
       setStatus("Sto leggendo " + file.name + "…");
       await new Promise((r) => setTimeout(r, 30)); // lascia aggiornare la pagina
       try {
@@ -1794,7 +1780,7 @@ const ESTIMATE = {
       } catch (err) {
         console.error(err);
         if (err && err.code === "STEP_LIB") setStatus("Non riesco a scaricare il lettore STEP: controlla la connessione, oppure esporta il file in STL.", true);
-        else setStatus("Non riesco a leggere questo file. Prova a esportarlo di nuovo in STL, oppure mandamelo su WhatsApp.", true);
+        else setStatus("Non riesco a leggere questo file. Prova a esportarlo di nuovo in STL, oppure mandamelo via email.", true);
       }
     }
 
@@ -2282,10 +2268,10 @@ const ESTIMATE = {
           priceTxt = "circa " + mid.price + " €";
         }
       }
-      out.wa.dataset.waMsg = "Ciao! Vorrei stampare \"" + model.name + "\" (" + dimTxt + ", " + e.copies + (e.copies > 1 ? " copie" : " copia") + ", " + matSel.value +
+      out.wa.dataset.mailMsg = "Ciao! Vorrei stampare \"" + model.name + "\" (" + dimTxt + ", " + e.copies + (e.copies > 1 ? " copie" : " copia") + ", " + matSel.value +
         ", ugello " + nozzle + " mm, riempimento " + getInfill() + "%" + (suppIn.checked ? ", con supporti" : "") + "). " +
-        "La stima del sito dice ~" + fmtTime(e.hours) + " e ~" + nf(e.grams) + " g, listino " + list.label + ": " + priceTxt + ". Ti mando il file qui.";
-      setWa(out.wa);
+        "La stima del sito dice ~" + fmtTime(e.hours) + " e ~" + nf(e.grams) + " g, listino " + list.label + ": " + priceTxt + ".\n\nTi allego il file a questa email.";
+      setMail(out.wa);
       out.wa.hidden = false;
       canvas.setAttribute("aria-label", "Anteprima 3D di " + model.name + ", " + dimTxt);
     }
