@@ -856,6 +856,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 p, li, dd, dt, figcaption, small, label, .mat__note, .prow__note, .prow__value { text-wrap: pretty; }
 .mat__type, .mat__color { display: block; }
 .nw { white-space: nowrap; }
+.pricing__ask { display: block; margin-bottom: 4px; font-size: 1.15em; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
 </style>
 </head>
 <body class="no-js">
@@ -1351,7 +1352,7 @@ const FILTERS = ["Tutti", "PLA", "PLA+", "PETG", "PLA CF"];
 const PRICE_LISTS = {
   base: {
     label: "Base",
-    desc: "Materiale incluso, con i miei filamenti.",
+    desc: "Ti vanno bene i miei filamenti?", sub: "Questo è il listino, materiale incluso.",
     rows: [
       { label: "fino a 2 h", max: 2,    p04: 15,   p02: 15 },
       { label: "2–4 h",      max: 4,    p04: 20,   p02: 25 },
@@ -1362,7 +1363,7 @@ const PRICE_LISTS = {
   },
   extra: {
     label: "Extra",
-    desc: "Materiale escluso, filamenti forniti da te.",
+    desc: "Hai dei filamenti che ti avanzano?", sub: "Portameli: paghi solo la stampa, il materiale ce lo metti tu.",
     rows: [
       { label: "fino a 2 h", max: 2,    p04: 10,   p02: 10 },
       { label: "2–4 h",      max: 4,    p04: 15,   p02: 18 },
@@ -1539,8 +1540,9 @@ const ESTIMATE = {
 
   function renderTable(key) {
     const list = PRICE_LISTS[key];
-    $("#list-desc").textContent = list.desc;
-    $("#table-caption").textContent = "Listino " + list.label + ": " + list.desc;
+    const glue = (t) => esc(t).replace(/ (\S+)$/, "&nbsp;$1");   // niente vedove
+    $("#list-desc").innerHTML = '<span class="pricing__ask">' + glue(list.desc) + "</span>" + glue(list.sub);
+    $("#table-caption").textContent = "Listino " + list.label + ": " + list.desc + " " + list.sub;
     const html = list.rows.map((r) =>
       "<tr><th scope=\"row\">" + esc(r.label) + "</th>" +
       '<td class="' + (r.p04 == null ? "quote" : "") + '">' + fmt(r.p04) + "</td>" +
@@ -1946,7 +1948,7 @@ const ESTIMATE = {
       if (!model) return;
       const e = estimate();
       const nozzle = getNozzle(), list = PRICE_LISTS[getList()];
-      $("#est-list-desc").textContent = list.desc;
+      $("#est-list-desc").textContent = list.desc + " " + list.sub;
       const dimTxt = e.dims.map((d) => nf(d, d < 10 ? 1 : 0)).join(" × ") + " mm";
       out.dims.textContent = dimTxt;
       out.grams.textContent = "~" + nf(e.grams, e.grams < 10 ? 1 : 0) + " g";
