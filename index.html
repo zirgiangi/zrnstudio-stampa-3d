@@ -857,6 +857,71 @@ p, li, dd, dt, figcaption, small, label, .mat__note, .prow__note, .prow__value {
 .mat__type, .mat__color { display: block; }
 .nw { white-space: nowrap; }
 .pricing__ask { display: block; margin-bottom: 4px; font-size: 1.15em; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+
+/* =========================================================
+   17. NAVBAR E FOOTER COME SU APPLE.COM
+   ========================================================= */
+html { scroll-padding-top: 60px; }
+/* Barra sottile a tutta larghezza, traslucida, contenuto centrato a 1024 px */
+.nav {
+  padding: 0; pointer-events: auto; border-bottom: 0;
+  background: rgba(250, 250, 252, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.nav__inner {
+  position: static; max-width: 1024px; height: 44px; padding: 0 22px; margin: 0 auto;
+  border-radius: 0; background: transparent; border: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+@media (max-width: 640px) { .nav__inner { height: 48px; padding: 0 16px; } }
+.logo--nav { width: 92px; }
+.nav__links { gap: clamp(24px, 4vw, 40px); }
+.nav__links > li > a { font-size: 12px; font-weight: 400; letter-spacing: -0.01em; color: var(--text); opacity: 0.8; }
+.nav__links > li > a:hover, .nav.is-open .nav__trigger { opacity: 1; color: var(--text); }
+.nav__links > li > a[aria-current="page"], .nav__links > li > a[aria-current="true"] { color: var(--text); opacity: 1; }
+/* Pannello: si apre a tutta larghezza sotto la barra, come il menu di apple.com */
+.flyout {
+  left: 0; right: 0; top: 100%; border-radius: 0; border: 0;
+  background: rgba(250, 250, 252, 0.97); box-shadow: 0 30px 40px -30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-6px);
+}
+.flyout__inner { max-width: 1024px; margin: 0 auto; padding: 40px 22px 64px; }
+@media (max-width: 760px) { .flyout__inner { padding: 28px 22px 40px; } }
+
+/* Footer: testo piccolo grigio, note, colonne di link, riga legale */
+.footer { background: #f5f5f7; border-top: 0; padding: 0; color: #6e6e73; font-size: 12px; line-height: 1.33337; letter-spacing: -0.01em; }
+.footer__wrap { max-width: 1024px; margin: 0 auto; padding: 17px 22px 21px; }
+.footer a { color: #424245; }
+.footer a:hover { text-decoration: underline; color: #1d1d1f; }
+.footer__notes { padding: 17px 0 11px; border-bottom: 1px solid #d2d2d7; }
+.footer__notes p, .footer__notes li { margin: 0 0 0.8em; text-wrap: pretty; }
+.footer__notes ol { margin: 0 0 0.8em; padding-left: 1.6em; }
+.footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; padding: 20px 0 6px; max-width: 760px; }
+.footer__title { margin: 0 0 0.8em; font-size: 12px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.01em; }
+.footer__cols ul { list-style: none; margin: 0 0 24px; padding: 0; }
+.footer__cols li { margin: 0 0 0.8em; }
+.footer__cols li span { color: #6e6e73; }
+.footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 8px; border-top: 1px solid #d2d2d7; }
+.footer__legal p { margin: 0; }
+.footer__links { display: inline-flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.footer__links li { padding: 0 8px; border-left: 1px solid #d2d2d7; line-height: 1; }
+.footer__links li:first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 734px) {
+  .footer__wrap { padding: 17px 16px 21px; }
+  .footer__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer__legal { flex-direction: column; }
+}
+@media (prefers-color-scheme: dark) {
+  .nav { background: rgba(22, 22, 23, 0.8); }
+  .flyout { background: rgba(22, 22, 23, 0.97); }
+  .footer { background: #1d1d1f; color: #86868b; }
+  .footer a { color: #d2d2d7; }
+  .footer a:hover { color: #f5f5f7; }
+  .footer__title { color: #f5f5f7; }
+  .footer__notes, .footer__legal { border-color: #424245; }
+  .footer__links li { border-color: #424245; }
+  .footer__cols li span { color: #86868b; }
+}
 </style>
 </head>
 <body class="no-js">
@@ -1268,9 +1333,51 @@ p, li, dd, dt, figcaption, small, label, .mat__note, .prow__note, .prow__value {
 </main>
 
 <footer class="footer">
-  <div class="wrap footer__inner">
-    <svg class="logo logo--footer" viewBox="0 0 530 63" fill="currentColor" role="img" aria-label="ZRNSTUDIO"><use href="#zrn-logo"/></svg>
-    <span>© <span id="year"></span> ZRNSTUDIO · Stampa 3D</span>
+  <div class="footer__wrap">
+    <section class="footer__notes" aria-label="Note">
+      <p>* Le stime dal tuo file sono indicative: il prezzo vero te lo confermo su WhatsApp prima di accendere la&nbsp;stampante.</p>
+      <ol>
+        <li>Progettazione, finiture e spedizioni non sono incluse nel&nbsp;listino.</li>
+        <li>Le scorte dei filamenti cambiano spesso: se un colore ti serve davvero, chiedimelo&nbsp;prima.</li>
+      </ol>
+      <p>Il file che carichi per la stima resta sul tuo dispositivo e non viene inviato da nessuna&nbsp;parte.</p>
+    </section>
+    <nav class="footer__cols" aria-label="Mappa del sito">
+      <div>
+        <h3 class="footer__title">Stampa</h3>
+        <ul>
+          <li><a href="#macchina">La macchina</a></li>
+          <li><a href="#ugelli">Ugelli</a></li>
+          <li><a href="#materiali">Materiali</a></li>
+          <li><a href="#prezzi">Prezzi</a></li>
+          <li><a href="#stima">Stima dal tuo file</a></li>
+          <li><a href="#come-funziona">Come funziona</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Contatti</h3>
+        <ul>
+          <li><a href="https://wa.me/393338188793" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/zironidesign/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="chi-sono.html">Contatto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">ZRNSTUDIO</h3>
+        <ul>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><span>Pianoro, Bologna</span></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer__legal">
+      <p>Copyright © <span id="year">2026</span> ZRNSTUDIO di Gian Gabriele Zironi. Tutti i diritti riservati.</p>
+      <ul class="footer__links">
+        <li><a href="#prezzi">Prezzi</a></li>
+        <li><a href="chi-sono.html">Contatto</a></li>
+        <li><span>Italia</span></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
