@@ -848,8 +848,10 @@ html, body { overflow-x: clip; }
 }
 .prow { display: flex; align-items: center; gap: 14px; padding: 15px 22px; color: inherit; text-decoration: none; }
 .prow + .prow { border-top: 1px solid var(--line); margin: 0 22px; padding-left: 0; padding-right: 0; }
-a.prow, a.pcard { transition: opacity 0.2s var(--ease); }
-a.prow:hover, a.pcard:hover { text-decoration: none; opacity: 0.72; }
+a.prow, a.pcard { transition: transform 0.25s var(--ease); will-change: transform; }
+a.prow:hover, a.pcard:hover { text-decoration: none; transform: scale(1.03); }
+a.prow:active, a.pcard:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { a.prow, a.pcard { transition: none; } }
 .prow__text { flex: 1; min-width: 0; }
 .prow__label { display: block; font-size: 15px; font-weight: 600; color: var(--text); }
 .prow__value { display: block; margin-top: 2px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); overflow-wrap: anywhere; }
