@@ -190,9 +190,12 @@ p { margin: 0; }
 .giangi { position: relative; display: inline-block; color: var(--text); cursor: pointer; outline: none; }
 .peek { position: absolute; left: 50%; bottom: 82%; display: block; width: 0; height: 0; text-decoration: none; }
 .peek:hover { text-decoration: none; }
-.peek__face { position: absolute; left: -24px; bottom: 0; width: 48px; height: 56px; overflow: hidden; pointer-events: none; }
+.peek__face {
+  position: absolute; left: -24px; bottom: -6px; width: 48px; height: 62px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16px); mask-image: linear-gradient(to top, transparent 0, #000 16px);
+}
 .peek__face img {
-  position: absolute; left: 4px; bottom: -4px; width: 40px; height: auto;
+  position: absolute; left: 4px; bottom: 2px; width: 40px; height: auto;
   transform: translateY(110%);
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;          /* all'uscita torna giù dopo il fumetto */
 }
@@ -214,6 +217,7 @@ p { margin: 0; }
 .giangi:hover .peek__face img, .giangi:focus-within .peek__face img, .giangi.is-open .peek__face img {
   transform: translateY(0); transition: transform 0.75s cubic-bezier(0.3, 1.18, 0.4, 1) 0s;
 }
+.giangi:hover .peek__face, .giangi:focus-within .peek__face, .giangi.is-open .peek__face { pointer-events: auto; }
 .giangi:hover .peek__bubble, .giangi:focus-within .peek__bubble, .giangi.is-open .peek__bubble {
   transform: translate(0, 0) scale(1); opacity: 1; pointer-events: auto;
   transition: transform 0.7s cubic-bezier(0.3, 1.18, 0.4, 1) 0.2s, opacity 0.35s ease 0.2s, filter 0.2s ease;
@@ -2202,9 +2206,13 @@ const ESTIMATE = {
     addEventListener("resize", place, { passive: true });
     /* su touch non c'è hover: il primo tap su "Giangi" lo fa spuntare, un tap altrove lo nasconde */
     const g = peek.closest(".giangi");
+    const canHover = matchMedia("(hover: hover)").matches;
     g.addEventListener("click", (e) => {
-      if (!e.target.closest(".peek__bubble")) { e.preventDefault(); g.classList.toggle("is-open"); }
+      if (e.target.closest(".peek")) return;                 /* faccia e fumetto sono già un link */
+      if (!canHover && !g.classList.contains("is-open")) { g.classList.add("is-open"); return; }
+      location.href = "chi-sono.html";
     });
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter") location.href = "chi-sono.html"; });
     document.addEventListener("click", (e) => { if (!g.contains(e.target)) g.classList.remove("is-open"); });
   })();
 
