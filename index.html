@@ -214,11 +214,11 @@ p { margin: 0; }
 .peek--flip .peek__bubble { left: auto; right: 26px; transform-origin: 100% 100%; transform: translate(18px, 44px) scale(0.2); }
 .peek--flip .peek__bubble::before { left: auto; right: -5px; transform: scaleX(-1); }
 /* aperto: in hover, col focus da tastiera o col tap su touch */
-.giangi:hover .peek__face img, .giangi:focus-within .peek__face img, .giangi.is-open .peek__face img {
+.giangi:hover .peek__face img, .giangi:focus-visible .peek__face img, .giangi:has(.peek:focus-visible) .peek__face img, .giangi.is-open .peek__face img {
   transform: translateY(0); transition: transform 0.75s cubic-bezier(0.3, 1.18, 0.4, 1) 0s;
 }
-.giangi:hover .peek__face, .giangi:focus-within .peek__face, .giangi.is-open .peek__face { pointer-events: auto; }
-.giangi:hover .peek__bubble, .giangi:focus-within .peek__bubble, .giangi.is-open .peek__bubble {
+.giangi:hover .peek__face, .giangi:focus-visible .peek__face, .giangi:has(.peek:focus-visible) .peek__face, .giangi.is-open .peek__face { pointer-events: auto; }
+.giangi:hover .peek__bubble, .giangi:focus-visible .peek__bubble, .giangi:has(.peek:focus-visible) .peek__bubble, .giangi.is-open .peek__bubble {
   transform: translate(0, 0) scale(1); opacity: 1; pointer-events: auto;
   transition: transform 0.7s cubic-bezier(0.3, 1.18, 0.4, 1) 0.2s, opacity 0.35s ease 0.2s, filter 0.2s ease;
 }
@@ -2225,6 +2225,10 @@ const ESTIMATE = {
       location.href = "chi-sono.html";
     });
     g.addEventListener("keydown", (e) => { if (e.key === "Enter") location.href = "chi-sono.html"; });
+    /* tornando indietro (cache del browser) la faccia deve essere di nuovo nascosta */
+    const reset = () => { g.classList.remove("is-open"); if (g.contains(document.activeElement)) document.activeElement.blur(); };
+    addEventListener("pageshow", reset);
+    addEventListener("pagehide", reset);
     document.addEventListener("click", (e) => { if (!g.contains(e.target)) g.classList.remove("is-open"); });
   })();
 
