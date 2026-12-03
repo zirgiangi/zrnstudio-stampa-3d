@@ -2037,16 +2037,34 @@ const ESTIMATE = {
       };
       const cyl = (cx, cy, z0, z1, r, N = 64, cap = 3) => frustum(cx, cy, z0, z1, r, r, N, 0, cap);
       // Estrusione verticale di un poligono convesso (vertici in senso antiorario)
-      const extrude = (poly, z0, z1) => {
+      const extrude = (poly, z0, z1, cap = 3) => {
         const n = poly.length, B = poly.map(([x, y]) => [x, y, z0]), T = poly.map(([x, y]) => [x, y, z1]);
         for (let i = 0; i < n; i++) { const j = (i + 1) % n; tri(B[i], B[j], T[j]); tri(B[i], T[j], T[i]); }
-        for (let i = 1; i < n - 1; i++) { tri(T[0], T[i], T[i + 1]); tri(B[0], B[i + 1], B[i]); }
+        for (let i = 1; i < n - 1; i++) { if (cap & 2) tri(T[0], T[i], T[i + 1]); if (cap & 1) tri(B[0], B[i + 1], B[i]); }
       };
-      const box = (x0, y0, z0, x1, y1, z1) => extrude([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1);
+      const box = (x0, y0, z0, x1, y1, z1, cap = 3) => extrude([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z0, z1, cap);
+      // Contenitore cilindrico (o poligonale con N lati) con fondo di spessore B
+      const tube = (cx, cy, z0, H, R, r, B, N = 72) => {
+        const P = (rad, a, z) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a), z0 + z];
+        for (let i = 0; i < N; i++) {
+          const a0 = (i / N) * Math.PI * 2, a1 = ((i + 1) / N) * Math.PI * 2;
+          tri(P(R, a0, 0), P(R, a1, 0), P(R, a1, H)); tri(P(R, a0, 0), P(R, a1, H), P(R, a0, H));
+          tri(P(R, a0, H), P(R, a1, H), P(r, a1, H)); tri(P(R, a0, H), P(r, a1, H), P(r, a0, H));
+          tri(P(r, a1, B), P(r, a0, B), P(r, a0, H)); tri(P(r, a1, B), P(r, a0, H), P(r, a1, H));
+          tri(P(0, 0, B), P(r, a0, B), P(r, a1, B));
+          tri(P(0, 0, 0), P(R, a1, 0), P(R, a0, 0));
+        }
+      };
+      // Scatola aperta: fondo + quattro pareti
+      const hbox = (x0, y0, x1, y1, H, t) => {
+        box(x0, y0, 0, x1, y1, t);
+        box(x0, y0, t, x1, y0 + t, H, 2); box(x0, y1 - t, t, x1, y1, H, 2);
+        box(x0, y0 + t, t, x0 + t, y1 - t, H, 2); box(x1 - t, y0 + t, t, x1, y1 - t, H, 2);
+      };
       // Lastra verticale ruotata attorno all'asse Z (alette, pinne…)
-      const plate = (r0, r1, t, z0, z1, ang) => {
+      const plate = (r0, r1, t, z0, z1, ang, cap = 3) => {
         const c = Math.cos(ang), s = Math.sin(ang), R = ([x, y]) => [x * c - y * s, x * s + y * c];
-        extrude([[r0, -t / 2], [r1, -t / 2], [r1, t / 2], [r0, t / 2]].map(R), z0, z1);
+        extrude([[r0, -t / 2], [r1, -t / 2], [r1, t / 2], [r0, t / 2]].map(R), z0, z1, cap);
       };
       const sphere = (cx, cy, cz, r, S = 40) => {
         const V = (i, j) => { const th = (i / S) * Math.PI, ph = (j / S) * 2 * Math.PI; return [cx + r * Math.sin(th) * Math.cos(ph), cy + r * Math.sin(th) * Math.sin(ph), cz + r * Math.cos(th)]; };
@@ -2057,7 +2075,7 @@ const ESTIMATE = {
         for (let i = 0; i < U; i++) for (let j = 0; j < W; j++) { const a = V(i, j), b = V(i + 1, j), c = V(i + 1, j + 1), d = V(i, j + 1); tri(a, b, c); tri(a, c, d); }
       };
       const done = () => { const f = new Float32Array(out); out.length = 0; return f; };
-      return { frustum, cyl, extrude, box, plate, sphere, torus, done };
+      return { frustum, cyl, extrude, box, tube, hbox, plate, sphere, torus, done };
     })();
 
     const SAMPLES = [
@@ -2089,6 +2107,83 @@ const ESTIMATE = {
         make: () => { G.box(0, 0, 28, 50, 35, 32); [[5, 5], [45, 5], [45, 30], [5, 30]].forEach(([x, y]) => G.cyl(x, y, 0, 28, 2.5, 24)); return G.done(); } },
       { file: "colonna-greca-tascabile.stl", msg: "Colonna greca tascabile. Per dare un tono classico alla scrivania.",
         make: () => { G.box(-14, -14, 0, 14, 14, 5); G.frustum(0, 0, 5, 60, 9, 8, 16, 0, 0); G.box(-13, -13, 60, 13, 13, 66); return G.done(); } },
+
+      { file: "vaso-che-si-sente-importante.stl", msg: "Vaso da 20 cm. Per piante che vogliono sentirsi importanti.",
+        make: () => { G.tube(0, 0, 0, 200, 60, 57.5, 3, 128); return G.done(); } },
+      { file: "portachiavi-a-forma-di-niente.stl", msg: "Portachiavi a forma di niente in particolare. Le chiavi le perdi comunque.",
+        make: () => { G.box(0, 0, 0, 45, 28, 3); G.torus(-4, 14, 1.8, 6, 1.8, 48, 16); return G.done(); } },
+      { file: "sottobicchiere.stl", msg: "Sottobicchiere. Salva il tavolo, non la tua dignità.",
+        make: () => { G.cyl(0, 0, 0, 4, 45, 96); return G.done(); } },
+      { file: "dado-per-decisioni-importanti.stl", msg: "Dado da 6 cm. Per decisioni importanti, tipo cosa ordinare a cena.",
+        make: () => { G.box(0, 0, 0, 60, 60, 60); return G.done(); } },
+      { file: "fungo-da-mensola.stl", msg: "Fungo da mensola. Non commestibile, non raccoglierlo nel bosco.",
+        make: () => { G.cyl(0, 0, 0, 25, 7, 48, 1); G.frustum(0, 0, 25, 45, 25, 0, 64, 0, 1); return G.done(); } },
+      { file: "matita-che-non-scrive.stl", msg: "Matita gigante da 17 cm. Non scrive, ma fa la sua figura.",
+        make: () => { G.cyl(0, 0, 0, 150, 6, 6, 1); G.frustum(0, 0, 150, 170, 6, 0, 6, 0, 0); return G.done(); } },
+      { file: "supporto-telefono-da-comodino.stl", msg: "Supporto per telefono, stampato di lato come si deve. Così scorri i social senza nemmeno tenerlo in mano.",
+        make: () => { G.box(0, 0, 0, 80, 6, 70); G.extrude([[10, 6], [18, 6], [48, 70], [40, 70]], 0, 70); G.box(56, 6, 0, 62, 20, 70); return G.done(); } },
+      { file: "fischietto-silenzioso.stl", msg: "Fischietto silenzioso. Il preferito dei vicini.",
+        make: () => { G.cyl(0, 0, 0, 45, 7, 48, 1); G.box(-4, -6, 45, 4, 6, 60, 2); return G.done(); } },
+      { file: "scatola-per-il-nulla.stl", msg: "Scatola da 10 cm per conservare il nulla. Con stile, però.",
+        make: () => { G.hbox(0, 0, 100, 70, 50, 2.5); return G.done(); } },
+      { file: "ciotola-pesce-rosso-escluso.stl", msg: "Ciotola da 10 cm. Il pesce rosso non è incluso.",
+        make: () => { G.tube(0, 0, 0, 40, 50, 47, 3, 96); return G.done(); } },
+      { file: "piedistallo-per-sasso.stl", msg: "Piedistallo per il tuo sasso preferito. Il sasso lo porti tu.",
+        make: () => { G.box(-25, -25, 0, 25, 25, 8); G.cyl(0, 0, 8, 40, 15, 64, 0); G.box(-20, -20, 40, 20, 20, 45); return G.done(); } },
+      { file: "anello-senza-poteri.stl", msg: "Anello. Non dà poteri, non rende invisibili, giuriamo.",
+        make: () => { G.torus(0, 0, 2.2, 10, 2.2, 64, 20); return G.done(); } },
+      { file: "cono-stradale-da-scrivania.stl", msg: "Cono stradale da scrivania. Segnala lavori in corso sul tuo umore.",
+        make: () => { G.box(-16, -16, 0, 16, 16, 3); G.frustum(0, 0, 3, 55, 12, 2.5, 48, 0, 2); return G.done(); } },
+      { file: "clessidra-senza-sabbia.stl", msg: "Clessidra senza sabbia: il tempo si ferma, almeno in teoria.",
+        make: () => { G.cyl(0, 0, 0, 4, 22); G.frustum(0, 0, 4, 40, 20, 2, 64, 0, 0); G.frustum(0, 0, 40, 76, 2, 20, 64, 0, 0); G.cyl(0, 0, 76, 80, 22); return G.done(); } },
+      { file: "torre-di-cubi.stl", msg: "Torre di cubi. Più stabile di qualsiasi partita a Jenga.",
+        make: () => { G.box(-20, -20, 0, 20, 20, 20, 1); G.box(-15, -15, 20, 15, 15, 35, 0); G.box(-10, -10, 35, 10, 10, 45, 0); G.box(-5, -5, 45, 5, 5, 50, 2); return G.done(); } },
+      { file: "portauovo.stl", msg: "Portauovo. L'uovo resta una tua responsabilità.",
+        make: () => { G.cyl(0, 0, 0, 4, 20); G.cyl(0, 0, 4, 14, 7, 48, 0); G.tube(0, 0, 14, 22, 22, 19.5, 2); return G.done(); } },
+      { file: "manubrio-per-formiche.stl", msg: "Manubrio per formiche palestrate. Gambe tutti i giorni, tutte e sei.",
+        make: () => { G.sphere(0, 0, 12, 12); G.cyl(0, 0, 20, 60, 4, 32, 0); G.sphere(0, 0, 68, 12); return G.done(); } },
+      { file: "faro-da-scrivania.stl", msg: "Faro da scrivania. Illumina solo la tua fantasia.",
+        make: () => { G.frustum(0, 0, 0, 70, 16, 11, 64, 0, 1); G.cyl(0, 0, 70, 74, 13); G.cyl(0, 0, 74, 86, 8, 48, 0); G.frustum(0, 0, 86, 100, 10, 0); return G.done(); } },
+      { file: "casetta-per-uccellini-pigri.stl", msg: "Casetta per uccellini pigri. Ascensore non incluso.",
+        make: () => { G.box(0, 0, 0, 40, 40, 35, 1); G.frustum(20, 20, 35, 55, 34, 0, 4, Math.PI / 4); return G.done(); } },
+      { file: "calice-per-elfi.stl", msg: "Calice per elfi. Brindisi minuscoli, sbronze minuscole.",
+        make: () => { G.cyl(0, 0, 0, 2.5, 12); G.cyl(0, 0, 2.5, 25, 2.5, 32, 0); G.frustum(0, 0, 25, 45, 3, 12, 64, 0, 2); return G.done(); } },
+      { file: "panchina-per-gnomi.stl", msg: "Panchina per gnomi da giardino stanchi.",
+        make: () => { G.box(0, 0, 15, 60, 20, 19); G.box(2, 2, 0, 8, 18, 15, 1); G.box(52, 2, 0, 58, 18, 15, 1); G.box(0, 17, 19, 60, 20, 35, 2); return G.done(); } },
+      { file: "obelisco-motivazionale.stl", msg: "Obelisco da ufficio. Motiva il team in modo molto, molto antico.",
+        make: () => { const k = Math.SQRT2; G.frustum(0, 0, 0, 90, 12 * k, 8 * k, 4, Math.PI / 4, 1); G.frustum(0, 0, 90, 102, 8 * k, 0, 4, Math.PI / 4, 0); return G.done(); } },
+      { file: "fermalibri.stl", msg: "Fermalibri. I libri, però, devi ancora leggerli.",
+        make: () => { G.box(0, 0, 0, 80, 60, 4); G.box(0, 0, 4, 80, 4, 100, 2); return G.done(); } },
+      { file: "lampadina-a-consumo-zero.stl", msg: "Lampadina che non si accende. Classe energetica A+++.",
+        make: () => { G.cyl(0, 0, 0, 20, 9, 48, 1); G.sphere(0, 0, 38, 20); return G.done(); } },
+      { file: "dente-di-qualcosa.stl", msg: "Dente di qualcosa. Meglio non chiedere di cosa.",
+        make: () => { G.frustum(0, 0, 0, 55, 22, 0, 3); return G.done(); } },
+      { file: "cactus-che-non-punge.stl", msg: "Cactus che non punge e non va annaffiato. Il pollice verde che non hai.",
+        make: () => { G.frustum(0, 0, 0, 25, 16, 20); G.cyl(0, 0, 25, 95, 9, 48, 0); G.box(8, -4, 50, 20, 4, 58); G.cyl(22, 0, 50, 78, 5, 32); G.box(-20, -4, 60, 0 - 8, 4, 68); G.cyl(-22, 0, 60, 85, 5, 32); return G.done(); } },
+      { file: "telecomando-finto.stl", msg: "Telecomando finto. Ottimo per vincere la lite su chi sceglie il film.",
+        make: () => { G.box(0, 0, 0, 50, 180, 18); for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) G.cyl(12 + i * 13, 110 + j * 15, 18, 20, 4, 24, 2); return G.done(); } },
+      { file: "sottovaso-per-un-vaso-futuro.stl", msg: "Sottovaso da 20 cm. Per un vaso che ancora non hai.",
+        make: () => { G.tube(0, 0, 0, 15, 100, 96, 4, 128); return G.done(); } },
+      { file: "bussola-che-indica-il-frigo.stl", msg: "Bussola che indica sempre il frigo. Ovunque tu sia.",
+        make: () => { G.cyl(0, 0, 0, 6, 30); G.plate(-22, 22, 4, 6, 9, 0.6, 2); G.cyl(0, 0, 6, 10, 3, 24, 2); return G.done(); } },
+      { file: "medaglia-di-partecipazione.stl", msg: "Medaglia di partecipazione. Te la sei meritata, più o meno.",
+        make: () => { G.cyl(0, 0, 0, 4, 25); G.torus(0, 28, 2, 5, 1.8, 40, 16); return G.done(); } },
+      { file: "scala-per-gatto-in-miniatura.stl", msg: "Scala per gatto in scala 1:10. Il gatto la ignorerà comunque.",
+        make: () => { for (let k = 0; k < 5; k++) G.box(0, k * 12, 0, 40, (k + 1) * 12, (k + 1) * 10); return G.done(); } },
+      { file: "porta-spazzolino.stl", msg: "Porta-spazzolino. Lo spazzolino lo cambi quando vuoi tu (cioè mai).",
+        make: () => { G.cyl(0, 0, 0, 4, 28); G.tube(0, 0, 0, 100, 18, 15, 3); return G.done(); } },
+      { file: "robot-che-non-fa-niente.stl", msg: "Robot che non fa niente. Molto rilassante da guardare.",
+        make: () => { G.box(-12, -6, 0, -3, 6, 20, 1); G.box(3, -6, 0, 12, 6, 20, 1); G.box(-15, -10, 20, 15, 10, 55); G.box(-21, -4, 30, -15, 4, 52); G.box(15, -4, 30, 21, 4, 52); G.box(-10, -8, 55, 10, 8, 72, 1); G.cyl(0, 0, 72, 80, 1.5, 16, 0); G.sphere(0, 0, 82, 3, 16); return G.done(); } },
+      { file: "ufo-da-mensola.stl", msg: "UFO da mensola. Gli alieni sono in ritardo, come sempre.",
+        make: () => { G.cyl(0, 0, 0, 8, 10, 48, 1); G.cyl(0, 0, 8, 14, 35, 96); G.torus(0, 0, 11, 30, 6, 96, 24); G.sphere(0, 0, 14, 15); return G.done(); } },
+      { file: "pila-di-monete-finte.stl", msg: "Pila di monete finte. Il risparmio più facile della tua vita.",
+        make: () => { for (let k = 0; k < 8; k++) G.cyl(k % 2 ? 0.8 : -0.6, k % 3 ? 0.5 : -0.4, k * 2.2, (k + 1) * 2.2, 12, 64, (k === 0 ? 1 : 0) | (k === 7 ? 2 : 0)); return G.done(); } },
+      { file: "portaoggetti-esagonale.stl", msg: "Portaoggetti esagonale da 14 cm. Le api approvano.",
+        make: () => { G.tube(0, 0, 0, 90, 70, 66, 3, 6); return G.done(); } },
+      { file: "cubo-con-autostima.stl", msg: "Cubo da 12 cm. Come quello di calibrazione, ma con più autostima.",
+        make: () => { G.box(0, 0, 0, 120, 120, 120); return G.done(); } },
+      { file: "alberello-fuori-stagione.stl", msg: "Alberello di Natale. Fuori stagione 11 mesi l'anno.",
+        make: () => { G.cyl(0, 0, 0, 12, 5, 32, 1); G.frustum(0, 0, 12, 45, 30, 8); G.frustum(0, 0, 38, 68, 24, 6); G.frustum(0, 0, 62, 95, 17, 0); G.sphere(0, 0, 97, 4, 16); return G.done(); } },
     ];
     let sampleOrder = [], lastSample = -1;
     function nextSample() {
