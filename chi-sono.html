@@ -922,6 +922,15 @@ html { scroll-padding-top: 60px; }
   .footer__links li { border-color: #424245; }
   .footer__cols li span { color: #86868b; }
 }
+
+/* =========================================================
+   18. SFONDO BIANCO PIENO (niente macchie colorate)
+   ========================================================= */
+:root { --bg: #ffffff; }
+body { background: #ffffff; }
+body::before { display: none !important; }
+.hero::before { display: none !important; }   /* via anche l'alone azzurro dietro al titolo */
+@media (prefers-color-scheme: dark) { :root { --bg: #000000; } body { background: #000000; } }
 </style>
 <style>
 /* =========================================================
