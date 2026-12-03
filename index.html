@@ -740,6 +740,9 @@ html, body { overflow-x: clip; }
 @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pricing__panel { animation: none; } }
 
+/* iPhone piccoli: in navbar restano solo Prezzi e Chi sono */
+@media (max-width: 360px) { .nav__links .hide-xxs { display: none; } }
+
 /* Fallback: browser senza backdrop-filter → vetro più opaco */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-bg: rgba(255,255,255,0.92); --glass-bg-strong: rgba(255,255,255,0.96); }
@@ -769,9 +772,10 @@ html, body { overflow-x: clip; }
     <ul class="nav__links">
       <li class="hide-sm"><a href="#macchina">Macchina</a></li>
       <li class="hide-sm"><a href="#ugelli">Ugelli</a></li>
-      <li><a href="#materiali">Materiali</a></li>
+      <li class="hide-xxs"><a href="#materiali">Materiali</a></li>
       <li><a href="#prezzi">Prezzi</a></li>
       <li class="hide-xs"><a href="#come-funziona">Come funziona</a></li>
+      <li><a href="chi-sono.html">Chi sono</a></li>
     </ul>
   </nav>
 </header>
