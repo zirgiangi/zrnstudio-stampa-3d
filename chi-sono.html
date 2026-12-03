@@ -185,49 +185,46 @@ p { margin: 0; }
 .hero { text-align: center; padding: clamp(80px, 14vw, 160px) 0 clamp(72px, 10vw, 120px); }
 .hero h1 { font-size: var(--h1); }
 .hero__sub { margin: var(--s-3) auto 0; max-width: 620px; font-size: var(--lead); color: var(--text-2); line-height: 1.3; }
-/* "Giangi" nel sottotitolo: la faccia spunta da dietro la parola e fa una domanda */
+/* "Giangi" nel sottotitolo: passandoci sopra la faccia spunta da dietro la parola e fa una domanda */
 .hero__sub { margin-top: 64px; }
-.giangi { position: relative; display: inline-block; color: var(--text); }
+.giangi { position: relative; display: inline-block; color: var(--text); cursor: pointer; outline: none; }
 .peek { position: absolute; left: 50%; bottom: 82%; display: block; width: 0; height: 0; text-decoration: none; }
 .peek:hover { text-decoration: none; }
 .peek__face {
-  position: absolute; left: -24px; bottom: 0; width: 48px; height: 56px; overflow: hidden;
+  position: absolute; left: -24px; bottom: -6px; width: 48px; height: 62px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16px); mask-image: linear-gradient(to top, transparent 0, #000 16px);
 }
 .peek__face img {
-  position: absolute; left: 4px; bottom: -4px; width: 40px; height: auto;
-  transform: translateY(110%); animation: peek-up 1.2s cubic-bezier(0.3, 1.18, 0.4, 1) 0.8s forwards;
+  position: absolute; left: 4px; bottom: 2px; width: 40px; height: auto;
+  transform: translateY(110%);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;          /* all'uscita torna giù dopo il fumetto */
 }
 .peek__bubble {
-  position: absolute; left: 26px; bottom: 34px; white-space: nowrap;
+  position: absolute; left: 26px; bottom: 34px; white-space: nowrap; pointer-events: none;
   padding: 7px 13px; border-radius: 18px; font-size: 15px; font-weight: 500; line-height: 1.2; letter-spacing: 0;
   color: #fff; background: var(--accent); box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
   transform-origin: 0% 100%; transform: translate(-18px, 44px) scale(0.2); opacity: 0;
-  animation: bubble-pop 0.9s cubic-bezier(0.3, 1.18, 0.4, 1) 2.2s forwards;
-  transition: filter 0.2s var(--ease);
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, filter 0.2s ease;
 }
 .peek__bubble::before {             /* codina del fumetto, stile iMessage */
   content: ""; position: absolute; left: -5px; bottom: 0; width: 16px; height: 14px;
   background: var(--accent); border-bottom-right-radius: 14px 12px;
   clip-path: polygon(0 100%, 100% 0, 100% 100%);
 }
-.peek:hover .peek__bubble { filter: brightness(1.1); }
-.peek:hover .peek__face img { animation: none; transform: translateY(0) rotate(-6deg); transition: transform 0.25s var(--ease); }
-.peek--flip .peek__bubble { left: auto; right: 26px; transform-origin: 100% 100%; animation-name: bubble-pop-flip; }
-@keyframes bubble-pop-flip {
-  0%   { transform: translate(18px, 44px) scale(0.2); opacity: 0; }
-  35%  { opacity: 1; }
-  100% { transform: translate(0, 0) scale(1); opacity: 1; }
-}
+.peek--flip .peek__bubble { left: auto; right: 26px; transform-origin: 100% 100%; transform: translate(18px, 44px) scale(0.2); }
 .peek--flip .peek__bubble::before { left: auto; right: -5px; transform: scaleX(-1); }
-@keyframes peek-up { to { transform: translateY(0); } }
-@keyframes bubble-pop {
-  0%   { transform: translate(-18px, 44px) scale(0.2); opacity: 0; }
-  35%  { opacity: 1; }
-  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+/* aperto: in hover, col focus da tastiera o col tap su touch */
+.giangi:hover .peek__face img, .giangi:focus-within .peek__face img, .giangi.is-open .peek__face img {
+  transform: translateY(0); transition: transform 0.75s cubic-bezier(0.3, 1.18, 0.4, 1) 0s;
 }
+.giangi:hover .peek__face, .giangi:focus-within .peek__face, .giangi.is-open .peek__face { pointer-events: auto; }
+.giangi:hover .peek__bubble, .giangi:focus-within .peek__bubble, .giangi.is-open .peek__bubble {
+  transform: translate(0, 0) scale(1); opacity: 1; pointer-events: auto;
+  transition: transform 0.7s cubic-bezier(0.3, 1.18, 0.4, 1) 0.2s, opacity 0.35s ease 0.2s, filter 0.2s ease;
+}
+.peek__bubble:hover { filter: brightness(1.1); }
 @media (prefers-reduced-motion: reduce) {
-  .peek__face img { animation: none; transform: none; }
-  .peek__bubble { animation: none; transform: none; opacity: 1; }
+  .peek__face img, .peek__bubble { transition-duration: 0.01s !important; }
 }
 .hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin-top: var(--s-5); }
 
@@ -851,6 +848,14 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
   :root { --glass-bg: #1c1c1e; --glass-bg-strong: #2c2c2e; }
 }
+
+/* =========================================================
+   TIPOGRAFIA: niente vedove (una parola sola sull'ultima riga)
+   ========================================================= */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, dt, figcaption, small, label, .mat__note, .prow__note, .prow__value { text-wrap: pretty; }
+.mat__type, .mat__color { display: block; }
+.nw { white-space: nowrap; }
 </style>
 <style>
 /* =========================================================
@@ -866,7 +871,7 @@ html, body { overflow-x: clip; }
 }
 .poster__name {
   font-family: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  font-size: clamp(34px, 8vw, 50px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.05; color: var(--text);
+  font-size: clamp(28px, 8.4vw, 50px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.05; color: var(--text);
 }
 .poster__role { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-2); }
 
@@ -1074,6 +1079,33 @@ a.prow .prow__value { color: var(--accent-text); }     /* i valori cliccabili so
     scrim.addEventListener("click", close);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { close(); trig.focus(); } });
   })();
+
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Niente vedove: ultime due parole sempre insieme ---------- */
+  function noWidows(root) {
+    const SEL = "p, li, dd, small, figcaption, .mat__note, .prow__note, .hero__sub, .section__lead";
+    (root || document).querySelectorAll(SEL).forEach((el) => {
+      if (el.dataset.nw || el.querySelector("p, li, ul, ol, div")) return;
+      el.dataset.nw = "1";
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = []; let n; while ((n = walker.nextNode())) if (n.data.trim()) nodes.push(n);
+      if (!nodes.length) return;
+      const words = el.textContent.trim().split(/\s+/);
+      if (words.length < 4) return;
+      const last = nodes[nodes.length - 1];
+      const m = last.data.match(/^([\s\S]*\S)\s+(\S{1,14}\s*)$/);
+      if (m) last.data = m[1] + "\u00a0" + m[2];
+      else if (/^\s*\S+\s*$/.test(last.data) && nodes.length > 1) {      /* ultima parola in un nodo a sé (es. dentro un link) */
+        const prev = nodes[nodes.length - 2]; prev.data = prev.data.replace(/\s+$/, "\u00a0");
+      }
+    });
+  }
+  noWidows();
+  new MutationObserver((list) => list.forEach((r) => r.addedNodes.forEach((nd) => nd.nodeType === 1 && noWidows(nd.parentNode || nd))))
+    .observe(document.body, { childList: true, subtree: true });
 
 })();
 </script>

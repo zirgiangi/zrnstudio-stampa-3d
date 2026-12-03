@@ -848,6 +848,14 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
   :root { --glass-bg: #1c1c1e; --glass-bg-strong: #2c2c2e; }
 }
+
+/* =========================================================
+   TIPOGRAFIA: niente vedove (una parola sola sull'ultima riga)
+   ========================================================= */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, dt, figcaption, small, label, .mat__note, .prow__note, .prow__value { text-wrap: pretty; }
+.mat__type, .mat__color { display: block; }
+.nw { white-space: nowrap; }
 </style>
 </head>
 <body class="no-js">
@@ -941,11 +949,11 @@ html, body { overflow-x: clip; }
           <dd class="spec__value">256 × 256 × 256<small>mm</small></dd>
         </div>
         <div class="spec">
-          <dt class="spec__label">Stampa veloce<span>con calibrazione automatica</span></dt>
+          <dt class="spec__label">Stampa veloce<span>con calibrazione&nbsp;automatica</span></dt>
           <dd class="spec__value">500<small>mm/s</small></dd>
         </div>
         <div class="spec">
-          <dt class="spec__label">Ugelli<span>0.4 e 0.2 mm</span></dt>
+          <dt class="spec__label">Ugelli<span>0.4 e 0.2&nbsp;mm</span></dt>
           <dd class="spec__value">2</dd>
         </div>
       </dl>
@@ -963,12 +971,12 @@ html, body { overflow-x: clip; }
 
       <div class="cards-2">
         <article class="card reveal" aria-labelledby="n04">
-          <h3 class="nozzle__size" id="n04">0.4 mm</h3>
+          <h3 class="nozzle__size" id="n04">0.4&nbsp;mm</h3>
           <p class="nozzle__type">Acciaio, standard</p>
           <p class="nozzle__text">Per la maggior parte dei lavori in PLA, PLA+ e PETG.</p>
         </article>
         <article class="card reveal" aria-labelledby="n02">
-          <h3 class="nozzle__size" id="n02">0.2 mm</h3>
+          <h3 class="nozzle__size" id="n02">0.2&nbsp;mm</h3>
           <p class="nozzle__type">Acciaio temprato, più fine</p>
           <p class="nozzle__text">Circa 4 volte più lento. È l'ugello usato per il PLA CF.</p>
         </article>
@@ -1071,16 +1079,16 @@ html, body { overflow-x: clip; }
             <div class="segmented" id="seg-calc-nozzle" style="--n:2">
               <span class="segmented__thumb" aria-hidden="true"></span>
               <input type="radio" name="cnozzle" id="c-04" value="0.4" checked>
-              <label for="c-04">0.4 mm</label>
+              <label for="c-04">0.4&nbsp;mm</label>
               <input type="radio" name="cnozzle" id="c-02" value="0.2">
-              <label for="c-02">0.2 mm</label>
+              <label for="c-02">0.2&nbsp;mm</label>
             </div>
           </fieldset>
           <div class="field field--full">
             <label for="c-hours">Ore stimate</label>
             <div class="hours">
               <input type="range" id="c-hours" min="0.5" max="12" step="0.5" value="3" aria-describedby="c-hours-out">
-              <output id="c-hours-out" for="c-hours">3 h</output>
+              <output id="c-hours-out" for="c-hours">3&nbsp;h</output>
             </div>
           </div>
         </form>
@@ -1134,9 +1142,9 @@ html, body { overflow-x: clip; }
               <div class="segmented segmented--fill" id="est-seg-nozzle" style="--n:2">
                 <span class="segmented__thumb" aria-hidden="true"></span>
                 <input type="radio" name="enozzle" id="e-04" value="0.4" checked>
-                <label for="e-04">0.4 mm</label>
+                <label for="e-04">0.4&nbsp;mm</label>
                 <input type="radio" name="enozzle" id="e-02" value="0.2">
-                <label for="e-02">0.2 mm</label>
+                <label for="e-02">0.2&nbsp;mm</label>
               </div>
             </fieldset>
             <p class="est__note-inline field--full" id="est-mat-note" hidden></p>
@@ -1298,7 +1306,7 @@ const WHATSAPP_NUMBER = "393338188793";
    --------------------------------------------------------- */
 const MATERIALS = [
   // ---- eSUN ----
-  { type: "PLA",    name: "PLA Basic - Nero",      brand: "eSUN",      color: "#1d1d1f", note: "Bobina in cartone, 1 kg",
+  { type: "PLA",    name: "PLA Basic - Nero",      brand: "eSUN",      color: "#1d1d1f", note: "Bobina in cartone, 1 kg",
     stock: [{ s: "low",  pct: 10 }] },
   { type: "PLA",    name: "PLA Basic - Arancione", brand: "eSUN",      color: "#f47a20", note: "",
     stock: [{ s: "good", pct: 40 }] },
@@ -1307,7 +1315,7 @@ const MATERIALS = [
   { type: "PLA+",   name: "PLA+ - Bianco",         brand: "eSUN",      color: "#f2f2f2", light: true, note: "Due bobine",
     stock: [{ s: "sealed", pct: 100 }, { s: "low", pct: 10, label: "In esaurimento (in macchina)" }] },
   // ---- Geeetech ----
-  { type: "PETG",   name: "PETG - Trasparente",    brand: "Geeetech",  color: "clear",   note: "1 kg",
+  { type: "PETG",   name: "PETG - Trasparente",    brand: "Geeetech",  color: "clear",   note: "1 kg",
     stock: [{ s: "good", pct: 40 }] },
   // ---- Bambu Lab PLA CF ----
   { type: "PLA CF", name: "PLA CF - Royal Blue",   brand: "Bambu Lab", color: "#24399a", note: "",
@@ -1494,7 +1502,9 @@ const ESTIMATE = {
     return (
       '<li class="card mat reveal" data-type="' + esc(m.type) + '">' +
         '<span class="' + spoolClass + '" style="' + colorVar + '" role="img" aria-label="Colore bobina: ' + esc(m.name) + '"></span>' +
-        '<h3 class="mat__name">' + esc(m.name) + "</h3>" +
+        '<h3 class="mat__name">' + (m.name.includes(" - ")
+          ? '<span class="mat__type">' + esc(m.name.split(" - ")[0]) + ' -</span> <span class="mat__color">' + esc(m.name.split(" - ").slice(1).join(" - ")) + "</span>"
+          : esc(m.name)) + "</h3>" +
         '<span class="mat__brand">' + esc(m.brand) + "</span>" +
         (m.note ? '<span class="mat__note">' + esc(m.note) + "</span>" : "") +
         '<div class="stocks">' + stocks + "</div>" +
@@ -2215,6 +2225,30 @@ const ESTIMATE = {
     g.addEventListener("keydown", (e) => { if (e.key === "Enter") location.href = "chi-sono.html"; });
     document.addEventListener("click", (e) => { if (!g.contains(e.target)) g.classList.remove("is-open"); });
   })();
+
+
+  /* ---------- Niente vedove: ultime due parole sempre insieme ---------- */
+  function noWidows(root) {
+    const SEL = "p, li, dd, small, figcaption, .mat__note, .prow__note, .hero__sub, .section__lead";
+    (root || document).querySelectorAll(SEL).forEach((el) => {
+      if (el.dataset.nw || el.querySelector("p, li, ul, ol, div")) return;
+      el.dataset.nw = "1";
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = []; let n; while ((n = walker.nextNode())) if (n.data.trim()) nodes.push(n);
+      if (!nodes.length) return;
+      const words = el.textContent.trim().split(/\s+/);
+      if (words.length < 4) return;
+      const last = nodes[nodes.length - 1];
+      const m = last.data.match(/^([\s\S]*\S)\s+(\S{1,14}\s*)$/);
+      if (m) last.data = m[1] + "\u00a0" + m[2];
+      else if (/^\s*\S+\s*$/.test(last.data) && nodes.length > 1) {      /* ultima parola in un nodo a sé (es. dentro un link) */
+        const prev = nodes[nodes.length - 2]; prev.data = prev.data.replace(/\s+$/, "\u00a0");
+      }
+    });
+  }
+  noWidows();
+  new MutationObserver((list) => list.forEach((r) => r.addedNodes.forEach((nd) => nd.nodeType === 1 && noWidows(nd.parentNode || nd))))
+    .observe(document.body, { childList: true, subtree: true });
 
   /* ---------- Link attivo nella navbar ---------- */
   const navLinks = $$(".nav__links a");
