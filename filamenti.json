@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T16:00:00+01:00",
+  "filamenti": [
+    {
+      "id": "f-esun-pla-basic-nero",
+      "type": "PLA",
+      "name": "PLA Basic - Nero",
+      "brand": "eSUN",
+      "color": "#1d1d1f",
+      "note": "Bobina in cartone, 1 kg",
+      "stock": [
+        {
+          "s": "low",
+          "pct": 10
+        }
+      ],
+      "weight": 1000,
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-esun-pla-basic-arancione",
+      "type": "PLA",
+      "name": "PLA Basic - Arancione",
+      "brand": "eSUN",
+      "color": "#f47a20",
+      "note": "",
+      "stock": [
+        {
+          "s": "good",
+          "pct": 40
+        }
+      ],
+      "weight": 1000,
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-esun-pla-basic-blu",
+      "type": "PLA",
+      "name": "PLA Basic - Blu",
+      "brand": "eSUN",
+      "color": "#1f5fbf",
+      "note": "",
+      "stock": [
+        {
+          "s": "good",
+          "pct": 40
+        }
+      ],
+      "weight": 1000,
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-esun-pla-plus-bianco",
+      "type": "PLA+",
+      "name": "PLA+ - Bianco",
+      "brand": "eSUN",
+      "color": "#f2f2f2",
+      "light": true,
+      "note": "Due bobine",
+      "stock": [
+        {
+          "s": "sealed",
+          "pct": 100
+        },
+        {
+          "s": "low",
+          "pct": 10,
+          "label": "In esaurimento (in macchina)"
+        }
+      ],
+      "weight": 1000,
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-geeetech-petg-trasparente",
+      "type": "PETG",
+      "name": "PETG - Trasparente",
+      "brand": "Geeetech",
+      "color": "clear",
+      "note": "1 kg",
+      "stock": [
+        {
+          "s": "good",
+          "pct": 40
+        }
+      ],
+      "weight": 1000,
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-bambu-pla-cf-royal-blue",
+      "type": "PLA CF",
+      "name": "PLA CF - Royal Blue",
+      "brand": "Bambu Lab",
+      "color": "#24399a",
+      "note": "",
+      "stock": [
+        {
+          "s": "half",
+          "pct": 50
+        }
+      ],
+      "weight": 1000,
+      "catalogRef": "bambu-lab/pla-cf/14601",
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-bambu-pla-cf-black",
+      "type": "PLA CF",
+      "name": "PLA CF - Black",
+      "brand": "Bambu Lab",
+      "color": "#222224",
+      "note": "",
+      "stock": [
+        {
+          "s": "low",
+          "pct": 10
+        }
+      ],
+      "weight": 1000,
+      "catalogRef": "bambu-lab/pla-cf/14100",
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-bambu-pla-cf-matcha-green",
+      "type": "PLA CF",
+      "name": "PLA CF - Matcha Green",
+      "brand": "Bambu Lab",
+      "color": "#5e7f4b",
+      "note": "",
+      "stock": [
+        {
+          "s": "full",
+          "pct": 85
+        }
+      ],
+      "weight": 1000,
+      "catalogRef": "bambu-lab/pla-cf/14500",
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    },
+    {
+      "id": "f-bambu-pla-cf-lava-grey",
+      "type": "PLA CF",
+      "name": "PLA CF - Lava Grey",
+      "brand": "Bambu Lab",
+      "color": "#4b4d55",
+      "note": "",
+      "stock": [
+        {
+          "s": "full",
+          "pct": 85
+        }
+      ],
+      "weight": 1000,
+      "catalogRef": "bambu-lab/pla-cf/14101",
+      "updatedAt": "2026-12-04T16:00:00+01:00"
+    }
+  ]
+}

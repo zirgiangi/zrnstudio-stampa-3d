@@ -1397,9 +1397,9 @@ const CONTACT_EMAIL = "zirgiangi@gmail.com";
 const MAIL_SUBJECT = "Stampa 3D – richiesta dal sito";
 
 /* ---------------------------------------------------------
-   MATERIALI
+   MATERIALI (in filamenti.json)
    Ogni oggetto è una card. Campi:
-   - type:   filtro ("PLA" | "PLA+" | "PETG" | "PLA CF")
+   - type:   filtro (es. "PLA", "PLA+", "PETG", "PLA CF"): i filtri si creano da soli
    - name:   nome mostrato nella card
    - brand:  marca
    - color:  colore della bobina (hex). Usa "clear" per il trasparente.
@@ -1417,29 +1417,10 @@ const MAIL_SUBJECT = "Stampa 3D – richiesta dal sito";
                      Se lo ometti usa il valore indicativo in STOCK_DEFAULT_PCT.
              label → sostituisce il testo predefinito del badge.
    --------------------------------------------------------- */
-const MATERIALS = [
-  // ---- eSUN ----
-  { type: "PLA",    name: "PLA Basic - Nero",      brand: "eSUN",      color: "#1d1d1f", note: "Bobina in cartone, 1 kg",
-    stock: [{ s: "low",  pct: 10 }] },
-  { type: "PLA",    name: "PLA Basic - Arancione", brand: "eSUN",      color: "#f47a20", note: "",
-    stock: [{ s: "good", pct: 40 }] },
-  { type: "PLA",    name: "PLA Basic - Blu",       brand: "eSUN",      color: "#1f5fbf", note: "",
-    stock: [{ s: "good", pct: 40 }] },
-  { type: "PLA+",   name: "PLA+ - Bianco",         brand: "eSUN",      color: "#f2f2f2", light: true, note: "Due bobine",
-    stock: [{ s: "sealed", pct: 100 }, { s: "low", pct: 10, label: "In esaurimento (in macchina)" }] },
-  // ---- Geeetech ----
-  { type: "PETG",   name: "PETG - Trasparente",    brand: "Geeetech",  color: "clear",   note: "1 kg",
-    stock: [{ s: "good", pct: 40 }] },
-  // ---- Bambu Lab PLA CF ----
-  { type: "PLA CF", name: "PLA CF - Royal Blue",   brand: "Bambu Lab", color: "#24399a", note: "",
-    stock: [{ s: "half", pct: 50 }] },
-  { type: "PLA CF", name: "PLA CF - Black",        brand: "Bambu Lab", color: "#222224", note: "",
-    stock: [{ s: "low",  pct: 10 }] },
-  { type: "PLA CF", name: "PLA CF - Matcha Green", brand: "Bambu Lab", color: "#5e7f4b", note: "",
-    stock: [{ s: "full", pct: 85 }] },
-  { type: "PLA CF", name: "PLA CF - Lava Grey",    brand: "Bambu Lab", color: "#4b4d55", note: "",
-    stock: [{ s: "full", pct: 85 }] },
-];
+/* I filamenti ora stanno nel file filamenti.json (nella stessa cartella del sito)
+   e si gestiscono dall'app /admin/. Questo è solo l'indirizzo del file. */
+const MATERIALS_URL = "filamenti.json";
+let MATERIALS = [];
 
 /* Label predefinite degli stati di scorta */
 const STOCK_LABELS = {
@@ -1453,8 +1434,9 @@ const STOCK_LABELS = {
 /* Percentuali indicative usate quando "pct" non è indicato */
 const STOCK_DEFAULT_PCT = { low: 10, good: 40, half: 50, full: 85, sealed: 100 };
 
-/* Filtri (l'ordine è quello mostrato) */
-const FILTERS = ["Tutti", "PLA", "PLA+", "PETG", "PLA CF"];
+/* Filtri: si generano dai "type" presenti in filamenti.json, nell'ordine
+   in cui compaiono ("Tutti" è sempre il primo) */
+let FILTERS = ["Tutti"];
 
 /* ---------------------------------------------------------
    LISTINI
@@ -1522,12 +1504,31 @@ const ESTIMATE = {
     "PLA+":   { density: 1.24, speed: 1.00, nozzle: null },
     "PETG":   { density: 1.27, speed: 0.85, nozzle: null },
     "PLA CF": { density: 1.22, speed: 1.00, nozzle: "0.2" },
+    "PETG CF":{ density: 1.25, speed: 0.80, nozzle: null },
+    "TPU":    { density: 1.21, speed: 0.45, nozzle: null },
+    "ABS":    { density: 1.04, speed: 0.95, nozzle: null },
+    "ASA":    { density: 1.07, speed: 0.95, nozzle: null },
+    "PA":     { density: 1.14, speed: 0.80, nozzle: null },   // Nylon
+    "PC":     { density: 1.20, speed: 0.80, nozzle: null },
   },
+  // Valori usati per i tipi che non sono nella lista qui sopra
+  fallback: { density: 1.24, speed: 1.00, nozzle: null },
 };
 
 /* =========================================================
    CODICE — non serve toccarlo per aggiornare i contenuti
    ========================================================= */
+
+/* Dati di stampa di un tipo di materiale: cerca il nome esatto, poi una forma
+   normalizzata (PETG-CF = PETG CF, Nylon = PA), altrimenti usa il ripiego. */
+function estMat(type) {
+  const M = ESTIMATE.materials;
+  if (M[type]) return M[type];
+  const norm = (t) => String(t || "").toUpperCase().replace(/[-_]/g, " ").replace(/\s+/g, " ").replace(/^NYLON/, "PA").trim();
+  const n = norm(type);
+  const key = Object.keys(M).find((k) => norm(k) === n) || Object.keys(M).find((k) => n.startsWith(norm(k) + " "));
+  return key ? M[key] : ESTIMATE.fallback;
+}
 (function () {
   document.body.classList.remove("no-js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1570,6 +1571,7 @@ const ESTIMATE = {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
   };
 
+  function renderMaterials() {
   matList.innerHTML = MATERIALS.map((m) => {
     const clear = m.color === "clear";
     const spoolClass = clear ? "spool spool--clear" : "spool" + (m.light ? " spool--light" : "");
@@ -1610,9 +1612,19 @@ const ESTIMATE = {
     );
   }).join("");
 
+  // Filtri generati dai tipi presenti, nell'ordine in cui compaiono
+  FILTERS = ["Tutti"];
+  MATERIALS.forEach((m) => { if (m.type && !FILTERS.includes(m.type)) FILTERS.push(m.type); });
   filterBox.innerHTML = FILTERS.map((f, i) =>
     '<button type="button" class="chip" data-filter="' + esc(f) + '" aria-pressed="' + (i === 0) + '">' + esc(f) + "</button>"
   ).join("");
+
+  emptyMsg.textContent = "Nessun materiale per questo filtro.";
+  emptyMsg.hidden = MATERIALS.length > 0;
+  if (!MATERIALS.length) emptyMsg.textContent = "Al momento non ho filamenti in casa. Torna presto.";
+  observeReveal($$(".reveal", matList));
+  if (setEstimatorTypes) setEstimatorTypes(FILTERS.slice(1));
+  }
 
   filterBox.addEventListener("click", (e) => {
     const btn = e.target.closest(".chip");
@@ -1627,6 +1639,22 @@ const ESTIMATE = {
     });
     emptyMsg.hidden = shown > 0;
   });
+
+  // Caricamento dei filamenti (sempre la versione più recente: ?v=ora)
+  let setEstimatorTypes = null;   // la imposta la stima dal file, più sotto
+  fetch(MATERIALS_URL + "?v=" + Date.now(), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+    .then((data) => {
+      const list = Array.isArray(data) ? data : (data && (data.filamenti || data.materials)) || [];
+      MATERIALS = list.filter((m) => m && m.name && Array.isArray(m.stock));
+      renderMaterials();
+    })
+    .catch(() => {
+      matList.innerHTML = "";
+      filterBox.innerHTML = "";
+      emptyMsg.textContent = "Non riesco a caricare i filamenti in questo momento. Riprova tra poco, oppure scrivimi e ti dico io cosa ho in casa.";
+      emptyMsg.hidden = false;
+    });
 
   /* ---------- Tabella prezzi ---------- */
   const tbody = $("#price-body");
@@ -1706,8 +1734,19 @@ const ESTIMATE = {
     let model = null;   // { name, pos, normals, tris, vol, area, min, max }
     let viewer = null;
 
-    // Materiali nel menu
-    matSel.innerHTML = Object.keys(ESTIMATE.materials).map((k) => '<option value="' + esc(k) + '">' + esc(k) + "</option>").join("");
+    // Materiali nel menu: all'inizio quelli di ESTIMATE, poi i tipi presenti in filamenti.json
+    const fillMatSel = (types) => {
+      const prev = matSel.value;
+      matSel.innerHTML = types.map((k) => '<option value="' + esc(k) + '">' + esc(k) + "</option>").join("");
+      if (types.includes(prev)) matSel.value = prev;
+    };
+    fillMatSel(Object.keys(ESTIMATE.materials));
+    setEstimatorTypes = (types) => {
+      if (!types.length) return;
+      fillMatSel(types);
+      enforceNozzle(); update();
+    };
+    if (FILTERS.length > 1) setEstimatorTypes(FILTERS.slice(1));   // se i filamenti sono già arrivati
 
     const getNozzle = initSegmented($("#est-seg-nozzle"), update);
     const getInfill = initSegmented($("#est-seg-infill"), update);
@@ -1719,7 +1758,7 @@ const ESTIMATE = {
     unitSel.addEventListener("change", update);
 
     function enforceNozzle() {
-      const forced = ESTIMATE.materials[matSel.value].nozzle;
+      const forced = estMat(matSel.value).nozzle;
       const radios = $$('input[type="radio"]', $("#est-seg-nozzle"));
       radios.forEach((r) => { r.disabled = !!forced && r.value !== forced; });
       if (forced && getNozzle() !== forced) {
@@ -2193,7 +2232,7 @@ const ESTIMATE = {
       let V = model.vol * s * s * s, reliable = true;
       if (!(V > 0) || V > bboxVol * 1.02) { V = bboxVol * 0.35; reliable = false; } // mesh aperta: ripiego prudente
       const A = model.area * s * s;
-      const noz = ESTIMATE.nozzles[getNozzle()], m = ESTIMATE.materials[matSel.value];
+      const noz = ESTIMATE.nozzles[getNozzle()], m = estMat(matSel.value);
       const infill = +getInfill() / 100;
       const sup = ESTIMATE.support, ohArea = model.ohArea * s * s;
       const needsSupports = ohArea >= sup.minArea;
@@ -2445,16 +2484,19 @@ const ESTIMATE = {
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = $$(".reveal, .speed");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const io = new IntersectionObserver((entries) => {
+  let revealIO = null;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    revealIO = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+        if (en.isIntersecting) { en.target.classList.add("is-visible"); revealIO.unobserve(en.target); }
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach((el) => io.observe(el));
   }
+  // Usata anche per le card dei filamenti, che arrivano dopo (da filamenti.json)
+  function observeReveal(els) {
+    els.forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("is-visible")));
+  }
+  observeReveal(revealEls);
 
   /* ---------- Navbar: pannello "Home" ---------- */
   (function navFlyout() {
