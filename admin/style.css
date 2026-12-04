@@ -531,13 +531,16 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Barra delle schede ---------- */
 .a-tabs {
+  /* Distanza uguale dal bordo laterale e da quello in basso: la barra resta concentrica agli angoli del telefono */
+  --a-tab-gap: max(12px, calc(var(--a-safe-bottom) - 10px));
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  padding: 6px 12px calc(var(--a-safe-bottom) + 6px);
-  display: flex; justify-content: center;
+  padding: 6px var(--a-tab-gap) var(--a-tab-gap);
+  display: flex; justify-content: center; pointer-events: none;
 }
+.a-tabs__inner { pointer-events: auto; }
 .a-tabs__inner {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(420px, 100%);
-  padding: 5px; border-radius: 32px;
+  padding: 5px; border-radius: 999px;
   background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
   box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
@@ -906,3 +909,10 @@ a.a-cell:hover { text-decoration: none; }
 .a-sheet--auto .a-page:first-child { position: relative; inset: auto; max-height: calc(100vh - var(--a-safe-top) - 40px); }
 .a-sheet--auto .a-sheet__body { flex: 0 1 auto; }
 .a-icons { align-items: start; }
+
+/* Catalogo e Impostazioni: niente barra in alto, solo il titolo grande; resta una sfumatura sotto l'ora */
+.a-bar.is-off { height: var(--a-safe-top); padding: 0; box-shadow: none; pointer-events: none;
+  background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.a-bar.is-off > * { display: none; }
+#v-catalog, #v-settings { padding-top: calc(var(--a-safe-top) + 12px); }

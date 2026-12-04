@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.2",
+  version: "1.0.3",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -545,7 +545,7 @@ function setTab(tab) {
 }
 function renderBar() {
   const L = $("#bar-l"), R = $("#bar-r"), T = $("#bar-title"), bar = $("#bar");
-  L.innerHTML = ""; R.innerHTML = ""; bar.classList.toggle("is-always", pushStack.length > 0);
+  L.innerHTML = ""; R.innerHTML = ""; bar.classList.toggle("is-always", pushStack.length > 0); bar.classList.toggle("is-off", !pushStack.length && state.tab !== "home");
   const btn = (html, fn, cls = "", aria) => { const b = document.createElement("button"); b.type = "button"; b.className = "a-barbtn " + cls; b.innerHTML = html; if (aria) b.setAttribute("aria-label", aria); b.addEventListener("click", fn); return b; };
   if (pushStack.length) {
     const top = pushStack[pushStack.length - 1];
