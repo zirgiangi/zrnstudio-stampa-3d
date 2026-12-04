@@ -1,0 +1,73 @@
+# =========================================================
+# Aggiornamento automatico del catalogo filamenti
+# - gira ogni lunedì mattina (06:17 ora italiana d'inverno, 07:17 d'estate)
+# - si può lanciare a mano da GitHub (Actions → "Aggiorna catalogo filamenti" → Run workflow)
+#   oppure dall'app /admin/ con "Aggiorna catalogo ora"
+# - fa un commit SOLO se qualcosa è cambiato
+# - se una marca dà problemi, lascia i suoi dati com'erano e apre una issue
+# Gratis sui repository pubblici.
+# =========================================================
+name: Aggiorna catalogo filamenti
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: aggiorna-catalogo
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: scripts/aggiorna-catalogo
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installa le dipendenze (sharp, per il colore dei campioni)
+        run: |
+          npm install --no-audit --no-fund || echo "sharp non installato, userò i colori indicativi"
+
+      - name: Leggi i cataloghi delle marche
+        run: node index.js fetch
+
+      - name: Unisci nel catalogo e salva (riprova se nel frattempo il file è cambiato)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "aggiorna-catalogo[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for tentativo in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            rm -f /tmp/catalogo-commit-msg.txt
+            node index.js merge
+            if [ ! -s /tmp/catalogo-commit-msg.txt ]; then
+              echo "Nessuna modifica: niente commit."
+              exit 0
+            fi
+            git add ../../admin/catalogo.json ../../admin/catalogo-changelog.json
+            git commit -F /tmp/catalogo-commit-msg.txt
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Catalogo salvato."
+              exit 0
+            fi
+            echo "Push rifiutato (il file è cambiato nel frattempo): riprovo tra poco."
+            sleep $((tentativo * 10))
+          done
+          echo "Non sono riuscito a salvare il catalogo dopo 3 tentativi."
+          exit 1
