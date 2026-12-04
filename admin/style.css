@@ -916,3 +916,10 @@ a.a-cell:hover { text-decoration: none; }
   -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 .a-bar.is-off > * { display: none; }
 #v-catalog, #v-settings { padding-top: calc(var(--a-safe-top) + 12px); }
+
+/* Sezione GitHub in fondo alle Impostazioni, chiusa finché non la apri */
+.a-disclosure > summary { list-style: none; cursor: pointer; }
+.a-disclosure > summary::-webkit-details-marker { display: none; }
+.a-disclosure > summary .a-cell { pointer-events: none; }
+.a-disclosure > summary svg { transition: transform 0.25s ease; }
+.a-disclosure[open] > summary svg { transform: rotate(90deg); }

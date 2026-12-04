@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.4",
+  version: "1.0.5",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -1352,20 +1352,7 @@ async function pollWorkflow() {
    ========================================================= */
 function renderSettings() {
   const root = $("#set-root"); const cfg = repoCfg(); const icon = store.get("icon", "default");
-  const masked = state.token ? state.token.slice(0, 11) + "…" + state.token.slice(-4) : "nessuno";
   root.innerHTML = `<div class="a-large"><img class="a-large__logo js-themelogo" src="${themeLogo()}" alt="" width="40" height="40"><h1 id="set-title">Impostazioni</h1></div>
-    <p class="a-group__title">GitHub</p>
-    <div class="a-group">
-      <div class="a-cell" style="cursor:default"><span class="a-cell__main">Token</span><span class="a-cell__val a-mono">${esc(masked)}</span></div>
-      <button class="a-cell a-cell--accent" type="button" id="s-test">Prova il token</button>
-      <button class="a-cell a-cell--accent" type="button" id="s-change">Cambia token…</button>
-    </div>
-    <div id="s-test-res"></div>
-    <div class="a-group">
-      <div class="a-field"><label for="s-owner">Proprietario</label><input type="text" id="s-owner" value="${esc(cfg.owner)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
-      <div class="a-field"><label for="s-repo">Repository</label><input type="text" id="s-repo" value="${esc(cfg.repo)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
-      <div class="a-field"><label for="s-branch">Branch</label><input type="text" id="s-branch" value="${esc(cfg.branch)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
-    </div>
     <div class="a-group">
       <a class="a-cell a-cell--accent" href="${esc(CONFIG.siteUrl)}" target="_blank" rel="noopener"><span class="a-cell__main">Apri il sito</span>${ICON.ext}</a>
       <button class="a-cell" type="button" id="s-history"><span class="a-cell__main">Cronologia modifiche</span>${ICON.chev}</button>
@@ -1378,12 +1365,25 @@ function renderSettings() {
       <button class="a-cell" type="button" id="s-clear"><span class="a-cell__main">Svuota la copia salvata</span></button>
     </div>
     <div class="a-group"><button class="a-cell a-cell--danger" type="button" id="s-logout">Esci</button></div>
-    <p class="a-group__foot">“Esci” cancella il token da questo telefono. I filamenti sul sito restano dove sono.</p>`;
+    <p class="a-group__foot">“Esci” cancella il token da questo telefono. I filamenti sul sito restano dove sono.</p>
+    <details class="a-disclosure">
+      <summary class="a-group"><span class="a-cell"><span class="a-cell__main">GitHub</span>${ICON.chev}</span></summary>
+      <div class="a-group">
+        <button class="a-cell a-cell--accent" type="button" id="s-test">Prova il token</button>
+        <button class="a-cell a-cell--accent" type="button" id="s-change">Cambia token…</button>
+      </div>
+      <div id="s-test-res"></div>
+      <div class="a-group">
+        <div class="a-field"><label for="s-owner">Proprietario</label><input type="text" id="s-owner" value="${esc(cfg.owner)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+        <div class="a-field"><label for="s-repo">Repository</label><input type="text" id="s-repo" value="${esc(cfg.repo)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+        <div class="a-field"><label for="s-branch">Branch</label><input type="text" id="s-branch" value="${esc(cfg.branch)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+      </div>
+    </details>`;
   const saveCfg = (k) => (e) => { const v = e.target.value.trim(); if (v) store.set(k, v); };
   $("#s-owner", root).addEventListener("change", saveCfg("owner"));
   $("#s-repo", root).addEventListener("change", saveCfg("repo"));
   $("#s-branch", root).addEventListener("change", saveCfg("branch"));
-  $("#s-test", root).addEventListener("click", async () => { const box = $("#s-test-res", root); box.innerHTML = `<p class="a-group__foot" style="margin-top:-14px">Controllo…</p>`; box.innerHTML = testHTML(await testToken()); });
+  $("#s-test", root).addEventListener("click", async () => { const box = $("#s-test-res", root); box.innerHTML = `<p class="a-group__foot">Controllo…</p>`; box.innerHTML = testHTML(await testToken()); });
   $("#s-change", root).addEventListener("click", async () => { const t = await promptBox("Nuovo token", "github_pat_…"); if (!t) return; state.token = t; store.set("token", t); renderSettings(); refreshAll(true); });
   $("#s-history", root).addEventListener("click", () => pushPage({ title: "Cronologia", render: renderHistory }));
   $("#s-clear", root).addEventListener("click", async () => { if (await confirmBox("Svuotare la copia salvata?", "Riscarico tutto da GitHub. Le modifiche in attesa restano.", "Svuota")) { store.del("cache.filamenti"); store.del("cache.catalogo"); store.del("cache.changelog"); refreshAll(true); } });
