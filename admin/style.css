@@ -593,7 +593,11 @@ a.a-cell:hover { text-decoration: none; }
 .a-avatar {
   width: 32px; height: 32px; border-radius: 9px; flex: none; display: grid; place-items: center;
   font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0;
+  position: relative; overflow: hidden;
 }
+.a-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; background: #fff; }
+.a-avatar--logo { box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.12); }
+.a-avatar--grey img { filter: grayscale(1); opacity: 0.6; }
 
 /* ---------- Lista dei filamenti ---------- */
 .a-list { list-style: none; margin: 0 0 22px; padding: 0; }
@@ -865,9 +869,9 @@ a.a-cell:hover { text-decoration: none; }
 .a-statusdot--ok { background: #34c759; }
 .a-statusdot--err { background: var(--a-red); }
 @keyframes a-blink { 50% { opacity: 0.3; } }
-.a-icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px; }
-.a-icon-opt { border: 0; background: none; padding: 0; cursor: pointer; text-align: center; font-size: 12px; color: var(--text-2); }
-.a-icon-opt img { width: 100%; aspect-ratio: 1; border-radius: 22.5%; display: block; margin-bottom: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); outline: 3px solid transparent; outline-offset: 3px; transition: outline-color 0.2s; }
+.a-icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; padding: 18px 12px; justify-items: center; }
+.a-icon-opt { width: 100%; line-height: 1.25; border: 0; background: none; padding: 0; cursor: pointer; text-align: center; font-size: 12px; color: var(--text-2); }
+.a-icon-opt img { width: 64px !important; height: 64px !important; max-width: none; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22.5%; display: block; margin: 0 auto 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.18); outline: 2.5px solid transparent; outline-offset: 3px; transition: outline-color 0.2s; }
 .a-icon-opt[aria-pressed="true"] img { outline-color: var(--accent); }
 .a-icon-opt[aria-pressed="true"] { color: var(--accent-text); font-weight: 600; }
 .a-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }

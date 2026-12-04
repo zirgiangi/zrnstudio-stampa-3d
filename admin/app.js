@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.0",
+  version: "1.0.2",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -861,6 +861,13 @@ homeView.addEventListener("touchend", async () => {
 const brands = () => ((state.catalog && state.catalog.brands) || []).filter((b) => !b.hidden);
 const findBrand = (idOrName) => ((state.catalog && state.catalog.brands) || []).find((b) => b.id === idOrName || b.name.toLowerCase() === String(idOrName || "").toLowerCase());
 const brandColor = (name) => { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 55% 45%)`; };
+// Logo della marca: icona del sito ufficiale (se non arriva resta il monogramma colorato)
+const logoDomain = (b) => { if (b.logoDomain) return b.logoDomain; try { return new URL(b.website).hostname.replace(/^(www|shop|store|us|eu)\./, ""); } catch { return null; } };
+function brandAvatar(b, grey) {
+  const d = b && logoDomain(b);
+  const img = d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<48)this.remove();else this.parentNode.classList.add('a-avatar--logo')" onerror="this.remove()">` : "";
+  return `<span class="a-avatar${grey ? " a-avatar--grey" : ""}" style="background:${grey ? "#8e8e93" : brandColor(b.name)}" aria-hidden="true">${esc(initials(b.name))}${img}</span>`;
+}
 const initials = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
 
 /* Dal filamento salvato ai campi del modulo */
@@ -1081,7 +1088,7 @@ function pickerPage(sh, { title, items, selectedId, searchPlaceholder, onPick, g
 function pickBrand(sh, form, done) {
   const list = brands().slice().sort((a, b) => (a.popularity || 99) - (b.popularity || 99) || a.name.localeCompare(b.name));
   const items = list.map((b) => ({ id: b.id, title: b.name, search: b.name.toLowerCase(), sub: b.materials.length ? `${b.materials.length} ${b.materials.length === 1 ? "linea" : "linee"}` : "Catalogo da scaricare",
-    icon: `<span class="a-avatar" style="background:${brandColor(b.name)}" aria-hidden="true">${esc(initials(b.name))}</span>` }));
+    icon: brandAvatar(b) }));
   items.push({ id: "__other", title: "Altro…", search: "altro", sub: "Scrivi la marca a mano", icon: `<span class="a-avatar" style="background:#8e8e93" aria-hidden="true">+</span>` });
   pickerPage(sh, { title: "Marca", items, selectedId: form.brandId, searchPlaceholder: "Cerca marca", onPick: async (it) => {
     if (it.id === "__other") { const name = await promptBox("Altra marca", "Come si chiama?", form.brandId ? "" : form.brand); if (!name) return; form.brand = name; form.brandId = null; }
@@ -1175,7 +1182,7 @@ function renderCatalog() {
     </div>
     <p class="a-group__title">Marche</p>
     <div class="a-group">${all.slice().sort((a, b) => (a.popularity || 99) - (b.popularity || 99)).map((b) => `<button class="a-cell" type="button" data-brand="${esc(b.id)}">
-      <span class="a-avatar" style="background:${b.hidden ? "#8e8e93" : brandColor(b.name)}" aria-hidden="true">${esc(initials(b.name))}</span>
+      ${brandAvatar(b, b.hidden)}
       <span class="a-cell__main"><span class="a-cell__title">${esc(b.name)}${b.source === "manual" ? '<span class="a-tag">Tua</span>' : ""}${b.hidden ? '<span class="a-tag">Nascosta</span>' : ""}</span>
       <span class="a-cell__sub">${b.materials.length ? `${b.materials.length} linee · ${catCount(b)} colori · ${b.lastSync ? "agg. " + fmtDate(b.lastSync) : "mai aggiornata"}` : b.source === "manual" ? "Nessuna linea" : "Da scaricare al primo aggiornamento"}</span></span>${ICON.chev}</button>`).join("")}
       <button class="a-cell a-cell--accent" type="button" id="cat-addbrand">Aggiungi marca…</button></div>
