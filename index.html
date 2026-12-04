@@ -253,6 +253,9 @@ p { margin: 0; }
   gap: 6px 24px; padding: clamp(20px, 3vw, 28px) 0;
 }
 .spec + .spec { border-top: 1px solid var(--line); }
+/* prima e ultima riga senza spazio extra: margini sopra/sotto uguali a quelli laterali */
+.specs .spec:first-child { padding-top: 0; }
+.specs .spec:last-child { padding-bottom: 0; }
 .spec__label { flex: 1 1 140px; font-size: clamp(17px, 2vw, 21px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 .spec__label span { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--text-2); letter-spacing: -0.01em; }
 .spec__value {
