@@ -532,7 +532,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Barra delle schede ---------- */
 .a-tabs {
   /* Distanza uguale dal bordo laterale e da quello in basso: la barra resta concentrica agli angoli del telefono */
-  --a-tab-gap: max(12px, calc(var(--a-safe-bottom) - 10px));
+  --a-tab-gap: max(8px, calc(var(--a-safe-bottom) - 24px));
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   padding: 6px var(--a-tab-gap) var(--a-tab-gap);
   display: flex; justify-content: center; pointer-events: none;

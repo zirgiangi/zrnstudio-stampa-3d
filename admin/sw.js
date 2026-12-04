@@ -7,7 +7,7 @@
      e non vengono mai toccati qui: l'app li legge sempre freschi e
      usa la sua copia salvata solo se sei offline.
    ========================================================= */
-const VERSION = "filamenti-v1.0.3";
+const VERSION = "filamenti-v1.0.4";
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "manifest.json",
   "icons/default-180.png", "icons/dark-180.png", "icons/default-192.png", "icons/favicon-32.png",
