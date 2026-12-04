@@ -56,7 +56,8 @@ export async function fetchAll({ http = makeHttp({ delayMs: CONFIG.delayMs }), o
     };
     const t0 = Date.now();
     try {
-      const materials = await a.fetch({ http, knownHex });
+      const limit = new Promise((_, rej) => setTimeout(() => rej(new Error("oltre 8 minuti, salto questa marca")), 8 * 60000).unref());
+      const materials = await Promise.race([a.fetch({ http, knownHex }), limit]);
       out.brands[a.id] = { ok: true, materials, seconds: Math.round((Date.now() - t0) / 1000) };
       console.log(`✓ ${a.name}: ${materials.length} linee, ${materials.reduce((n, m) => n + m.colors.length, 0)} colori (${out.brands[a.id].seconds}s)`);
     } catch (e) {
