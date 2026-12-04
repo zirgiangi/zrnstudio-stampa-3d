@@ -2,6 +2,14 @@
  "version": 1,
  "entries": [
   {
+   "date": "2026-12-04T22:44:14.554Z",
+   "summary": "Catalogo: dati aggiornati",
+   "added": 0,
+   "discontinued": 0,
+   "brands": [],
+   "items": []
+  },
+  {
    "date": "2026-12-04T21:30:37.317Z",
    "summary": "Catalogo: +1827 colori, 11 fuori produzione (Bambu Lab, Polymaker, Elegoo, Sunlu)",
    "added": 1827,
