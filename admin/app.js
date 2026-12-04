@@ -865,7 +865,7 @@ const brandColor = (name) => { let h = 0; for (const c of name) h = (h * 31 + c.
 const logoDomain = (b) => { if (b.logoDomain) return b.logoDomain; try { return new URL(b.website).hostname.replace(/^(www|shop|store|us|eu)\./, ""); } catch { return null; } };
 function brandAvatar(b, grey) {
   const d = b && logoDomain(b);
-  const img = d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<48)this.remove();else this.parentNode.classList.add('a-avatar--logo')" onerror="this.remove()">` : "";
+  const img = d ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=128" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<24)this.remove();else this.parentNode.classList.add('a-avatar--logo')" onerror="this.remove()">` : "";
   return `<span class="a-avatar${grey ? " a-avatar--grey" : ""}" style="background:${grey ? "#8e8e93" : brandColor(b.name)}" aria-hidden="true">${esc(initials(b.name))}${img}</span>`;
 }
 const initials = (name) => name.replace(/[^A-Za-z0-9 ]/g, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
