@@ -21,7 +21,7 @@ async function allowed(url) {
   const u = new URL(url);
   if (!robotsCache.has(u.origin)) {
     let rules = [];
-    try { const r = await fetch(u.origin + "/robots.txt", { headers: { "User-Agent": USER_AGENT } }); if (r.ok) rules = parseRobots(await r.text()); } catch { /* senza robots.txt: permesso */ }
+    try { const r = await fetch(u.origin + "/robots.txt", { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(15000) }); if (r.ok) rules = parseRobots(await r.text()); } catch { /* senza robots.txt: permesso */ }
     robotsCache.set(u.origin, rules);
   }
   const path = u.pathname + u.search; let best = null;
@@ -43,7 +43,7 @@ export function makeHttp({ delayMs = 1200, fixtures = null } = {}) {
     for (let attempt = 0; attempt < 3; attempt++) {
       await polite(url, delayMs);
       try {
-        const r = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: type === "json" ? "application/json" : "*/*" } });
+        const r = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: type === "json" ? "application/json" : "*/*" }, signal: AbortSignal.timeout(20000) });
         if (r.status === 429 || r.status >= 500) { await sleep(3000 * (attempt + 1)); continue; }
         if (!r.ok) throw new Error(`HTTP ${r.status} per ${url}`);
         if (type === "json") return await r.json();
