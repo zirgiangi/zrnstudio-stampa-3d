@@ -1,0 +1,16 @@
+{
+  "name": "aggiorna-catalogo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Aggiorna admin/catalogo.json leggendo i cataloghi ufficiali delle marche di filamenti",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node index.js fetch",
+    "merge": "node index.js merge",
+    "test": "node test/test.js"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
