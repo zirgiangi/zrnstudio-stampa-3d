@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "entries": [
+  {
+   "date": "2026-12-04T16:00:00+01:00",
+   "summary": "Catalogo iniziale: 466 colori (Bambu Lab, eSUN, Polymaker, Prusament, Elegoo, Geeetech)",
+   "added": 466,
+   "discontinued": 0,
+   "brands": [
+    "Bambu Lab",
+    "eSUN",
+    "Polymaker",
+    "Prusament",
+    "Elegoo",
+    "Geeetech"
+   ],
+   "items": []
+  }
+ ]
+}
