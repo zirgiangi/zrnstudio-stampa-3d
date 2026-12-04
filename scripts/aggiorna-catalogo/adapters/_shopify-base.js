@@ -21,11 +21,13 @@ export function shopifyAdapter(cfg) {
         cleanColor: cfg.cleanColor,
         colorFromTitle: cfg.colorFromTitle,
       });
+      // Hex: colore medio dell'immagine, ma al massimo per 3 minuti a marca (il resto si completa le settimane dopo)
+      const imgDeadline = Date.now() + (cfg.imageBudgetMs ?? 180000);
       // Hex: colore medio dell'immagine della variante (solo per i colori nuovi), altrimenti indicativo dal nome
       for (const m of mats) for (const c of m.colors) {
         const known = knownHex(m.name, c.name);
         if (known) { c.hex = known.hex; c.hexSource = known.hexSource; continue; }
-        const fromImg = c.imageUrl ? await hexFromImage(c.imageUrl, http) : null;
+        const fromImg = c.imageUrl && Date.now() < imgDeadline ? await hexFromImage(c.imageUrl, http) : null;
         if (fromImg) { c.hex = fromImg; c.hexSource = "swatch"; }
         else { c.hex = approxHex(c.name); c.hexSource = c.hex ? "approx" : null; }
       }
