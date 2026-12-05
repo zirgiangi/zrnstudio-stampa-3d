@@ -2,7 +2,7 @@
 import { finishFor } from "./finish.js";
 import { typeFor, colorKey } from "./ids.js";
 
-const COLOR_OPT = /^(colou?re?s?|farbe|couleur|color name|colour name)$/i;
+const COLOR_OPT = /^(colou?re?s?|farbe|couleur|color name|colour name|颜色|颜色分类)$/i;
 const DIAM_OPT = /diamet|diametro|size|dimension/i;
 const WEIGHT_OPT = /weight|peso|gewicht|net|spool/i;
 
@@ -70,11 +70,11 @@ export function shopifyToMaterials(products, base, opts) {
     for (const v of p.variants || []) {
       const opt = (i) => (i >= 0 ? v["option" + (i + 1)] : null);
       const diam = opt(di); if (diam && /2[.,]85|3[.,]0?0?\s*mm/i.test(diam)) continue;   // solo 1,75 mm
-      let colorName = ci >= 0 ? opt(ci) : (p.variants.length === 1 ? (opts.colorFromTitle ? opts.colorFromTitle(p) : null) : v.title);
+      let colorName = ci >= 0 ? opt(ci) : (opts.colorFromTitle ? opts.colorFromTitle(p) : (p.variants.length === 1 ? null : v.title));
       if (!colorName || /default title/i.test(colorName)) colorName = opts.colorFromTitle ? opts.colorFromTitle(p) : null;
       if (!colorName) continue;
       colorName = (opts.cleanColor ? opts.cleanColor(colorName, p) : colorName).replace(/\s+/g, " ").trim();
-      if (!colorName) continue;
+      if (!colorName || /\+|\brandom\b|\bmixed?\b|\bassorted\b|\d+\s*colou?rs?\b/i.test(colorName)) continue;   // combinazioni di più colori
       const w = gramsOf(opt(wi)) || (v.grams > 150 && v.grams < 6000 ? null : null) || gramsOf(p.title);
       if (w && !mat.weightG) mat.weightG = w;
       const k = colorKey(colorName);

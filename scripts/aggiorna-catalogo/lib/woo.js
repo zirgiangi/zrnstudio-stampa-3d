@@ -23,7 +23,17 @@ export function wooToMaterials(products, cfg) {
     if (cfg.isFilament && !cfg.isFilament(p, name)) continue;
     const line = cfg.lineFrom(name, p); if (!line) continue;
     const attr = (p.attributes || []).find((a) => colorAttr.test(`${a.name} ${a.taxonomy || ""}`));
-    let colors = attr ? (attr.terms || []).map((t) => decode(t.name)) : [];
+    let colors = [];
+    if (attr && Array.isArray(p.variations) && p.variations.length) {
+      // colori davvero in vendita: quelli delle varianti (gli attributi globali possono elencare tutti i colori del negozio)
+      const bySlug = new Map((attr.terms || []).map((t) => [t.slug, decode(t.name)]));
+      for (const v of p.variations) {
+        const a = (v.attributes || []).find((x) => x.name === attr.name || colorAttr.test(x.name));
+        if (a && a.value) colors.push(bySlug.get(a.value) || decode(a.value.replace(/-/g, " ")));
+      }
+    } else if (attr) colors = (attr.terms || []).map((t) => decode(t.name));
+    if (cfg.cleanColor) colors = colors.map((c) => cfg.cleanColor(c, p)).filter(Boolean);
+    colors = Array.from(new Set(colors));
     if (!colors.length && cfg.colorFromName) { const c = cfg.colorFromName(name, p); if (c) colors = [c]; }
     if (!colors.length) continue;
     const key = line.toUpperCase();
