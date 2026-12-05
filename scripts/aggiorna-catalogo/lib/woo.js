@@ -1,0 +1,39 @@
+// Lettore per i negozi WooCommerce: la "Store API" (/wp-json/wc/store/v1/products) è pubblica
+// e per ogni prodotto variabile elenca gli attributi, tra cui il colore.
+import { finishFor } from "./finish.js";
+import { typeFor } from "./ids.js";
+const decode = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&#8211;|&#8212;/g, "-").replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+export async function wooProducts(http, base, { maxPages = 20 } = {}) {
+  const all = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const list = await http.json(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${page}`);
+    if (!Array.isArray(list) || !list.length) break;
+    all.push(...list);
+    if (list.length < 100) break;
+  }
+  return all;
+}
+/** cfg: { isFilament(p), lineFrom(name,p), colorAttr: RegExp } */
+export function wooToMaterials(products, cfg) {
+  const byLine = new Map();
+  const colorAttr = cfg.colorAttr || /colou?r|farbe|kolor|barva|colore|couleur/i;
+  for (const p of products) {
+    const name = decode(p.name);
+    if (cfg.isFilament && !cfg.isFilament(p, name)) continue;
+    const line = cfg.lineFrom(name, p); if (!line) continue;
+    const attr = (p.attributes || []).find((a) => colorAttr.test(`${a.name} ${a.taxonomy || ""}`));
+    let colors = attr ? (attr.terms || []).map((t) => decode(t.name)) : [];
+    if (!colors.length && cfg.colorFromName) { const c = cfg.colorFromName(name, p); if (c) colors = [c]; }
+    if (!colors.length) continue;
+    const key = line.toUpperCase();
+    if (!byLine.has(key)) byLine.set(key, { name: line, type: typeFor(line), weightG: null, url: p.permalink, colors: [] });
+    const mat = byLine.get(key);
+    const img = p.images && p.images[0] ? p.images[0].src : null;
+    for (const c of colors) {
+      if (mat.colors.some((x) => x.name.toLowerCase() === c.toLowerCase())) continue;
+      mat.colors.push({ name: c, sku: null, hex: null, hexSource: null, finish: finishFor(c, line), imageUrl: colors.length === 1 ? img : null, url: p.permalink });
+    }
+  }
+  return Array.from(byLine.values()).filter((m) => m.colors.length);
+}

@@ -7,14 +7,43 @@ const DIAM_OPT = /diamet|diametro|size|dimension/i;
 const WEIGHT_OPT = /weight|peso|gewicht|net|spool/i;
 
 export async function shopifyProducts(http, base, { maxPages = 30 } = {}) {
-  const all = [];
-  for (let page = 1; page <= maxPages; page++) {
-    const d = await http.json(`${base}/products.json?limit=250&page=${page}`);
-    const list = (d && d.products) || [];
-    all.push(...list);
-    if (list.length < 250) break;
+  let all = [];
+  try {
+    for (let page = 1; page <= maxPages; page++) {
+      const d = await http.json(`${base}/products.json?limit=250&page=${page}`);
+      const list = (d && d.products) || [];
+      if (!list.length) break;                        // alcuni negozi ignorano limit=250: vado avanti finché la pagina non è vuota
+      const fresh = list.filter((p) => !all.some((x) => x.id === p.id));
+      if (!fresh.length) break;                       // stessa pagina ripetuta: fine
+      all.push(...fresh);
+    }
+    if (all.length) return all;
+  } catch (e) { if (!/HTTP (401|403|404)/.test(String(e && e.message))) throw e; }
+  // /products.json chiuso: leggo la sitemap dei prodotti e ogni /products/<handle>.js (pubblico in tutti i negozi Shopify)
+  return shopifyFromSitemap(http, base);
+}
+async function shopifyFromSitemap(http, base, { maxProducts = 400 } = {}) {
+  const idx = await http.text(`${base}/sitemap.xml`);
+  const maps = Array.from(idx.matchAll(/<loc>([^<]+sitemap_products[^<]*)<\/loc>/g)).map((m) => m[1].replace(/&amp;/g, "&"));
+  const handles = new Set();
+  for (const sm of maps.slice(0, 6)) {
+    const xml = await http.text(sm);
+    for (const m of xml.matchAll(/<loc>[^<]*\/products\/([^<\/?#]+)<\/loc>/g)) handles.add(m[1]);
   }
-  return all;
+  const want = Array.from(handles).filter((h) => /pla|petg|abs|asa|tpu|filament|nylon|\bpa\b|pa6|pa12|\bpc\b|silk|matte|hyper|cf/i.test(h) && !/printer|nozzle|hotend|dryer|bundle|kit|resin|plate|bed|enclosure/i.test(h));
+  const out = [];
+  for (const h of want.slice(0, maxProducts)) {
+    try {
+      const p = await http.json(`${base}/products/${h}.js`);
+      out.push({
+        id: p.id, title: p.title, handle: p.handle || h, product_type: p.type || "", tags: p.tags || [],
+        options: (p.options || []).map((o) => (typeof o === "string" ? { name: o } : { name: o.name })),
+        images: (p.images || []).map((src, i) => ({ id: i, src: String(src).replace(/^\/\//, "https://") })),
+        variants: (p.variants || []).map((v) => ({ ...v, featured_image: v.featured_image ? { src: String(v.featured_image.src || "").replace(/^\/\//, "https://") } : null })),
+      });
+    } catch { /* prodotto non leggibile: salto */ }
+  }
+  return out;
 }
 const gramsOf = (txt) => { const m = /(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i.exec(txt || ""); if (!m) return null; const n = parseFloat(m[1].replace(",", ".")); return Math.round(m[2].toLowerCase() === "kg" ? n * 1000 : n); };
 
@@ -62,8 +91,11 @@ export function shopifyToMaterials(products, base, opts) {
 /* Ripulisce il titolo di un prodotto per ricavare il nome della linea */
 export function cleanTitle(title, brandWords = []) {
   let t = String(title || "").replace(/[™®]/g, "");
-  brandWords.forEach((w) => { t = t.replace(new RegExp("\\b" + w + "\\b", "ig"), " "); });
-  t = t.replace(/\b3d\s*printer\b|\b3d\s*printing\b|\bfilaments?\b|\b1[.,]75\s*mm\b|\b2[.,]85\s*mm\b|\b\d+(?:[.,]\d+)?\s*(kg|g)\b|\bspool\b|\broll\b|\brefill\b|\bfor\b.*$/ig, " ");
-  t = t.replace(/[,|()\[\]–—-]+/g, " ").replace(/\s+/g, " ").trim();
+  brandWords.forEach((w) => { t = t.replace(new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "ig"), " "); });
+  t = t.replace(/\(.*?\)|\[.*?\]|【.*?】/g, " ");
+  t = t.replace(/±\s*0[.,]\d+\s*mm/ig, " ");
+  t = t.replace(/\b3d\s*printer\b|\b3d\s*printing\b|\b3d\b|\bfilaments?\b|\b1[.,]75\s*mm\b|\b2[.,]85\s*mm\b|\b\d+(?:[.,]\d+)?\s*(kg|g)\b|\bspools?\b|\broll\b|\brefill\b|\bofficial\b|\bseries\b|\bnew\b|\bfor\b.*$|\bwith\b.*$/ig, " ");
+  t = t.replace(/\s[-–—|,]\s.*$/, " ");               // "PLA Matte - qualcosa" → "PLA Matte"
+  t = t.replace(/[,|()\[\]–—]+/g, " ").replace(/\s+/g, " ").trim();
   return t;
 }
