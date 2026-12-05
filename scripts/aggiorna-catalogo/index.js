@@ -31,9 +31,11 @@ import elegoo from "./adapters/elegoo.js";
 import sunlu from "./adapters/sunlu.js";
 import geeetech from "./adapters/geeetech.js";
 import creality from "./adapters/creality.js";
+import colorfabb from "./adapters/colorfabb.js";
+import dasFilament from "./adapters/das-filament.js";
 import daVerificare from "./adapters/_da-verificare.js";
 
-export const ADAPTERS = [bambu, esun, polymaker, prusament, elegoo, sunlu, geeetech, creality, ...daVerificare];
+export const ADAPTERS = [bambu, esun, polymaker, prusament, elegoo, sunlu, geeetech, creality, colorfabb, dasFilament, ...daVerificare];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const abs = (p) => (path.isAbsolute(p) ? p : path.join(here, p));
