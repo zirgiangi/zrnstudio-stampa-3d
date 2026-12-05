@@ -33,9 +33,11 @@ import geeetech from "./adapters/geeetech.js";
 import creality from "./adapters/creality.js";
 import colorfabb from "./adapters/colorfabb.js";
 import dasFilament from "./adapters/das-filament.js";
+import fiberlogy from "./adapters/fiberlogy.js";
+import extrudr from "./adapters/extrudr.js";
 import daVerificare from "./adapters/_da-verificare.js";
 
-export const ADAPTERS = [bambu, esun, polymaker, prusament, elegoo, sunlu, geeetech, creality, colorfabb, dasFilament, ...daVerificare];
+export const ADAPTERS = [bambu, esun, polymaker, prusament, elegoo, sunlu, geeetech, creality, colorfabb, dasFilament, fiberlogy, extrudr, ...daVerificare];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const abs = (p) => (path.isAbsolute(p) ? p : path.join(here, p));
