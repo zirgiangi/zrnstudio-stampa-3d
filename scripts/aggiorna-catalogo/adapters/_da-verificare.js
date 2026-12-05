@@ -1,8 +1,7 @@
-/* Marche minori (aggiornate il 5/12/2026).
-   - Overture, Eryone, Kingroon, Anycubic, Jayo: negozi Shopify verificati (/products.json pubblico).
-   - Spectrum, Formfutura, Fiberlogy, Extrudr, Filamentum: negozio non verificabile da qui → "auto":
-     prova Shopify e poi WooCommerce; se nessuno risponde si apre una issue e restano i dati di prima.
-   - 3DJake: è un rivenditore enorme (niceshops) senza API pubblica → spento. */
+/* Marche minori (verificate dal browser il 5/12/2026).
+   - Overture, Eryone, Kingroon, Anycubic, Jayo, Fillamentum, Spectrum (negozio USA): Shopify, /products.json pubblico.
+   - Fiberlogy, Extrudr, Das Filament, ColorFabb: adattatori a parte.
+   - Formfutura (Odoo, elenco costruito nel browser) e 3DJake (rivenditore senza API): spenti. */
 import { shopifyAdapter } from "./_shopify-base.js";
 import { autoAdapter } from "./_auto-base.js";
 import { cleanTitle } from "../lib/shopify.js";
@@ -25,9 +24,18 @@ export default [
   shopifyAdapter({ id: "jayo", name: "Jayo", website: "https://jayo3d.com", store: "https://jayo3d.com", popularity: 13, enabled: true,
     exclude: PACKS, isFilament: (p) => /filament/i.test(p.title),
     lineFrom: (p) => cleanTitle(p.title.replace(/\b1[.,]1\s*kg(?:\/1kg)?\b/i, ""), ["JAYO", "Jayo"]).replace(/\b(cardboard|reusable)\b.*$/i, "").trim() || null }),
-  autoAdapter({ id: "fiberlogy", name: "Fiberlogy", website: "https://fiberlogy.com", store: "https://fiberlogy.com", popularity: 15, enabled: true, brandWords: ["Fiberlogy", "FIBERLOGY"] }),
-  autoAdapter({ id: "extrudr", name: "Extrudr", website: "https://www.extrudr.com", store: "https://www.extrudr.com", popularity: 16, enabled: true, brandWords: ["Extrudr", "EXTRUDR"] }),
-  autoAdapter({ id: "filamentum", name: "Filamentum", website: "https://filamentum.eu", store: "https://filamentum.eu", popularity: 17, enabled: true, brandWords: ["Filamentum"] }),
-  autoAdapter({ id: "spectrum", name: "Spectrum", website: "https://spectrumfilaments.com", store: "https://shop.spectrumfilaments.com", popularity: 18, enabled: true, brandWords: ["Spectrum"] }),
-  autoAdapter({ id: "formfutura", name: "Formfutura", website: "https://formfutura.com", store: "https://formfutura.com", popularity: 19, enabled: true, brandWords: ["Formfutura", "FormFutura"] }),
+  // Fillamentum (con due L: il vecchio "Filamentum" era un errore): negozio Shopify shop.fillamentum.com, un prodotto per colore,
+  // titolo tipo  PLA Extrafill "Cobalt Blue" | 1 KG  → linea prima delle virgolette, colore tra le virgolette.
+  shopifyAdapter({ id: "filamentum", name: "Fillamentum", website: "https://fillamentum.com", store: "https://shop.fillamentum.com", popularity: 17, enabled: true,
+    exclude: PACKS, isFilament: (p) => /filament/i.test(p.product_type || "") && /"[^"]+"/.test(p.title) && !/custom color/i.test(p.title),
+    lineFrom: (p) => p.title.split('"')[0].replace(/®|™/g, "").trim() || null,
+    colorFromTitle: (p) => (/"([^"]+)"/.exec(p.title) || [])[1] || null }),
+  // Spectrum: il negozio europeo è IdoSell (niente API), ma us.spectrumfilaments.com è Shopify con lo stesso catalogo.
+  // Un prodotto per colore: "Filament Spectrum PLA Huracan 1.75mm ROYAL BLUE 1kg".
+  shopifyAdapter({ id: "spectrum", name: "Spectrum", website: "https://spectrumfilaments.com", store: "https://us.spectrumfilaments.com", popularity: 18, enabled: true,
+    exclude: /\b\d+\s*pack\b|5pack|material mix|sample|2[.,]85/i, isFilament: (p) => /1[.,]75\s*mm/i.test(p.title) && /spectrum/i.test(p.title),
+    lineFrom: (p) => { const m = /Spectrum\s+(.+?)\s+1[.,]75\s*mm/i.exec(p.title); return m ? m[1].replace(/\bRe-?Fill\b/i, "").replace(/\s+/g, " ").trim() : null; },
+    colorFromTitle: (p) => { const m = /1[.,]75\s*mm\s+(.+?)(?:\s+\d+(?:[.,]\d+)?\s*k?g?)?\s*$/i.exec(p.title); return m ? m[1].trim().toLowerCase().replace(/(^|\s)(\w)/g, (x, a, b) => a + b.toUpperCase()) : null; } }),
+  // Formfutura: negozio Odoo che costruisce l'elenco nel browser (niente API, niente prodotti nella sitemap) → spento.
+  autoAdapter({ id: "formfutura", name: "Formfutura", website: "https://formfutura.com", store: "https://www.formfutura.com", popularity: 19, enabled: false, brandWords: ["Formfutura", "FormFutura"] }),
 ];

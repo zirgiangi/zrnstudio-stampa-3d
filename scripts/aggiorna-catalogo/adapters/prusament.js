@@ -1,59 +1,45 @@
-/* Prusament (Prusa Research)
-   METODO (verificato il 4/12/2026): il sito prusa3d.com NON è Shopify. Si usa la sitemap pubblica
-   (https://www.prusa3d.com/sitemapindex.xml) per trovare le pagine /product/prusament-…, e da ogni pagina
-   si leggono nome (og:title) e immagine (og:image). Linea e colore si ricavano dall'indirizzo,
-   es. /product/prusament-petg-matte-black-1kg-nfc/ → linea "PETG", colore "Matte Black".
-   robots.txt: le pagine prodotto sono permesse. Pausa di 1,5 s tra le pagine. */
-import { approxHex, hexFromImage } from "../lib/color.js";
-import { finishFor } from "../lib/finish.js";
+/* Prusament
+   METODO (verificato il 5/12/2026 dal browser): il negozio prusa3d.com carica i colori solo nel browser,
+   quindi uso il sito del marchio, prusament.com (WordPress). La pagina /materials/ elenca le linee;
+   ogni pagina /materials/<linea>/ mostra i colori come schede con <strong class="title">Nome</strong>
+   e la foto della bobina (da cui, se c'è sharp, ricavo il colore medio). */
 import { typeFor } from "../lib/ids.js";
-
-const LINES = [ // dal più specifico al più generico: [prefisso nell'indirizzo, nome linea]
-  ["pla-blend", "PLA Blend"], ["premium-pla", "Premium PLA"], ["rpla", "rPLA"], ["pla-colormix", "PLA ColorMix"], ["pla", "PLA"],
-  ["petg-tungsten-75", "PETG Tungsten 75%"], ["petg-carbon-fiber", "PETG Carbon Fiber"], ["petg-v0", "PETG V0"], ["petg", "PETG"],
-  ["asa", "ASA"], ["pc-blend-carbon-fiber", "PC Blend Carbon Fiber"], ["pc-blend", "PC Blend"], ["pvb", "PVB"],
-  ["pa11-carbon-fiber", "PA11 Carbon Fiber"], ["pa-nylon", "PA Nylon"], ["pp", "PP"], ["tpu-95a", "TPU 95A"], ["woodfill", "Woodfill"],
-];
-const title = (s) => s.split("-").map((w) => (w.length <= 3 && /\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
-
+import { finishFor } from "../lib/finish.js";
+import { approxHex, hexFromImage } from "../lib/color.js";
+const BASE = "https://prusament.com";
+const decode = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&#8211;|&#8212;/g, "-").replace(/&#0?39;|&#8217;/g, "'").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+export function parseMaterialPage(html) {
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html);
+  const line = h1 ? decode(h1[1]).replace(/^Prusament\s+/i, "").trim() : null;
+  const colors = [];
+  const re = /<img[^>]+src="([^"]+)"[^>]*>(?:(?!<img)[\s\S]){0,400}?<strong class="title">([\s\S]*?)<\/strong>/g;
+  for (const m of html.matchAll(re)) {
+    const name = decode(m[2]).replace(/^Prusament\s+\S+\s+/i, (x) => (line && x.toLowerCase().includes(line.toLowerCase().split(" ")[0]) ? "" : x)).trim();
+    if (name && !colors.some((c) => c.name === name)) colors.push({ name, imageUrl: m[1] });
+  }
+  return { line, colors };
+}
 export default {
   id: "prusament", name: "Prusament", website: "https://www.prusa3d.com", popularity: 4, enabled: true,
-  method: "sitemap+html", source: "prusa3d.com sitemap + pagine prodotto",
+  method: "sito del marchio", source: "prusament.com/materials (pagine delle linee)",
   async fetch({ http, knownHex }) {
-    const index = await http.text("https://www.prusa3d.com/sitemapindex.xml");
-    let maps = Array.from(index.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]).filter((u) => !/image/i.test(u));
-    const prod = maps.filter((u) => /product/i.test(u)); if (prod.length) maps = prod;   // se nessuna si chiama "product", le leggo tutte
-    const urls = new Set();
-    for (const sm of maps.slice(0, 25)) {
-      const xml = await http.text(sm);
-      for (const m of xml.matchAll(/<loc>(https:\/\/www\.prusa3d\.com\/(?:[a-z]{2}\/)?product\/prusament-[^<]+?)<\/loc>/g)) if (!/\/(?:[a-z]{2})\/product\//.test(m[1])) urls.add(m[1]);
-    }
-    const byLine = new Map();
-    for (const url of Array.from(urls).slice(0, 600)) {
-      const m = /\/product\/prusament-(.+?)\/?$/.exec(url); if (!m) continue;
-      const rest = m[1].replace(/-nfc$/, "").replace(/-\d+(?:-\d+)?(?:kg|g)$/, "");
-      const wMatch = /-(\d+(?:-\d+)?)(kg|g)(?:-nfc)?\/?$/.exec(m[1]);
-      const weightG = wMatch ? Math.round(parseFloat(wMatch[1].replace("-", ".")) * (wMatch[2] === "kg" ? 1000 : 1)) : null;
-      if (/sample|multi-pack|bundle|pellet|refill|set-|-set|kit/.test(rest)) continue;
-      const line = LINES.find(([p]) => rest === p || rest.startsWith(p + "-")); if (!line) continue;
-      const colorSlug = rest.slice(line[0].length + 1); if (!colorSlug) continue;
-      const colorName = title(colorSlug);
-      if (!byLine.has(line[1])) byLine.set(line[1], { name: line[1], type: typeFor(line[1]), weightG, url: "https://www.prusa3d.com/category/prusament/", colors: [] });
-      const mat = byLine.get(line[1]);
-      if (mat.colors.some((c) => c.name.toLowerCase() === colorName.toLowerCase())) continue;
-      const known = knownHex(line[1], colorName);
-      let hex = known ? known.hex : null, hexSource = known ? known.hexSource : null, imageUrl = null;
-      if (!known) {
-        try {
-          const html = await http.text(url);
-          const og = /<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i.exec(html) || /<meta[^>]+content="([^"]+)"[^>]+property="og:image"/i.exec(html);
-          imageUrl = og ? og[1] : null;
-          hex = imageUrl ? await hexFromImage(imageUrl, http) : null; hexSource = hex ? "swatch" : null;
-        } catch { /* pagina non letta */ }
-        if (!hex) { hex = approxHex(colorName); hexSource = hex ? "approx" : null; }
+    const idx = await http.text(`${BASE}/materials/`);
+    const links = Array.from(new Set(Array.from(idx.matchAll(/href="(https:\/\/prusament\.com\/materials\/[a-z0-9-]+\/)"/g)).map((m) => m[1])));
+    const out = []; const deadline = Date.now() + 180000;
+    for (const url of links.slice(0, 40)) {
+      let html; try { html = await http.text(url); } catch { continue; }
+      const { line, colors } = parseMaterialPage(html);
+      if (!line || !colors.length) continue;
+      const mat = { name: line, type: typeFor(line), weightG: /pc|pei|pa11|pp\b/i.test(line) ? 800 : 1000, url, colors: [] };
+      for (const c of colors) {
+        const kn = knownHex ? knownHex(line, c.name) : null;
+        let hex = kn ? kn.hex : null, src = kn ? kn.hexSource : null;
+        if (!hex && Date.now() < deadline) { hex = await hexFromImage(c.imageUrl, http); if (hex) src = "swatch"; }
+        if (!hex) { hex = approxHex(c.name); src = hex ? "approx" : null; }
+        mat.colors.push({ name: c.name, sku: null, hex, hexSource: src, finish: finishFor(c.name, line), imageUrl: c.imageUrl, url });
       }
-      mat.colors.push({ name: colorName, sku: null, hex, hexSource, finish: finishFor(colorName, line[1]), imageUrl, url });
+      out.push(mat);
     }
-    return Array.from(byLine.values());
+    return out;
   },
 };
