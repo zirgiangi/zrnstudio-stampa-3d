@@ -6,5 +6,6 @@ import { cleanTitle } from "../lib/shopify.js";
 export default shopifyAdapter({
   id: "elegoo", name: "Elegoo", website: "https://us.elegoo.com", store: "https://us.elegoo.com", popularity: 5, enabled: true,
   isFilament: (p) => /3d filaments?/i.test(p.product_type || ""),
-  lineFrom: (p) => cleanTitle(p.title, ["ELEGOO"]).replace(/\bRapid\b/i, "Rapid") || null,
+  exclude: /\b\d+\s*-?\s*packs?\b|bundle|combo|\b(?:5|10|20)\s*kg\b|\bkg\s*deal|sample|mystery/i,
+  lineFrom: (p) => cleanTitle(p.title, ["ELEGOO", "Elegoo"]) || null,
 });

@@ -6,8 +6,8 @@ import { shopifyAdapter } from "./_shopify-base.js";
 import { cleanTitle } from "../lib/shopify.js";
 export default shopifyAdapter({
   id: "geeetech", name: "Geeetech", website: "https://www.geeetech.com", store: "https://www.geeetech.com", popularity: 7, enabled: true,
-  exclude: /MOQ|rolls bundle|special bundle/i,
+  exclude: /MOQ|rolls bundle|special bundle|christmas|\bbundle\b|\b\d+\s*rolls?\b/i,
   isFilament: (p) => /filament/i.test(p.title),
-  lineFrom: (p) => cleanTitle(p.title, ["GEEETECH"]).split(" ").slice(0, 3).join(" ") || null,
+  lineFrom: (p) => cleanTitle(p.title, ["GEEETECH", "Geeetech"]) || null,
   cleanColor: (c) => c.replace(/\b\w/g, (m) => m.toUpperCase()),
 });

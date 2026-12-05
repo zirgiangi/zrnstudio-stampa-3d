@@ -21,9 +21,10 @@ export default {
   method: "sitemap+html", source: "prusa3d.com sitemap + pagine prodotto",
   async fetch({ http, knownHex }) {
     const index = await http.text("https://www.prusa3d.com/sitemapindex.xml");
-    const maps = Array.from(index.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]).filter((u) => /product/i.test(u) && !/image/i.test(u));
+    let maps = Array.from(index.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]).filter((u) => !/image/i.test(u));
+    const prod = maps.filter((u) => /product/i.test(u)); if (prod.length) maps = prod;   // se nessuna si chiama "product", le leggo tutte
     const urls = new Set();
-    for (const sm of maps.slice(0, 8)) {
+    for (const sm of maps.slice(0, 25)) {
       const xml = await http.text(sm);
       for (const m of xml.matchAll(/<loc>(https:\/\/www\.prusa3d\.com\/(?:[a-z]{2}\/)?product\/prusament-[^<]+?)<\/loc>/g)) if (!/\/(?:[a-z]{2})\/product\//.test(m[1])) urls.add(m[1]);
     }
