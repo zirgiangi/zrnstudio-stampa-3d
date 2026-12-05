@@ -17,7 +17,7 @@ export function crealityPage(html) {
   if (!name) { const og = /<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i.exec(html); if (og) name = og[1]; }
   const colors = [];
   for (const m of plain.matchAll(/"selectedOptions":\[([^\]]*)\]/g)) {
-    const c = /"name":"(?:Colou?r|Color Name|颜色)[^"]*","value":"([^"]+)"/i.exec(m[1]);
+    const c = /"name":"(?:Colou?r|Color Name|颜色|Options|Style)[^"]*","value":"([^"]+)"/i.exec(m[1]);
     if (c && !colors.includes(c[1].trim())) colors.push(c[1].trim());
   }
   return { name, colors };
@@ -28,9 +28,9 @@ export default {
   async fetch({ http, knownHex }) {
     const xml = await http.text(`${BASE}/sitemap_products.xml`);
     const urls = Array.from(new Set(Array.from(xml.matchAll(/<loc>([^<]+\/products\/[^<]+)<\/loc>/g)).map((m) => m[1])))
-      .filter((u) => /pla|petg|abs|asa|tpu|filament|pa6|pa12|nylon|\bpc\b/i.test(u) && !/printer|dryer|plate|kit|nozzle|hotend|value-pack|\d+kg|bundle|combo|sample|detector|box|cfs|holder|rack|glue|resin|laser/i.test(u));
+      .filter((u) => /(^|[-/])(pla|petg|abs|asa|tpu|pa6|pa12|pa|pc|pet|ppa|nylon|filament)([-/]|$)/i.test(u.split("/products/")[1] || "") && !/printer|dryer|plate|platform|board|kit|nozzle|hotend|value-pack|\d+kg-|bundle|combo|sample|detector|box|cfs|holder|rack|glue|resin|laser|lens|filter|pack|cutter|\/live-|mega/i.test(u));
     const byLine = new Map();
-    for (const url of urls.slice(0, 120)) {
+    for (const url of urls.slice(0, 200)) {
       let html; try { html = await http.text(url); } catch { continue; }
       const { name, colors } = crealityPage(html);
       if (!name || !colors.length) continue;

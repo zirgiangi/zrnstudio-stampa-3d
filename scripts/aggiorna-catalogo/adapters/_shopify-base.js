@@ -12,7 +12,8 @@ export function shopifyAdapter(cfg) {
       const filament = (p) => {
         const t = `${p.title} ${p.product_type} ${(p.tags || []).join(" ")}`;
         if (cfg.exclude && cfg.exclude.test(t)) return false;
-        if (/gift|sample|kit|random|mystery|resin|nozzle|printer|dryer|hotend|spare/i.test(p.title)) return false;
+        if (/gift|sample|\bkit\b|random|mystery|resin|nozzle|dryer|hotend|spare/i.test(p.title)) return false;
+        if (/printer/i.test(p.title) && !/filament/i.test(p.title)) return false;   // "3D Printer Filament" va tenuto
         if (!cfg.allowBundles && /bundle|pack of|\d+\s*rolls|\d+\s*pcs/i.test(p.title)) return false;   // le confezioni multiple ripetono i colori dei singoli
         return cfg.isFilament ? cfg.isFilament(p) : /filament/i.test(t);
       };
