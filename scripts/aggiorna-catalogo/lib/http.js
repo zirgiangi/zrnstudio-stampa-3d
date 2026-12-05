@@ -43,7 +43,7 @@ export function makeHttp({ delayMs = 1200, fixtures = null } = {}) {
     for (let attempt = 0; attempt < 3; attempt++) {
       await polite(url, delayMs);
       try {
-        const r = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: type === "json" ? "application/json" : "*/*" }, signal: AbortSignal.timeout(20000) });
+        const r = await fetch(url, { headers: { "User-Agent": USER_AGENT, Accept: type === "json" ? "application/json" : "*/*" }, signal: AbortSignal.timeout(45000) });
         if (r.status === 429 || r.status >= 500) { await sleep(3000 * (attempt + 1)); continue; }
         if (!r.ok) throw new Error(`HTTP ${r.status} per ${url}`);
         if (type === "json") return await r.json();
