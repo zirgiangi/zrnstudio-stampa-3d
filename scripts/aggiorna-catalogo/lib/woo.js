@@ -4,13 +4,14 @@ import { finishFor } from "./finish.js";
 import { typeFor } from "./ids.js";
 const decode = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&#8211;|&#8212;/g, "-").replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
-export async function wooProducts(http, base, { maxPages = 20 } = {}) {
-  const all = [];
+export async function wooProducts(http, base, { maxPages = 20, perPage = 100 } = {}) {
+  // perPage: null → niente "per_page" nell'indirizzo (alcuni robots.txt lo vietano): pagine da 10
+  const all = []; const size = perPage || 10;
   for (let page = 1; page <= maxPages; page++) {
-    const list = await http.json(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${page}`);
+    const list = await http.json(`${base}/wp-json/wc/store/v1/products?${perPage ? `per_page=${perPage}&` : ""}page=${page}`);
     if (!Array.isArray(list) || !list.length) break;
     all.push(...list);
-    if (list.length < 100) break;
+    if (list.length < size) break;
   }
   return all;
 }
