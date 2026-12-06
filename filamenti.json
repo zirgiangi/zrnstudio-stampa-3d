@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T16:00:00+01:00",
+  "updatedAt": "2026-12-06T09:13:32.362Z",
   "filamenti": [
     {
       "id": "f-esun-pla-basic-nero",
@@ -62,15 +62,10 @@
         {
           "s": "sealed",
           "pct": 100
-        },
-        {
-          "s": "low",
-          "pct": 10,
-          "label": "In esaurimento (in macchina)"
         }
       ],
       "weight": 1000,
-      "updatedAt": "2026-12-04T16:00:00+01:00"
+      "updatedAt": "2026-12-06T09:13:31.988Z"
     },
     {
       "id": "f-geeetech-petg-trasparente",
