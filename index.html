@@ -927,17 +927,165 @@ html { scroll-padding-top: 60px; }
 }
 
 </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%232E5E91'/><path transform='translate(80.7 210.1) scale(.3595)' fill='%23fff' d='M28.6658 10.6738H292.991V48.6727L94.9971 207.001H292.991V245H28.6658V207.001L226.66 48.6727H28.6658V10.6738ZM565.553 142.67C588.552 146.336 600.885 161.336 600.885 185.335V245H558.553V195.668C558.553 172.002 552.553 166.002 525.888 166.002H380.892V245H338.227V10.6738H513.221C567.886 10.6738 603.885 31.0065 603.885 81.3383C603.885 113.337 589.552 132.67 565.553 142.67ZM502.222 48.3393H380.892V128.67H502.222C526.554 128.67 558.22 128.67 558.22 88.3381C558.22 48.3393 526.554 48.3393 502.222 48.3393ZM903.941 204.335V10.6738H946.606V245H885.608L697.614 51.3393V245H654.949V10.6738H715.947L903.941 204.335Z'/></svg>">
+<link rel="stylesheet" href="fonts.css">
+<style id="brand-identity">
+/* =========================================================
+   18. BRAND IDENTITY v1.0 — colori, caratteri e logo
+   Ultimo strato: allinea il sito alla brand identity
+   (Nebbia/Notte, Blu Pianoro, atmosfera pastello, Manrope +
+   Monument Extended). Non cambia disposizione né elementi.
+   ========================================================= */
+:root {
+  /* Caratteri: Manrope per i testi, Monument Extended per i titoli
+     (se non è installato si usa Unbounded, che ha proporzioni simili) */
+  --font: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Monument Extended", "Unbounded", "Manrope", -apple-system, sans-serif;
+  --h1: clamp(34px, 6.2vw, 68px);
+  --h2: clamp(28px, 4.4vw, 48px);
+  --lead: clamp(18px, 2.2vw, 22px);
+
+  /* Base: Nebbia, Bianco, Inchiostro */
+  --bg: #f4f5f8;
+  --bg-alt: #eceef2;
+  --card: #ffffff;
+  --card-on-alt: #ffffff;
+  --text: #14171c;
+  --text-2: #5e6672;
+  --line: rgba(20, 23, 28, 0.10);
+  --track: rgba(20, 23, 28, 0.08);
+
+  /* Azione: Blu Pianoro */
+  --accent: #2e5e91;
+  --accent-hover: #244b75;
+  --accent-pressed: #1c3a5b;
+  --accent-text: #2e5e91;
+  --on-accent: #ffffff;
+  --accent-grad: linear-gradient(180deg, #3a6ba0 0%, #2e5e91 100%);
+  --accent-grad-hover: linear-gradient(180deg, #2f5f92 0%, #244b75 100%);
+  --accent-shadow: rgba(46, 94, 145, 0.28);
+
+  /* Semantici morbidi (coppie fondo + testo, contrasto AA) */
+  --ok-bg: #ddf1e3;   --ok-fg: #22603a;
+  --low-bg: #fbe6d6;  --low-fg: #8a4a1c;
+  --full-bg: #ddeaf8; --full-fg: #22507f;
+  --mid-bg: #eceef2;  --mid-fg: #3a4049;
+
+  /* Vetro e atmosfera (Cielo, Pesca, Salvia, Lavanda) */
+  --glass-tint-blue: rgba(46, 94, 145, 0.10);
+  --glass-shadow: 0 8px 32px rgba(20, 23, 28, 0.07), 0 1px 2px rgba(20, 23, 28, 0.04);
+  --blob-1: rgba(161, 200, 241, 0.85);
+  --blob-2: rgba(244, 213, 192, 0.85);
+  --blob-3: rgba(198, 234, 210, 0.85);
+  --blob-4: rgba(227, 206, 242, 0.85);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #050507;
+    --bg-alt: #101217;
+    --card: #171a20;
+    --card-on-alt: #1d2027;
+    --text: #eceef2;
+    --text-2: #a3aab5;
+    --line: rgba(255, 255, 255, 0.12);
+    --track: rgba(255, 255, 255, 0.12);
+
+    --accent: #9cc3ee;
+    --accent-hover: #bad5f3;
+    --accent-pressed: #d6e6f8;
+    --accent-text: #9cc3ee;
+    --on-accent: #14171c;
+    --accent-grad: linear-gradient(180deg, #b0d0f1 0%, #9cc3ee 100%);
+    --accent-grad-hover: linear-gradient(180deg, #c4dcf4 0%, #bad5f3 100%);
+    --accent-shadow: rgba(156, 195, 238, 0.22);
+
+    --ok-bg: rgba(34, 96, 58, 0.38);    --ok-fg: #9fdcb2;
+    --low-bg: rgba(138, 74, 28, 0.38);  --low-fg: #f2bf95;
+    --full-bg: rgba(46, 94, 145, 0.40); --full-fg: #b4d2f2;
+    --mid-bg: rgba(255, 255, 255, 0.10); --mid-fg: #c9ced6;
+
+    --glass-tint-blue: rgba(156, 195, 238, 0.14);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    --blob-1: #1b2a3d;
+    --blob-2: #33261f;
+    --blob-3: #1d2e25;
+    --blob-4: #2a2235;
+  }
+}
+
+/* Caratteri */
+body { font-family: var(--font); letter-spacing: -0.005em; }
+.hero h1, .section__head h2, .final h2 {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  letter-spacing: 0; line-height: 1.08;
+}
+h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .stock__pct, .flyout__big a { letter-spacing: -0.02em; }
+.eyebrow, .flyout__title {
+  font-family: var(--font-display); font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-text);
+}
+.btn, .chip, .segmented label { font-weight: 600; letter-spacing: 0; }
+
+/* Pulsanti e controlli in Blu Pianoro */
+.btn--primary, .chip[aria-pressed="true"] {
+  background: var(--accent-grad); color: var(--on-accent); border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.10), 0 6px 18px var(--accent-shadow);
+}
+.btn--primary:hover { background: var(--accent-grad-hover); }
+.btn--primary:active { background: var(--accent-pressed); }
+.btn--ghost:hover { color: var(--accent-text); }
+.bar__fill { background: linear-gradient(90deg, #9cc3ee, var(--accent)); }
+@media (prefers-color-scheme: dark) { .bar__fill { background: linear-gradient(90deg, #2e5e91, var(--accent)); } }
+.drop { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.drop.is-over { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.switch input:checked { background: var(--accent); }
+.peek__bubble { color: var(--on-accent); box-shadow: 0 6px 18px var(--accent-shadow); }
+.input { border-radius: 10px; }
+
+/* Barra in alto e pannello: Nebbia traslucida */
+.nav { background: rgba(244, 245, 248, 0.8); }
+.flyout { background: rgba(244, 245, 248, 0.97); }
+
+/* Footer: neutri freddi */
+.footer { background: #eceef2; color: #5e6672; }
+.footer a { color: #3a4049; }
+.footer a:hover { color: #14171c; }
+.footer__title { color: #14171c; }
+.footer__notes, .footer__legal, .footer__links li { border-color: #dee1e7; }
+.footer__cols li span { color: #5e6672; }
+@media (prefers-color-scheme: dark) {
+  .nav { background: rgba(5, 5, 7, 0.78); }
+  .flyout { background: rgba(16, 18, 23, 0.97); }
+  .footer { background: #101217; color: #a3aab5; }
+  .footer a { color: #dee1e7; }
+  .footer a:hover { color: #f4f5f8; }
+  .footer__title { color: #f4f5f8; }
+  .footer__notes, .footer__legal, .footer__links li { border-color: #262a31; }
+  .footer__cols li span { color: #a3aab5; }
+  .segmented__thumb { background: rgba(156, 195, 238, 0.22); }
+}
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+  :root { --glass-bg: #171a20; --glass-bg-strong: #1d2027; }
+}
+
+/* Pagina "Chi sono" */
+.poster__name { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; font-size: clamp(24px, 6.4vw, 40px); line-height: 1.1; }
+@media (prefers-color-scheme: dark) { a.prow::before { background: #1d2027; } }
+
+/* Titolo finale: sugli schermi stretti "Stampiamola." deve stare su una riga */
+.final h2 { font-size: clamp(26px, 6.2vw, 68px); }
+</style>
 </head>
 <body class="no-js">
 <!-- Logo ZRNSTUDIO (SVG originale, colore = currentColor: si adatta a chiaro/scuro) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="zrn-logo" viewBox="0 0 530 63"><path d="M5.83287 2.31971H59.6173V10.0516L19.3298 42.2681H59.6173V50H5.83287V42.2681L46.1203 10.0516H5.83287V2.31971ZM115.078 29.178C117.429 29.5398 119.215 30.4667 120.436 31.9588C121.657 33.4509 122.267 35.4178 122.267 37.8595V50H113.653V39.962C113.653 38.2891 113.473 37.0456 113.111 36.2317C112.749 35.3726 112.094 34.7848 111.144 34.4683C110.24 34.1066 108.861 33.9257 107.007 33.9257H77.5033V50H68.8218V2.31971H104.429C110.262 2.31971 114.784 3.49533 117.994 5.84656C121.25 8.15258 122.878 11.7699 122.878 16.6984C122.878 22.8478 120.278 27.0077 115.078 29.178ZM77.5033 9.98383V26.3294H102.191C104.497 26.3294 106.396 26.1938 107.888 25.9225C109.426 25.6512 110.76 24.9277 111.89 23.7521C113.02 22.5313 113.586 20.6548 113.586 18.1227C113.586 15.6358 113.02 13.8046 111.89 12.629C110.76 11.4081 109.426 10.6621 107.888 10.3908C106.396 10.1195 104.497 9.98383 102.191 9.98383H77.5033ZM183.932 41.7255V2.31971H192.614V50H180.202L141.949 10.5942V50H133.268V2.31971H145.68L183.932 41.7255Z"/><path d="M206.738 34.9402H210.726C210.726 44.6159 218.048 48.0809 236.027 48.0809C250.017 48.0809 257.339 45.4658 257.339 38.0129C257.339 30.6907 251.979 29.8408 234.065 28.7948C214.714 27.6833 208.699 24.7414 208.699 15.4579C208.699 6.17444 217.329 3.16711 233.739 3.16711C250.606 3.16711 259.366 8.13574 259.366 18.9883L255.378 18.9883C255.378 9.57402 247.598 6.63207 232.431 6.63207C218.244 6.63207 212.687 9.11639 212.687 15.5887C212.687 22.9762 218.244 24.2184 234.065 25.2644C252.109 26.4412 261.327 27.2257 261.327 37.8821C261.327 48.7346 250.867 51.5458 235.569 51.5458C216.806 51.5458 206.934 47.6886 206.738 34.9402ZM317.094 4.47465V7.93961L292.643 7.93961V50.2383H288.851V7.93961L264.4 7.93961V4.47465L317.094 4.47465ZM380.326 4.47465V27.9449C380.326 41.6739 373.788 51.5458 353.717 51.5458C333.581 51.5458 327.174 41.6739 327.174 27.9449V4.47465L330.966 4.47465V27.9449C330.966 37.8167 334.366 48.0809 353.717 48.0809C373.134 48.0809 376.534 37.7513 376.534 27.9449V4.47465H380.326ZM420.487 4.47465C432.843 4.47465 443.63 11.7968 443.63 27.3565C443.63 42.9161 432.843 50.2383 420.487 50.2383L391.721 50.2383V4.47465L420.487 4.47465ZM395.513 46.7733L418.722 46.7733C431.862 46.7733 439.642 40.4318 439.642 27.3565C439.642 14.2811 431.862 7.93961 418.722 7.93961L395.513 7.93961V46.7733ZM453.65 4.47465H457.442V50.2383H453.65V4.47465ZM495.537 51.5458C477.362 51.5458 467.425 41.9355 467.425 27.2911C467.425 12.7121 477.362 3.16711 495.537 3.16711C513.646 3.16711 523.649 12.7775 523.649 27.2911C523.649 41.8701 513.646 51.5458 495.537 51.5458ZM495.537 48.0809C510.77 48.0809 519.596 40.1703 519.596 27.2911C519.596 14.4773 510.835 6.63207 495.537 6.63207C480.239 6.63207 471.413 14.4119 471.413 27.2911C471.413 40.2357 480.304 48.0809 495.537 48.0809Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="zrn-logo" viewBox="0 0 2602 304"><path d="M28.6658 10.6738H292.991V48.6727L94.9971 207.001H292.991V245H28.6658V207.001L226.66 48.6727H28.6658V10.6738ZM565.553 142.67C588.552 146.336 600.885 161.336 600.885 185.335V245H558.553V195.668C558.553 172.002 552.553 166.002 525.888 166.002H380.892V245H338.227V10.6738H513.221C567.886 10.6738 603.885 31.0065 603.885 81.3383C603.885 113.337 589.552 132.67 565.553 142.67ZM502.222 48.3393H380.892V128.67H502.222C526.554 128.67 558.22 128.67 558.22 88.3381C558.22 48.3393 526.554 48.3393 502.222 48.3393ZM903.941 204.335V10.6738H946.606V245H885.608L697.614 51.3393V245H654.949V10.6738H715.947L903.941 204.335Z"/><path d="M1035.62 171.817C1035.62 187.667 1039.8 200.305 1048.15 209.73C1056.72 219.154 1070 226.009 1087.99 230.293C1105.98 234.362 1129.97 236.397 1159.96 236.397C1195.52 236.397 1221.86 232.649 1239 225.152C1256.13 217.441 1264.7 204.696 1264.7 186.918C1264.7 174.923 1261.28 166.034 1254.42 160.25C1247.78 154.467 1236.86 150.397 1221.65 148.041C1206.66 145.685 1182.88 143.543 1150.32 141.615C1117.76 139.687 1092.6 136.582 1074.82 132.298C1057.25 127.799 1044.62 121.159 1036.9 112.377C1029.41 103.595 1025.66 91.4931 1025.66 76.0709C1025.66 54.0086 1035.62 38.4793 1055.54 29.4831C1075.67 20.2726 1106.73 15.6674 1148.71 15.6674C1190.7 15.6674 1222.18 22.0933 1243.18 34.9451C1264.17 47.5827 1274.66 67.0746 1274.66 93.4208H1255.06C1255.06 78.2129 1250.89 66.2178 1242.53 57.4358C1234.18 48.4395 1221.76 42.1207 1205.26 38.4793C1188.98 34.6238 1167.99 32.696 1142.29 32.696C1118.73 32.696 1099.88 34.1954 1085.74 37.1942C1071.82 39.9787 1061.54 44.584 1054.9 51.0099C1048.47 57.4358 1045.26 66.0036 1045.26 76.7135C1045.26 88.7085 1048.47 97.8119 1054.9 104.024C1061.54 110.021 1072.03 114.412 1086.38 117.197C1100.73 119.981 1122.05 122.337 1150.32 124.265C1185.88 126.621 1212.33 129.299 1229.68 132.298C1247.03 135.082 1260.42 140.651 1269.84 149.005C1279.48 157.144 1284.3 169.568 1284.3 186.275C1284.3 211.336 1273.48 228.793 1251.85 238.646C1230.22 248.499 1198.84 253.426 1157.71 253.426C1125.58 253.426 1099.24 250.963 1078.67 246.036C1058.32 240.895 1042.79 232.435 1032.08 220.654C1021.59 208.659 1016.23 192.38 1016.02 171.817H1035.62ZM1558.37 22.0933V39.1219L1438.2 39.1219V247L1419.57 247V39.1219L1299.4 39.1219V22.0933L1558.37 22.0933ZM1869.12 137.438C1869.12 173.852 1858.95 202.34 1838.6 222.903C1818.46 243.252 1785.05 253.426 1738.35 253.426C1691.66 253.426 1658.24 243.252 1638.11 222.903C1617.98 202.34 1607.91 173.852 1607.91 137.438V22.0933L1626.54 22.0933V137.438C1626.54 166.783 1634.36 190.666 1650 209.087C1665.85 227.294 1695.3 236.397 1738.35 236.397C1781.62 236.397 1811.07 227.294 1826.71 209.087C1842.56 190.666 1850.49 166.783 1850.49 137.438V22.0933L1869.12 22.0933V137.438ZM2066.49 22.0933C2087.49 22.0933 2106.55 26.2701 2123.69 34.6238C2140.82 42.9775 2154.53 55.6151 2164.81 72.5366C2175.09 89.4582 2180.23 110.128 2180.23 134.547C2180.23 158.965 2175.09 179.635 2164.81 196.557C2154.53 213.478 2140.82 226.116 2123.69 234.469C2106.55 242.823 2087.49 247 2066.49 247L1925.12 247V22.0933L2066.49 22.0933ZM2057.82 229.971C2090.59 229.971 2115.87 222.046 2133.65 206.195C2151.64 190.131 2160.63 166.248 2160.63 134.547C2160.63 102.846 2151.64 79.0697 2133.65 63.2191C2115.87 47.1543 2090.59 39.1219 2057.82 39.1219L1943.76 39.1219V229.971L2057.82 229.971ZM2229.48 22.0933L2248.11 22.0933V247H2229.48V22.0933ZM2435.33 253.426C2405.99 253.426 2380.93 248.606 2360.15 238.968C2339.59 229.115 2323.95 215.192 2313.24 197.199C2302.53 179.207 2297.17 158.215 2297.17 134.225C2297.17 110.235 2302.53 89.3511 2313.24 71.5728C2323.95 53.7944 2339.59 40.0858 2360.15 30.447C2380.93 20.5939 2405.99 15.6674 2435.33 15.6674C2464.46 15.6674 2489.42 20.5939 2510.19 30.447C2530.97 40.0858 2546.71 53.9015 2557.42 71.8941C2568.13 89.6724 2573.49 110.45 2573.49 134.225C2573.49 158.215 2568.13 179.207 2557.42 197.199C2546.71 214.978 2530.97 228.793 2510.19 238.646C2489.42 248.499 2464.46 253.426 2435.33 253.426ZM2435.33 236.397C2459.96 236.397 2481.17 232.328 2498.95 224.188C2516.73 215.834 2530.22 204.054 2539.43 188.846C2548.86 173.423 2553.57 155.217 2553.57 134.225C2553.57 113.234 2548.86 95.1344 2539.43 79.9264C2530.22 64.7185 2516.73 53.0447 2498.95 44.9053C2481.38 36.7658 2460.18 32.696 2435.33 32.696C2410.49 32.696 2389.17 36.7658 2371.39 44.9053C2353.62 53.0447 2340.01 64.7185 2330.59 79.9264C2321.38 95.1344 2316.77 113.234 2316.77 134.225C2316.77 155.431 2321.38 173.745 2330.59 189.167C2340.01 204.375 2353.62 216.049 2371.39 224.188C2389.17 232.328 2410.49 236.397 2435.33 236.397Z"/></symbol></svg>
 
 <a class="skip-link" href="#main">Vai al contenuto</a>
 
 <!-- ============ NAVBAR ============ -->
 <header class="nav">
   <nav class="wrap nav__inner" aria-label="Principale">
-    <a class="nav__brand" href="#top" aria-label="ZRNSTUDIO, torna alla home"><svg class="logo logo--nav" viewBox="0 0 530 63" fill="currentColor" aria-hidden="true" focusable="false"><use href="#zrn-logo"/></svg></a>
+    <a class="nav__brand" href="#top" aria-label="ZRNSTUDIO, torna alla home"><svg class="logo logo--nav" viewBox="0 0 2602 304" fill="currentColor" aria-hidden="true" focusable="false"><use href="#zrn-logo"/></svg></a>
     <ul class="nav__links">
       <li class="nav__menu" id="nav-menu">
         <a class="nav__trigger" href="#top" aria-haspopup="true" aria-expanded="false" aria-controls="nav-flyout">Home</a>
@@ -984,7 +1132,7 @@ html { scroll-padding-top: 60px; }
   <!-- ============ 1. HERO ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap reveal">
-      <svg class="logo hero__mark" viewBox="0 0 530 63" fill="currentColor" role="img" aria-label="ZRNSTUDIO"><use href="#zrn-logo"/></svg>
+      <svg class="logo hero__mark" viewBox="0 0 2602 304" fill="currentColor" role="img" aria-label="ZRNSTUDIO"><use href="#zrn-logo"/></svg>
       <h1 id="hero-title">Stampa 3D, fatta bene.</h1>
       <p class="hero__sub">Ciao, sono <span class="giangi" tabindex="0">Giangi<a class="peek" href="chi-sono.html" aria-label="Ma chi sono? Vai al contatto"><span class="peek__face"><img src="data:image/webp;base64,UklGRsoUAABXRUJQVlA4WAoAAAAQAAAAYwAAfwAAQUxQSHsFAAABoEVtmyFJ+v6IGKxt27Zt27Zt27Zt27Ztu8dGVfzxfxedVd1V9e99REwAWi8RCEttf9CV9z3z1Y9DR/996+arnPX6W/cdv8l8CQBiioKOj0A8/DNlb479+vZDV5wKAGKUjpEQYhT02/R9kkVVSzGjqVFLUTV2H/jsycv3BxCjtJ/EKKjc9ztSC3vVSs5Gkj/fvOGEAKK0VwwAMMk8S66z1tNkKWylaTaSv12/egCitE8QYIYdb3vrXyVJLWx9yYXkR9tOAcR2ScC6zw9lZSnKNi1ayK5TJwNCW0Qs8gJJzWrG9i6F/Gm7gCitizh6NIsaO9KUfHtBILQq4XxS2blFOe6IhNiaiFNYN3a0kq/PiNSKgBVKNna4Zf6zOZL0noSvqOx8ZdkHIr2VcDAzPSzGm/pI6KWAV6gu0DKf7APpFcHkg2k+kHU+2T9Kb0QsR6ObNZ6H1DureFK0a0KEXghYUOmo8mEJoWeCSQfT/KDyXgTpEQTvUB1h5r0I0qOEC5k9YeZ9iNKTiPVZXGGdZyD2REL/X1hcMdV5EHoQgCeprjDzZsTmBFPfr4W+mv09EaSZEKb7nkZvlRshNoUnWaO7mYcgNRGxHjM9OqqpIO9QHVJu20zEklbosNliiM08wOyQcfBUkAaCKQbSXKrNKKFBlK2o9Fh5FWKDhJssu8TCLRArBFMPpPmk9lOSioTdqfTZOHYmVEbcZ9ktzl8l+ILFLZunQjDlYJpbWhWwAB0bOU1FxGos9MrGz1GRsD3VKypvbrAvs1vG4dNVneQYlYdXXe1Z4RtVl3tmHFp1p2dkrVvEs9T/gaf+F572bXzVU54ZB3RLuJbZs2+rrvZM+UDVab6dVHWwZ8Z1qo50zDh8+qrdHCv8OFZt71jmLegeZR0Wx/at6IPVaG6ZLVuBfjMVmlOFv/UFJMgtvz1JtzPvRkLEmfQ88wAkwWQDNatfVp8PIWIdFvpd+LkIEg6z7Fi265GQcDE9U26LhCiPUP0yDp8WgojHPFN7BBHAZH9a8SvzIElAuJ9Kt82GzowA7EKl35lPIAJ41YpjxdaXbj/T/Cr8GAEAfvIs87SQuv3gmHHQZKjocizz/omngQDI9NvY9c+gTRCAmmOVw6cTcc4sc31EjKepX2S2/ZCQla5nHoWELznywppreyBh6i3nnXQ8za3C1RABYO6aX8ZhU0IgfcLsjqk9gwAgwLPMQ5Aq5qi7ZTZsGggAwXQj3Mq8DxEVkw1yq9SXa9TnZxaflK8joDLgJapXm0msSriH2SXlR0HQ6CjzqXAlxAYRa7N4pLwNEQ0FMw2j+VNK11QSGiHgXaovpsbMY5HQZJKzmX0hWSufTRKlmYglaJ4UDj24i1wZEU0HedHUEeXGmP+GUxDQfMIOdCTzFvQFIOihyFRdVrxQ/jxhlJAiepxwPLMTxYYtiYBeFZl8kBUXTOurI6KXI/agupC5D/qg1yNepTqQeTESWiDLq1rHZd6JJC1AxLnMnab8bbIQ0EqJ/b6kdlbhX/MjoLUBCw9X66TCwfMjotUJuzF3UCm1VZDQ+oS7qR1TlLsioQ0l9P2B2iGF3AsJbRmx9OhiHaEcvRMS2jRiC2ZrP8v8Y1kktG0fnMTcdkq+MwsS2jjhKtbbyzLrZ/VBRDtLxJ2st5OSHy4PBLS3xD6Psd42ahx6Zh8kQbuLpBup1hZaaHfMCgR0oAiuIHPrtJCvrAZEQUdKxHYDadoSy4V8eX0gCjo2Yrb7SFPrJStK8uX1AQno5Ais9BjJrNYj00xy8CVrAhLR4SEAK985iKSpFquyooWkvr3HTIBEOBgCMO0+T//Dng5/4YwFAMQIJ2MEMOVGZ97//i9ja7Vafcx3z1y84xwAJAW0NwBWUDggKA8AAPBAAJ0BKmQAgAA+MRKHQqIhDCVjZhABglAGLB9GWr6bzpLZ/p+EOq3zYudfHt6pfMF52P9T/5HqE/Yv9rvei9EP9m9QD+0f4DrHP3D9gD9sPTa/bD4Nv3D/cz4Fv2B/9HWAf/XhTfQV4sfpPx787/xf6N/G/l5y/Ynfy376/t/zC/JL5u8Od5D/NP8ZxG9jPG2+i/6jkL+xvmv/6LyjvGV8y/pvuD/zL+k/7//Ee6//a/+f/L+iH85/y//g9wb+Tf0r/X/3D96P8x84nsh/bL2MP1dVBYdd85BZ+kLO2d/jthtuGc/YQq91a+1V6O68AxELz0/ydxkPUt26YB2ujxCBSfr9V+5BzlcdwBZnQLv/hgGBk2/eO1LPzG3ncO1dodlw07E3UcRS/NBgaHe2JU2PTMff4CZVOAsfB4zq6alBY30kQfqGr4S7v8FmivHuv8+ovmKHlRPZ5vJWGqUbcV4wFdSC2lg84eq/146NcYsyaflKIw0ZCUm5cRKx0skk66+c5i1wkPUy4a2bUfadVatY8n8Ggf90hyLyqGDtvpTQLKJnSuj/zbna3BWc2NtTHphr/vjLM8nm9X8aFtWRexnWwIzPfpT7i9f2HhwXupvBDaq8BkYDEfBnSaNi267QC5RDqdK5QzgwIeLH2I4ZasThCK0GiA259fuNxDA+LbX+5uqd2rcdyvsHk/5uE/Ah4AD+//Wsyg0CeZSNOtisrfULBemyDEHvR349+9RqWV32fpykoZWt/eFT3av1j/TIF/ez1Q+vDdV0a52CRbsLmctEnCeGgIgcQTMFqYf+7iIOCVNpsAsN/6AtQVMDinryRC6jPEbtC3cCwhCDf5Ec7VjDRz+zxDSaeiS3v7XqsDn/vtU68mS6Mmy+bWMxzHxqjROXtg5v01EX7ddaOcOAU0G81wwGw/kFa+pdgT0VIMgDBLHA5ohD00NgbRdr/aaIHkhEteIsApi/Pe0uSPRX5b71U1YPk/sBE46JgcHUT3iV+kur9GDT/3hFmdonffS3vLmzsicP14d+3IzfvQ4chpUd2sDdAqRywAt/BouEcFs0D4im+BKLicgKh9I+ivU2gxEqwIDxQay8Av/MK8XDPDzI19XoY2vhn1MmWBF5CNUeY2c15aHqMpDc4yiKfO+Csq+koSv5MN1zgoY3UJEbnWSRSQGD3gSE7eFdgV0ZBpU632xLWd8hZ0Y1/fCndw5qrULt3aWP/CocHoqt+syJLJiD59w6m7hCsS40dcQHH5m8OM+PjikWnMnMIpShSzJ+UmTKzWaDxdZN1awS4Q5TsPD1L47ni3H2zBqMMnaD1u/OpBxqRZIPftXA/X7P8P0POI3rJEUXMF4XngnfDF+g+Fyaz7diWkhB9nxUfMY6gHlMOEIUC4kEbnvnQl+A/KkU6layIlZ9oV8lef649vDgHsfvGrq4XC5yYylB+E5q2BVAllbHvPi0v4txeH+iJl495+P2t8DlYZrHSrarN3dZ/geypKNdqqIntCg9/Hhbs7x+0OcATj9DWRrjUjBy2vp9hQzc23AbxkPq/QRXV/R57Kd8aMr6rpfk8ngjtqfAlOS7LZF83kfBGl3RGyHyjH3QaF16fobA4BA50BMw5mFITAQfdgmREatjUP8JIeAJGSiIHxV4kyjp7Yn6Ym64U3SZPl2cb9+4urzqUUbH3sLF4q4iMtxF9VPVNqeDbAoF6vSsI6AqJf1GdcQjqvQYP479M7Up8xzbfV3v0gvtrfYVYhxg7WOvYLJ9y7lYBWPBPSCjgu0uZU3bw6T0gd67m6GqPi53HNGaKkrNNx7CDveKwj/TOz7JchuhHgVXPdzQZjvEQcajz6JlQX4AJlfSXmSCzmWgCzl7GkTty2IkfkR2YKbPAQlgwOr/KsjEap2LTL8OjKr7HubzPo8BJxp0N+PuTdj//fPtUJkNgite8y9xKbZ8Kd4GnFMDbV+xSiz8eyUUgVRWBDO5L6Dn/j2c2Aku/JJCWTxGOosanscK4ZYFl4ewXTMehqfRinPV+srzur5x2+AWH4QjdVK5XvJ5+RKz3wfZ8SItBSiT/9gW6j4reUXOaE577vCnBh4oYbPLZP5l2f+yyk2ECaqGzvTvD4oQfoIDkPgWwxckAgmq/cs//JwLKahpXLqZzf4d4Q2wJA+RhyNc8qMPUOr/5uP1O5oZHT0aw/lCB4/35dKvyUAP/9913HT+uuecTq9/vnZ36Y16JRTmF+i35iUuv60Tosc5uD5Cln2KMwI/0t6Qe8do3NQ+/AmOw+N402jOrh+phvIg06M3iosQymX1pdg1ymPjP7y2S19ttnWbFmNsmnCES7navE46yU08UegQELShQ8bhHuREyVWy5pISpYD4uFz51hObayr9ToC7k+dYr3rb0XqkNBah3e6QrLJCPV9OAIMa49OO3l0un4fjaybnKvlA42Vckfur/73t9VlUw22Kh6PiPSaQA9km9Kblsf5n0I3lY0H4w99t/+7Z2W9WoFFrWag5u+c+5o3/CSIrMEFcxYixlD/lXWdMSPHinlpxK1SeugWGMOJJucurssnD7oAFqebCdjG6mvqQ8gV+2ZBHlCHPpmo2ZhwmuPs+8QSYI2tyJzP+80EAEyZ02oiTsmicg4tmX272uxvgroagn53KxmFwVXFzYF/6P4u/3QnOHXmIH9avx2Zj1YXRW1ZYZlMVxUrzhnGYKIurfMWZkIyq458T72UW00HjSdJ5RxKL1LYzjnVNm93xcnprn1Lcz5690uJJMdCG9GmgNZix7JcMqV4VG9j/hYM7WKqeG1BbPf/Z8T1czi1MzvMIvkxXGmZy2DATp2V3XsLwpkuiAShpUmY+WNXWwcv/bjievnDGG5AD2A0u+PUcFSLbnHHemm98coeziQuYBHTzE6pbSLehNQdTJe+yE7qmdDuZaRT3WDlfwHhsZJY1WbAMHOrPjhwYJQKZFRzDV5zOQd4GIS1kRpgZtVNvwM60A3Z+ysHUo+7MdfC1EzjY6SN6/ZjVUX68BefGEw+bcDpX2D2rjXiEjW0PdZsY5AxGvHap2bLTf5HfXtTWbCPTzfjUcwA1ppup/sXxkYoT8P6HP58tz0bY0HGm0w+AOj5YzElgIB8kmIa5Qkk2jhWMcfCIV3KD3kLw+j/vjO9Y33NELLs9t7BLiwDn7t4yURcq4uWvGZDWuc4AhXonNFgOBR95RMiQpX1wgT7xxa+7z6GI80hc5N/x//1GalXTf8QV8UXD7UbkybTSQ5Kuv5keimTntdYkd3FxRWVZpi3vUhluneu7HbktPRkfOq7p6dHvLNzx24SReCN2cuyd0C3z/P0cgn+BsAHEeDGbOzzf5n1dHT17rYBQCK74bwYYI+8jdIkYJCy2zpOGPMM1J/QuRQn4s/fGqIqOXWnHqxc9iLawH+17ZYULX19Jd4Uf2ukk5X+Yhs6zZ1GrJXjKVXbRm5Ik3KnTvp90bxqF8VeKQ7vX9lmDf3itu5l136ybVcHdJKpQ9FiST+XPtEfyFL/F5X/1/3bpjIrVy4csj9yFR/h1L+WXkLP7F9gFJjVQ0DdQ2LLd1hmjhffZxiSb3UG44Luc2/kjzYRE9HWCO9WQj+RZNBfNsNDazyVTdUZcaaQ8Q+ejPgy7JNt3pgEtfoSXlyH7z7r5hdqTMIq0+jrQC53qwBdXmubcfMCVP1Ya96Gp95ZqCOARCxYnixgghKuhFY0CWr4988W2813lyWmbZxA95x8DG6wVyVPEeaEBDJhPHx5U93lAygZYrQKL79a+BvVOWloTOzV5RPq0Ogj8p8LqzxkDO5xzWPALnEo5eFlSLbmc+u1zfMc0IaeovdGXDDhoxq0uRGuHXKCWATl7F+/HXx7NjzzP75QMvxEWjSaQrtxN+byxeCd63QOeY4sTVOLXbmXOlCHqn2v2xwAVvFC14ad+KBtaxGTKd/fXhJ59d6DuYnYLK1CeusMZRTGMgh5S5wooQoM0soiaurEF5MJJP4WbNaP/CLCAVDboyg1GhT+aY0cIL3iNps7ZybfYhJdH3wSkFw1uSj0vXWJAfB9AnWJmZhfDt8aO7L9EuN4I0bV3mqQce3045y5nnLHUF9FrkQgk0/0H16MAZ1EJp4DA55KatUG5+TOD46YYTaUSiI6tFPkh94O9XwddxsnlaOWkK/GqdGEwPQGRK78mo+ja7Kn5qVE4lJ7SermZEbX4T91SkILFdYqzvqJu3hX5dcMgG2w+5wAPYf/JzgBEru7ExQaXsiSyv1CwxAGJCjGxpQH/yV2ehny9SeSmMuiO0ZKra6EsTHNb0ynY1YX1/95du8G5ybIe0t4IQMRm5wCuWsjbrVlgnou5m+vvo20Eh2uxrEO5KhlC+042cS0Idzcmrwlk88Kc4HkHsWfGsMvnxRWyYkmBvcL82E0GtMhQKJ97WRVYFsrRLWxrKIdsaM8MQsl9rZjxDDX+I3OW2T0GJtcqgUJxaISNzvPz8toMIcDI8gAF4TQNIwRC2S7XtaMaUFSmM27PAXih/nJXOV9a6EtFtSTTiWR9xP0qwe0BFtCA1ZK8IlSBHAU8pXkePU1ZCdrUsDaLrNsj6Tw4z1mmm8x89Bf0JGk+o/2B56txK6SJa8GS+WOX5AB8XJGB0sNHbMH1Fo++2DisQbwmX5dBt8aknEukv/FZYAckSykzElRRzhvgD17oPFi1A/ztTJWhpIdi+qjyOwH//5iNlhI1f/ycKzzbscAj/oqcT4fCl/gxuOc/OA/LOT2MrmlqtrDsmwF5ufTdU2e7T9/s3vYg+rc28QEo+dWNwNgBZhZkuSoDhCu0QBv/OHYzTyLCAehxVCmShyGChTow9HBLmjeCOUTUdyXsyxN+N/OL9rX5Et+Pc8/xcjnZ2e0TGZSlEDt4Lp7AKMyIfi4JSzKqJM/dDHIaa4NC6k1/WbFJ4XwBAOIRIC69J82uYKsqwJC160Z+6+04FEFkM0UyHoMi3M+1yiRf9PcwgpVsHuQO+cXin/+U0G7dTZ6UCs1OakUNSlTT4cARYUPQokpwOvhcZvJZb4LpBJrp/y4slgmaJPF1HxOZ0xtYkvA2QgbtK8ovQ1nqVT45ilO6y0gDisH7BMJMEuCZwae99P9q6pAnEuiWmTdppJgWGPgHov5/Mt21HI3kAGpkbkcgNgZ+32QFf9pd9ifCdlm3f651zK/KyAAAAAA=" alt="" width="100" height="128"></span><span class="peek__bubble">Ma chi sono?</span></a></span> di ZRNSTUDIO. Tu mi mandi l'idea, io ti dico materiale, tempi e prezzo. Poi la stampo e mi prendo i complimenti.</p>
       <div class="hero__cta">
