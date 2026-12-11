@@ -928,6 +928,13 @@ html { scroll-padding-top: 60px; }
 
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%232E5E91'/><path transform='translate(80.7 210.1) scale(.3595)' fill='%23fff' d='M28.6658 10.6738H292.991V48.6727L94.9971 207.001H292.991V245H28.6658V207.001L226.66 48.6727H28.6658V10.6738ZM565.553 142.67C588.552 146.336 600.885 161.336 600.885 185.335V245H558.553V195.668C558.553 172.002 552.553 166.002 525.888 166.002H380.892V245H338.227V10.6738H513.221C567.886 10.6738 603.885 31.0065 603.885 81.3383C603.885 113.337 589.552 132.67 565.553 142.67ZM502.222 48.3393H380.892V128.67H502.222C526.554 128.67 558.22 128.67 558.22 88.3381C558.22 48.3393 526.554 48.3393 502.222 48.3393ZM903.941 204.335V10.6738H946.606V245H885.608L697.614 51.3393V245H654.949V10.6738H715.947L903.941 204.335Z'/></svg>">
+<script>
+/* Su dispositivi non Apple: Inter al posto di SF Pro Display (caricato solo lì) */
+(function(){var d=document.documentElement,n=navigator,u=n.userAgentData,p=(u&&u.platform)||n.platform||'';
+var apple=/mac|iphone|ipad|ipod/i.test(p)||/iPhone|iPad|iPod|Macintosh/.test(n.userAgent);
+d.classList.add(apple?'is-apple':'no-sf');
+if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='inter.css';document.head.appendChild(l);}})();
+</script>
 <link rel="stylesheet" href="fonts.css">
 <style id="brand-identity">
 /* =========================================================
@@ -1082,6 +1089,14 @@ body { letter-spacing: -0.022em; }
 .btn, .chip, .segmented label { font-weight: 500; letter-spacing: -0.01em; }
 .hero h1, .section__head h2, .final h2, .poster__name { font-weight: 200; }
 .t-pieno { font-weight: 600; }
+
+/* Dispositivi non Apple: Inter con spaziatura tarata per somigliare a SF Pro Display */
+html.no-sf { --font: "Inter", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html.no-sf body { letter-spacing: -0.026em; font-optical-sizing: auto; font-feature-settings: "kern" 1, "calt" 1; }
+html.no-sf .hero__sub, html.no-sf .section__head p, html.no-sf .final p, html.no-sf .pricing__desc { letter-spacing: -0.03em; }
+html.no-sf .nav__links a, html.no-sf .footer, html.no-sf .flyout__small a, html.no-sf .badge, html.no-sf .mat__brand,
+html.no-sf .mat__note, html.no-sf .calc__hint, html.no-sf .price-table thead th, html.no-sf small { letter-spacing: 0; }
+html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { letter-spacing: -0.028em; }
 </style>
 </head>
 <body class="no-js">
