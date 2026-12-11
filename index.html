@@ -1074,6 +1074,14 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
 
 /* Titolo finale: sugli schermi stretti "Stampiamola." deve stare su una riga */
 .final h2 { font-size: clamp(26px, 6.2vw, 68px); }
+
+/* Testi in SF Pro Display (come in origine); i titoli restano in Monument Extended/Unbounded.
+   Titoli "pieno + sottile" come il logo: base sottile, parole chiave piene. */
+:root { --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+body { letter-spacing: -0.022em; }
+.btn, .chip, .segmented label { font-weight: 500; letter-spacing: -0.01em; }
+.hero h1, .section__head h2, .final h2, .poster__name { font-weight: 200; }
+.t-pieno { font-weight: 600; }
 </style>
 </head>
 <body class="no-js">
@@ -1133,7 +1141,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap reveal">
       <svg class="logo hero__mark" viewBox="0 0 2602 304" fill="currentColor" role="img" aria-label="ZRNSTUDIO"><use href="#zrn-logo"/></svg>
-      <h1 id="hero-title">Stampa 3D, fatta bene.</h1>
+      <h1 id="hero-title"><span class="t-pieno">Stampa 3D,</span> fatta bene.</h1>
       <p class="hero__sub">Ciao, sono <span class="giangi" tabindex="0">Giangi<a class="peek" href="chi-sono.html" aria-label="Ma chi sono? Vai al contatto"><span class="peek__face"><img src="data:image/webp;base64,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" alt="" width="100" height="128"></span><span class="peek__bubble">Ma chi sono?</span></a></span> di ZRNSTUDIO. Tu mi mandi l'idea, io ti dico materiale, tempi e prezzo. Poi la stampo e mi prendo i complimenti.</p>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#prezzi">Vedi i prezzi</a>
@@ -1150,7 +1158,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">La macchina</span>
-        <h2 id="macchina-title">Bambu Lab A1.</h2>
+        <h2 id="macchina-title">Bambu Lab <span class="t-pieno">A1.</span></h2>
         <p>Veloce, precisa e si calibra da sola.</p>
       </div>
 
@@ -1184,7 +1192,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">Gli ugelli</span>
-        <h2 id="ugelli-title">Veloce o fine.<br>Scegli tu.</h2>
+        <h2 id="ugelli-title"><span class="t-pieno">Veloce o fine.</span><br>Scegli tu.</h2>
       </div>
 
       <div class="cards-2">
@@ -1221,7 +1229,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">Materiali</span>
-        <h2 id="materiali-title">Quello che ho in casa.</h2>
+        <h2 id="materiali-title">Quello che ho <span class="t-pieno">in casa.</span></h2>
         <p>Le scorte cambiano spesso: se un colore ti serve, chiedimi prima.</p>
       </div>
 
@@ -1236,7 +1244,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">Prezzi</span>
-        <h2 id="prezzi-title">Paghi le ore.<br>Niente sorprese.</h2>
+        <h2 id="prezzi-title"><span class="t-pieno">Paghi le ore.</span><br>Niente sorprese.</h2>
         <p>Guarda il listino, oppure carica il tuo modello e ti calcolo una stima.</p>
       </div>
 
@@ -1442,7 +1450,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">Come funziona</span>
-        <h2 id="come-title">Quattro regole.<br>Tutto qui.</h2>
+        <h2 id="come-title"><span class="t-pieno">Quattro regole.</span><br>Tutto qui.</h2>
       </div>
 
       <ol class="steps">
@@ -1473,7 +1481,7 @@ h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .sto
   <!-- ============ 7. CTA FINALE ============ -->
   <section class="section final" aria-labelledby="final-title">
     <div class="wrap reveal">
-      <h2 id="final-title">Hai un'idea?<br>Stampiamola.</h2>
+      <h2 id="final-title">Hai un'idea?<br><span class="t-pieno">Stampiamola.</span></h2>
       <p>Mandami un file, una foto o anche solo due righe. Ti rispondo io.</p>
       <a class="btn btn--primary js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao! Ho un'idea da stampare in 3D.">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
