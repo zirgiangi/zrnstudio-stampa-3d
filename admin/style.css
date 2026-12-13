@@ -923,3 +923,55 @@ a.a-cell:hover { text-decoration: none; }
 .a-disclosure > summary .a-cell { pointer-events: none; }
 .a-disclosure > summary svg { transition: transform 0.25s ease; }
 .a-disclosure[open] > summary svg { transform: rotate(90deg); }
+
+
+/* =========================================================
+   Animazioni come nel Gestionale: tocco "a molla", entrata delle schermate
+   ========================================================= */
+:root { --g-ease: cubic-bezier(0.2, 0.8, 0.2, 1); --g-spring: cubic-bezier(0.34, 1.4, 0.5, 1); }
+
+/* Pulsanti */
+.btn { transition: transform .25s var(--g-spring), box-shadow .25s var(--g-ease), background-color .2s var(--g-ease), border-color .2s var(--g-ease), filter .2s var(--g-ease); }
+.btn:active { transform: scale(0.96); }
+.a-barbtn { transition: transform .25s var(--g-spring), opacity .2s var(--g-ease), background-color .2s var(--g-ease); }
+.a-barbtn:active { opacity: 0.5; transform: scale(0.92); }
+.a-barbtn--icon:active { opacity: 1; transform: scale(0.86); }
+.a-search__clear { transition: transform .25s var(--g-spring), opacity .2s var(--g-ease); }
+.a-search__clear:active { transform: translateY(-50%) scale(0.85); }
+.chip { transition: transform .25s var(--g-spring), background-color .25s var(--g-ease), border-color .2s var(--g-ease), color .2s var(--g-ease), box-shadow .25s var(--g-ease); }
+.chip:active { transform: scale(0.94); }
+
+/* Righe e celle: si illuminano con una dissolvenza */
+.a-cell { transition: background-color .2s var(--g-ease), transform .25s var(--g-spring); }
+.a-cell:active { transform: scale(0.985); }
+.a-row__body { transition: background-color .2s var(--g-ease); }
+
+/* Campi */
+.a-search input, .a-field input, .a-field textarea, .a-field select { transition: border-color .2s var(--g-ease), box-shadow .2s var(--g-ease), background-color .2s var(--g-ease); }
+
+/* Barra delle schede */
+.a-tab { transition: background-color .3s var(--g-ease), color .2s var(--g-ease), transform .25s var(--g-spring); }
+.a-tab svg { transition: transform .35s var(--g-spring); }
+.a-tab:active { transform: scale(0.92); }
+.a-tab[aria-selected="true"] svg { transform: translateY(-1px) scale(1.06); }
+
+/* Entrata delle schermate: gli elementi salgono uno dopo l'altro */
+@keyframes g-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.a-view.g-in > .a-inner > * { animation: g-rise .45s var(--g-ease) both; }
+.a-view.g-in > .a-inner > :nth-child(2) { animation-delay: .04s; }
+.a-view.g-in > .a-inner > :nth-child(3) { animation-delay: .08s; }
+.a-view.g-in > .a-inner > :nth-child(4) { animation-delay: .12s; }
+.a-view.g-in > .a-inner > :nth-child(5) { animation-delay: .16s; }
+.a-view.g-in > .a-inner > :nth-child(n+6) { animation-delay: .2s; }
+
+/* Avvisi con il rimbalzo del Gestionale */
+.a-toast { animation-timing-function: var(--g-spring); }
+
+@media (hover: hover) {
+  .btn--primary:hover { filter: brightness(1.06); }
+  .a-tab:hover:not([aria-selected="true"]) { color: var(--text); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .a-barbtn, .chip, .a-cell, .a-tab, .a-tab svg, .a-search__clear { transition-duration: .01ms !important; }
+  .a-view.g-in > .a-inner > * { animation: none !important; }
+}

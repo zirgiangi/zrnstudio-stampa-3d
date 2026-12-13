@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.5",
+  version: "1.0.6",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -529,7 +529,12 @@ if (window.visualViewport) {
 const views = { home: "#v-home", catalog: "#v-catalog", settings: "#v-settings" };
 const pushStack = [];
 function showView(id) {
-  $$(".a-view").forEach((v) => v.setAttribute("aria-hidden", String(v.id !== id)));
+  $$(".a-view").forEach((v) => {
+    const on = v.id === id, was = v.getAttribute("aria-hidden") === "false";
+    v.setAttribute("aria-hidden", String(!on));
+    // entrata animata solo quando si cambia scheda
+    if (on && !was && !reduceMotion) { v.classList.remove("g-in"); void v.offsetWidth; v.classList.add("g-in"); setTimeout(() => v.classList.remove("g-in"), 900); }
+  });
   observeLargeTitle($("#" + id));
 }
 function setTab(tab) {
