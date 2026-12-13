@@ -1096,3 +1096,66 @@ body::before { filter: blur(40px); }
 .a-search > svg { z-index: 1; }
 .a-group__foot { margin: -6px 0 20px; padding: 0 20px; }
 .a-group__title { margin-top: 6px; }
+
+/* =========================================================
+   RIFINITURE — piccoli dettagli coerenti in tutta l'app
+   ========================================================= */
+/* L'elenco dentro la scheda non lascia spazio sotto l'ultima riga: il tocco arriva fino al bordo */
+.a-group > .a-list, .a-group .a-list { margin: 0; }
+.a-group > :last-child { margin-bottom: 0; }
+.a-group { isolation: isolate; }
+
+/* Il tocco su righe e celle colora tutta la riga senza rimpicciolirla (niente fessure ai bordi) */
+.a-cell:active { transform: none; }
+.a-cell, .a-row__body { -webkit-tap-highlight-color: transparent; }
+.a-row__body:active, .a-cell:active, .a-disclosure > summary:active .a-cell { background: var(--g-tint); }
+.a-row.is-swiping .a-row__body:active { background: var(--a-sheet-bg); }
+
+/* Separatori tutti allineati al testo */
+.a-cell + .a-cell::before,
+.a-field + .a-field::before, .a-field + .a-cell::before, .a-cell + .a-field::before { left: 18px; background: var(--a-sep); }
+.a-spoolbox + .a-spoolbox::before { left: 18px; }
+
+/* Righe dei moduli: stessa altezza e stessi margini delle celle */
+.a-field { min-height: 52px; padding: 6px 18px; }
+.a-field input[type="text"], .a-field input[type="url"], .a-field input[type="number"], .a-field select { font-size: 16px; }
+.a-field--stack { padding-top: 12px; padding-bottom: 12px; }
+.a-cell__val { color: var(--text-2); }
+.a-cell__chev { color: var(--text-3, rgba(127,127,127,0.6)); }
+
+/* Pulsanti − e + a pillola, nello stile del Gestionale */
+.a-stepper { border-radius: 999px; background: var(--track); padding: 2px; gap: 2px; }
+.a-stepper button { width: 44px; height: 34px; border-radius: 999px; color: var(--accent); font-size: 20px; font-weight: 500;
+  transition: background-color .2s var(--g-ease), transform .25s var(--g-spring); }
+.a-stepper button + button { border-left: 0; }
+.a-stepper button:active { background: var(--glass-bg-strong); transform: scale(0.9); }
+.a-stepper button[disabled] { opacity: 0.3; }
+
+/* Pulsante "…" delle righe */
+.a-row__more { transition: background-color .2s var(--g-ease), transform .25s var(--g-spring); }
+.a-row__more:active { background: var(--g-tint); color: var(--accent); transform: scale(0.88); }
+
+/* Azioni allo scorrimento: colori del brand */
+.a-row__act--edit { background: #5e6672; }
+.a-row__act--del { background: #c4372f; }
+
+/* Finestre di conferma e menu */
+.a-alert { border-radius: 24px; }
+.a-alert__btns button { color: var(--accent); min-height: 48px; font-size: 16px; transition: background-color .2s var(--g-ease); }
+.a-alert__btns button:active { background: var(--g-tint); }
+.a-alert__btns .is-danger, .a-asheet .is-danger { color: #c4372f; }
+.a-asheet__group { border-radius: 22px; }
+.a-asheet button { color: var(--accent); transition: background-color .2s var(--g-ease); }
+.a-asheet button:active { background: var(--g-tint); }
+@media (prefers-color-scheme: dark) { .a-alert__btns .is-danger, .a-asheet .is-danger { color: #f2a4a4; } }
+
+/* Fogli: intestazione e maniglia */
+.a-sheet__head .a-barbtn { font-size: 16px; }
+
+/* Spazio in fondo: l'ultima scheda non finisce sotto la barra */
+.a-view { padding-bottom: calc(var(--a-safe-bottom) + var(--a-tab-h) + 44px); }
+
+/* Testi di aiuto sotto le schede, tutti uguali */
+.a-group__foot { font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.a-asheet button { font-size: 17px; min-height: 54px; }
+.a-row.is-dragging { border-radius: 22px; }
