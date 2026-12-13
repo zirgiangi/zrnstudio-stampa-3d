@@ -621,7 +621,7 @@
     $("#hm-date").textContent = now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
     const nome = db.profile.nome || ME.name;
     const h = now.getHours();
-    $("#hm-title").innerHTML = '<span class="pieno">' + (h < 13 ? "Buongiorno" : h < 18 ? "Ciao" : "Buonasera") + "</span> ";
+    $("#hm-title").innerHTML = '<span class="pieno">' + (h < 13 ? "Buongiorno" : h < 18 ? "Ciao" : "Buonasera") + "</span><br>";
     $("#hm-title").append(nome);
     $("#hm-doc-l").textContent = hasPiva() ? "Nuova fattura" : "Nuova ricevuta";
     // bozza
