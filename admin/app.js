@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.8",
+  version: "1.0.9",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -1362,9 +1362,6 @@ function renderSettings() {
       <a class="a-cell a-cell--accent" href="${esc(CONFIG.siteUrl)}" target="_blank" rel="noopener"><span class="a-cell__main">Apri il sito</span>${ICON.ext}</a>
       <button class="a-cell" type="button" id="s-history"><span class="a-cell__main">Cronologia modifiche</span>${ICON.chev}</button>
     </div>
-    <p class="a-group__title">Icona dell'app</p>
-    <div class="a-group"><div class="a-icons">${ICONS.map(([k, l]) => `<button class="a-icon-opt" type="button" data-icon="${k}" aria-pressed="${k === icon}"><img src="icons/${k}-180.png" alt="" width="90" height="90" loading="lazy">${esc(l)}</button>`).join("")}</div></div>
-    <p class="a-group__foot">Su iPhone l'icona della Home si cambia così: scegli qui la variante, poi rimuovi l'app dalla Home e aggiungila di nuovo da Safari.</p>
     <div class="a-group">
       <div class="a-cell" style="cursor:default"><span class="a-cell__main">Versione</span><span class="a-cell__val">${esc(CONFIG.version)}</span></div>
       <button class="a-cell" type="button" id="s-clear"><span class="a-cell__main">Svuota la copia salvata</span></button>
@@ -1396,11 +1393,6 @@ function renderSettings() {
     if (!(await confirmBox("Uscire?", state.queue.length ? `Hai ${state.queue.length} modifiche non ancora salvate su GitHub: andranno perse.` : "Il token verrà cancellato da questo telefono.", "Esci", true))) return;
     store.del("token"); store.del("queue"); state.token = ""; state.queue = []; showWelcome();
   });
-  $$("[data-icon]", root).forEach((b) => b.addEventListener("click", () => {
-    store.set("icon", b.dataset.icon); applyTouchIcon(); haptic();
-    $$("[data-icon]", root).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    alertBox("Icona scelta", "Per applicarla: rimuovi l'app dalla Home e aggiungila di nuovo da Safari (Condividi → Aggiungi alla schermata Home).");
-  }));
 }
 async function testToken() {
   const res = { repo: null, read: null, write: null, actions: null, user: null };
@@ -1446,7 +1438,7 @@ const darkMQ = matchMedia("(prefers-color-scheme: dark)");
 const themeLogo = () => (darkMQ.matches ? "icons/dark-180.png" : "icons/default-180.png");
 function applyThemeLogos() { $$(".js-themelogo").forEach((img) => (img.src = themeLogo())); }
 darkMQ.addEventListener ? darkMQ.addEventListener("change", applyThemeLogos) : darkMQ.addListener(applyThemeLogos);
-function applyTouchIcon() { const v = store.get("icon", "default"); const l = $("#touch-icon"); if (l) l.href = `icons/${v}-180.png`; }
+function applyTouchIcon() { const l = $("#touch-icon"); if (l) l.href = "icons/default-180.png"; } // icona unica: la scelta della variante è stata tolta
 
 /* =========================================================
    BENVENUTO E AVVIO
