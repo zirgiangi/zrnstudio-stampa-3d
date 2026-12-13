@@ -1159,3 +1159,14 @@ body::before { filter: blur(40px); }
 .a-group__foot { font-size: 13px; line-height: 1.4; color: var(--text-2); }
 .a-asheet button { font-size: 17px; min-height: 54px; }
 .a-row.is-dragging { border-radius: 22px; }
+
+/* Catalogo: "Aggiorna" e "Novità" come pulsanti */
+.a-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+.a-actbtn { min-height: 52px; padding: 0 16px; gap: 8px; border-radius: 999px; font-size: 15.5px; }
+.a-actbtn svg { width: 20px; height: 20px; }
+.a-actbtn > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.a-actbtn small { font-size: 11.5px; font-weight: 500; color: var(--text-2); margin-top: 2px; }
+.a-actbtn:active svg { transform: rotate(-30deg); }
+.a-actbtn svg { transition: transform .35s var(--g-spring); }
+.a-actions__status { display: flex; align-items: center; gap: 6px; margin: -2px 6px 14px; font-size: 13px; color: var(--text-2); }
+.a-actions + .a-group__title, .a-actions__status + .a-group__title { margin-top: 10px; }

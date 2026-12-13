@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.12",
+  version: "1.0.13",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -1181,10 +1181,11 @@ function renderCatalog() {
     : wfState.conclusion ? `<span class="a-statusdot a-statusdot--err"></span>Errore ${ago(wfState.at)}` : "";
   root.innerHTML = `<div class="a-large"><h1 id="cat-title">Catalogo</h1></div>
     <p class="a-summary">${cat ? `Aggiornato il ${fmtDate(cat.updatedAt)} · ${all.filter((b) => !b.hidden).length} marche · ${total} colori` : "Catalogo non ancora caricato."}</p>
-    <div class="a-group">
-      <button class="a-cell a-cell--accent" type="button" id="cat-sync"><span class="a-cell__main">Aggiorna catalogo ora</span><span class="a-cell__val">${wfTxt}</span></button>
-      <button class="a-cell" type="button" id="cat-news"><span class="a-cell__main">Novità</span><span class="a-cell__val">${entries[0] ? esc(fmtDate(entries[0].date)) : ""}</span>${ICON.chev}</button>
+    <div class="a-actions">
+      <button class="btn btn--primary a-actbtn" type="button" id="cat-sync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg><span>Aggiorna</span></button>
+      <button class="btn btn--ghost a-actbtn" type="button" id="cat-news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.1 5.4 5.4 2.1-5.4 2.1L12 18.5l-2.1-5.4L4.5 11l5.4-2.1z"/></svg><span>Novità${entries[0] ? `<small>${esc(fmtDate(entries[0].date))}</small>` : ""}</span></button>
     </div>
+    ${wfTxt ? `<p class="a-actions__status">${wfTxt}</p>` : ""}
     <p class="a-group__title">Marche</p>
     <div class="a-group">${all.slice().sort((a, b) => (a.popularity || 99) - (b.popularity || 99)).map((b) => `<button class="a-cell" type="button" data-brand="${esc(b.id)}">
       ${brandAvatar(b, b.hidden)}
