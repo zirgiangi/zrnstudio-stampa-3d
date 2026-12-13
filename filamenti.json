@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:24:39.562Z",
+  "updatedAt": "2026-12-13T12:29:35.703Z",
   "filamenti": [
     {
       "id": "f-esun-pla-basic-nero",
@@ -60,12 +60,12 @@
       "note": "Due bobine",
       "stock": [
         {
-          "s": "sealed",
+          "s": "full",
           "pct": 100
         }
       ],
       "weight": 1000,
-      "updatedAt": "2026-12-06T09:13:31.988Z"
+      "updatedAt": "2026-12-13T12:29:35.460Z"
     },
     {
       "id": "f-geeetech-petg-trasparente",
