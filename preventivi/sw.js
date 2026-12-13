@@ -1,6 +1,6 @@
 /* ZRNSTUDIO · Gestionale — funziona anche offline */
 const CACHE = "zrn-gestionale-v2";
-const SHELL = ["./", "index.html", "style.css", "app.js", "pdf.js", "fiscale.js", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "../fonts.css"];
+const SHELL = ["./", "index.html", "style.css?v=2", "app.js?v=2", "pdf.js?v=2", "fiscale.js?v=2", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "../fonts.css"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", (e) => {
