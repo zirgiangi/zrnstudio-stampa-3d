@@ -481,7 +481,7 @@
     const box = $("#cl-list"); box.innerHTML = ""; $("#cl-edit").hidden = true;
     $("#cl-empty").hidden = db.clients.length > 0;
     const add = document.createElement("div"); add.className = "actions actions--row";
-    add.innerHTML = '<button class="btn btn--ghost btn--sm" type="button">+ Nuovo cliente</button>';
+    add.innerHTML = '<button class="btn btn--primary btn--sm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuovo cliente</button>';
     add.firstChild.addEventListener("click", () => editClient(null)); box.appendChild(add);
     for (const c of db.clients.slice().sort((a, b) => a.name.localeCompare(b.name))) {
       const row = document.createElement("div"); row.className = "qrow";
@@ -567,25 +567,110 @@
     e.target.value = "";
   });
 
+  /* ---------- Home ---------- */
+  function startNewQuote() {
+    if (!q.saved && (q.client.name || q.items.some((i) => i.desc || hoursOf(i)))) { show("editor"); toast("Hai una bozza in corso: finiscila o tocca \"Nuovo preventivo vuoto\""); return; }
+    openQuote(blankQuote()); show("editor");
+  }
+  function homeRow(box, title, sub, right, onClick, badge) {
+    const row = document.createElement("button"); row.type = "button"; row.className = "hrow";
+    row.innerHTML = '<span class="hrow__main"><span class="hrow__t"></span><span class="hrow__s"></span></span><span class="hrow__p"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    $(".hrow__t", row).textContent = title; $(".hrow__s", row).textContent = sub; $(".hrow__p", row).textContent = right || "";
+    if (badge) { const b = document.createElement("span"); b.className = "badge " + badge[0]; b.textContent = badge[1]; $(".hrow__s", row).append(" ", b); }
+    row.addEventListener("click", onClick); box.appendChild(row);
+  }
+  function renderHome() {
+    const now = new Date(), y = now.getFullYear();
+    $("#hm-date").textContent = now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+    const nome = db.profile.nome || ME.name;
+    const h = now.getHours();
+    $("#hm-title").innerHTML = '<span class="pieno">' + (h < 13 ? "Buongiorno" : h < 18 ? "Ciao" : "Buonasera") + "</span> ";
+    $("#hm-title").append(nome);
+    $("#hm-doc-l").textContent = hasPiva() ? "Nuova fattura" : "Nuova ricevuta";
+    // bozza
+    let draft = null; try { draft = JSON.parse(localStorage.getItem(STORE + "-draft")); } catch (e) {}
+    const hasDraft = !q.saved && (q.client.name || q.items.some((i) => i.desc || hoursOf(i)));
+    $("#hm-resume").hidden = !hasDraft;
+    if (hasDraft) $("#hm-resume-s").textContent = (q.client.name || "Senza cliente") + " · " + (q.items[0].desc || "Stampa 3D") + " · " + eur(totals().tot);
+    // numeri
+    const ofYear = db.docs.filter((d) => d.date.slice(0, 4) === String(y));
+    const incassato = ofYear.filter((d) => d.paid).reduce((a, d) => a + docCalc(d).netto, 0);
+    const daIncassare = db.docs.filter((d) => !d.paid).reduce((a, d) => a + docCalc(d).netto, 0);
+    const aperti = db.quotes.filter((x) => x.status === "inviato");
+    const valAperti = aperti.reduce((a, x) => a + totalsOf(x).tot, 0);
+    const ric = ofYear.filter((d) => d.kind === "ricevuta").reduce((a, d) => a + docCalc(d).imponibile, 0);
+    const k = $("#hm-kpi");
+    k.innerHTML = '<h2 class="label">Il tuo ' + y + '</h2><div class="kpis">' +
+      '<div class="kpi kpi--big"><span>Incassato</span><b></b></div>' +
+      '<div class="kpi"><span>Da incassare</span><b></b></div>' +
+      '<div class="kpi"><span>Preventivi in attesa</span><b></b><small></small></div></div>' +
+      (hasPiva() ? "" : '<div class="meter"><i></i></div><p class="hint"></p>');
+    const bs = $$(".kpi b", k); bs[0].textContent = eur(incassato); bs[1].textContent = eur(daIncassare); bs[2].textContent = String(aperti.length);
+    $(".kpi small", k).textContent = aperti.length ? "per " + eur(valAperti) : "nessuno";
+    if (!hasPiva()) {
+      const pct = Math.min(100, ric / 5000 * 100);
+      $(".meter", k).classList.toggle("is-high", pct >= 80);
+      requestAnimationFrame(() => requestAnimationFrame(() => { $(".meter i", k).style.width = Math.max(pct, ric > 0 ? 2 : 0) + "%"; }));
+      $(".hint", k).textContent = "Compensi occasionali: " + eur(ric) + " su 5.000 €";
+    }
+    // da fare
+    const todo = $("#hm-todo"); todo.innerHTML = "";
+    const p = db.profile;
+    if (!p.nome || !p.cf || !p.via) homeRow(todo, "Completa i tuoi dati", "Servono per ricevute e fatture", "", () => show("profile"), ["b-bozza", "profilo"]);
+    db.quotes.filter((x) => x.status === "accettato" && !db.docs.some((d) => d.quoteId === x.id)).slice(0, 4)
+      .forEach((x) => homeRow(todo, x.client.name || "Senza nome", "Preventivo " + x.num + " accettato · crea " + (hasPiva() ? "la fattura" : "la ricevuta"), eur(totalsOf(x).tot), () => { openQuote(clone(x)); show("editor"); }, ["b-accettato", "accettato"]));
+    db.docs.filter((d) => !d.paid).slice(0, 4)
+      .forEach((d) => homeRow(todo, d.client.name || "Senza cliente", KIND_LABEL[d.kind] + " " + d.num + " · da incassare", eur(docCalc(d).netto), () => openDoc(d.id), ["b-inviato", "da incassare"]));
+    const scaduti = aperti.filter((x) => (Date.now() - new Date(x.date)) / 864e5 > (+x.validity || 15));
+    scaduti.slice(0, 3).forEach((x) => homeRow(todo, x.client.name || "Senza nome", "Preventivo " + x.num + " senza risposta da oltre " + (x.validity || 15) + " giorni", eur(totalsOf(x).tot), () => { openQuote(clone(x)); show("editor"); }, ["b-rifiutato", "scaduto"]));
+    if (!todo.children.length) todo.innerHTML = '<p class="empty">Tutto in ordine. Niente da fare per ora.</p>';
+    // ultimi movimenti
+    const rec = $("#hm-recent"); rec.innerHTML = "";
+    const evs = db.quotes.map((x) => ({ t: new Date(x.date).getTime(), x, kind: "q" })).concat(db.docs.map((d) => ({ t: new Date(d.created || d.date).getTime(), d, kind: "d" })))
+      .sort((a, b) => b.t - a.t).slice(0, 5);
+    for (const e of evs) {
+      if (e.kind === "q") homeRow(rec, e.x.client.name || "Senza nome", "Preventivo " + e.x.num + " · " + new Date(e.x.date).toLocaleDateString("it-IT", { day: "numeric", month: "short" }), eur(totalsOf(e.x).tot), () => { openQuote(clone(e.x)); show("editor"); }, ["b-" + e.x.status, e.x.status]);
+      else homeRow(rec, e.d.client.name || "Senza cliente", KIND_LABEL[e.d.kind] + " " + e.d.num + " · " + new Date(e.d.date + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" }), eur(docCalc(e.d).netto), () => openDoc(e.d.id), e.d.paid ? ["b-accettato", "pagato"] : ["b-inviato", "da incassare"]);
+    }
+    $("#hm-recent-card").hidden = !evs.length;
+  }
+  $("#hm-quote").addEventListener("click", startNewQuote);
+  $("#ls-new").addEventListener("click", startNewQuote);
+  $("#hm-resume").addEventListener("click", () => show("editor"));
+  $("#hm-doc").addEventListener("click", () => { const d = newDoc(null, null); openDoc(d.id); });
+  $("#hm-client").addEventListener("click", () => { show("clients"); editClient(null); });
+  $("#ed-back").addEventListener("click", () => show("list"));
+
   /* ---------- Navigazione ---------- */
+  let currentView = "";
   function show(view) {
-    $$(".view").forEach((v) => (v.hidden = v.id !== "view-" + view));
-    const tabView = view === "doc" ? "docs" : view;
+    $$(".view").forEach((v) => {
+      const on = v.id === "view-" + view; v.hidden = !on;
+      if (on && view !== currentView) { v.classList.remove("view-in"); void v.offsetWidth; v.classList.add("view-in"); }
+    });
+    currentView = view;
+    const tabView = view === "doc" ? "docs" : view === "editor" ? "list" : view;
     $$(".tab").forEach((t) => t.classList.toggle("is-on", t.dataset.view === tabView));
     if (view === "list") renderList();
     if (view === "docs") renderDocs();
     if (view === "clients") renderClients();
     if (view === "profile") renderProfile();
     if (view === "editor") bindClient();
+    if (view === "home") renderHome();
     window.scrollTo(0, 0);
   }
   $$(".tab").forEach((t) => t.addEventListener("click", () => show(t.dataset.view)));
 
   let toastT = 0;
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3200); }
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.hidden = false; t.classList.remove("is-out");
+    t.classList.remove("is-in"); void t.offsetWidth; t.classList.add("is-in");
+    clearTimeout(toastT); toastT = setTimeout(() => { t.classList.add("is-out"); toastT = setTimeout(() => (t.hidden = true), 260); }, 3000);
+  }
 
   // Avvio: riprende la bozza non salvata, se c'è
   try { const d = JSON.parse(localStorage.getItem(STORE + "-draft")); if (d && d.id) { const nn = nextNum(); d.num = nn.num; d._y = nn.y; d._n = nn.n; q = d; } } catch (e) {}
   openQuote(q);
+  show("home");
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
