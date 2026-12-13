@@ -238,6 +238,16 @@ details.more[open] > :not(summary) { animation: rise .35s var(--ease) both; }
 .meter i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9cc3ee, var(--accent)); transition: width .9s var(--ease); }
 .meter.is-high i { background: linear-gradient(90deg, #f2bf95, #8a4a1c); }
 
+/* Dati fissi del profilo */
+.kv { margin: 6px 0 0; }
+.kv__row { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; }
+.kv__row + .kv__row { border-top: 1px solid var(--line); }
+.kv dt { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.kv dd { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 16.5px; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kv dd.is-empty { color: var(--text-3); }
+.kv__lock { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--text-3); stroke-width: 1.8; stroke-linecap: round; }
+#pf-edit { transition: transform .25s var(--spring), background-color .25s var(--ease), color .2s var(--ease), box-shadow .25s var(--ease); }
+
 /* Avvisi */
 .toast { position: fixed; left: 50%; bottom: calc(var(--safe-b) + 96px); z-index: 60; padding: 11px 18px; border-radius: 999px; background: rgba(20,23,28,0.88); color: #fff; font-size: 14px; font-weight: 500; max-width: calc(100vw - 40px); text-align: center;
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateX(-50%); }

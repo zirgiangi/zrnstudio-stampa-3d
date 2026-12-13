@@ -530,9 +530,46 @@
   }
 
   /* ---------- Profilo ---------- */
+  // I dati anagrafici restano fissi: nome, cognome e codice fiscale si bloccano una volta inseriti
+  let pfEditing = false;
+  const idLocked = () => !!(db.profile.nome && db.profile.cognome && F.cfOk(db.profile.cf));
+  const fmtIban = (v) => String(v || "").replace(/\s/g, "").replace(/(.{4})/g, "$1 ").trim();
+  function renderProfileView() {
+    const p = db.profile, locked = idLocked();
+    if (!locked && !pfEditing && !p.nome && !p.cf) pfEditing = true; // primo avvio: si compila
+    $("#pf-form").hidden = !pfEditing; $("#pf-view").hidden = pfEditing;
+    $("#pf-id").hidden = locked;
+    $("#pf-edit span").textContent = pfEditing ? "Fatto" : "Modifica";
+    $("#pf-edit").classList.toggle("btn--primary", pfEditing); $("#pf-edit").classList.toggle("btn--ghost", !pfEditing);
+    const lock = '<svg class="kv__lock" viewBox="0 0 24 24" aria-label="Fisso"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+    const rows = [
+      ["Nome e cognome", [p.nome, p.cognome].filter(Boolean).join(" "), locked],
+      ["Codice fiscale", p.cf, locked],
+      ["Indirizzo", [p.via, [p.cap, p.citta, p.prov ? "(" + p.prov + ")" : ""].filter(Boolean).join(" ")].filter(Boolean).join(", ")],
+      ["IBAN", fmtIban(p.iban)],
+    ];
+    const dl = $("#pf-view"); dl.innerHTML = "";
+    for (const [k, v, l] of rows) {
+      const d = document.createElement("div"); d.className = "kv__row";
+      d.innerHTML = "<dt></dt><dd></dd>"; d.firstChild.textContent = k;
+      d.lastChild.textContent = v || "—"; if (!v) d.lastChild.classList.add("is-empty");
+      if (l) d.lastChild.insertAdjacentHTML("beforeend", lock);
+      dl.appendChild(d);
+    }
+    if (pfEditing) { const c = $("#pf-form"); c.classList.remove("view-in"); void c.offsetWidth; c.classList.add("view-in"); }
+  }
+  $("#pf-edit").addEventListener("click", () => {
+    if (pfEditing) {
+      const p = db.profile;
+      if (p.cf && !F.cfOk(p.cf)) { toast("Il codice fiscale non torna: controllalo prima di bloccarlo"); return; }
+      pfEditing = false; save(); toast(idLocked() ? "Dati salvati" : "Dati salvati, completa nome, cognome e codice fiscale");
+    } else pfEditing = true;
+    renderProfileView();
+  });
   function renderProfile() {
     const p = db.profile;
     $$("[data-pf]").forEach((inp) => (inp.value = p[inp.dataset.pf] || ""));
+    renderProfileView();
     $$("[data-regime]").forEach((b) => b.setAttribute("aria-checked", String(p.regime === b.dataset.regime)));
     checkProfile();
   }
