@@ -1,7 +1,7 @@
 {
-  "name": "Preventivi · ZRNSTUDIO",
-  "short_name": "Preventivi",
-  "description": "Preventivi di stampa 3D ZRNSTUDIO: calcolo dal listino, PDF ed email",
+  "name": "Gestionale · ZRNSTUDIO",
+  "short_name": "Gestionale",
+  "description": "Gestionale ZRNSTUDIO: preventivi, clienti, ricevute e fatture",
   "lang": "it",
   "start_url": "./",
   "scope": "./",

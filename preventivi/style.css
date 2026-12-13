@@ -117,9 +117,42 @@ textarea.input { resize: vertical; min-height: 64px; }
 /* Tab bar */
 .tabs { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 12px); z-index: 50; display: flex; gap: 4px; padding: 6px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--glass-border); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
-.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 104px; padding: 7px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 62px; padding: 7px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
 .tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .tab.is-on { background: var(--tint); color: var(--accent); }
 
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-b) + 92px); z-index: 60; padding: 10px 16px; border-radius: 999px; background: rgba(20,23,28,0.9); color: #fff; font-size: 14px; font-weight: 500; max-width: 90vw; }
 [hidden] { display: none !important; }
+
+/* Gestionale */
+.input--mini { width: auto; min-height: 34px; padding: 4px 28px 4px 10px; font-size: 13.5px; border-radius: 999px; max-width: 55%; }
+details.more { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+details.more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); list-style: none; padding: 6px 0; }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+ "; }
+details.more[open] summary::before { content: "– "; }
+.is-privato [data-for="azienda"] { display: none !important; }
+.warn--soft { background: var(--info-bg); color: var(--info-fg); font-weight: 500; }
+.check { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; font-size: 15px; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: none; }
+.check small { display: block; font-size: 12.5px; margin-top: 2px; }
+.totals { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; font-variant-numeric: tabular-nums; }
+.totals div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 15px; color: var(--text-2); }
+.totals div b { color: var(--text); }
+.totals .big { font-size: 20px; color: var(--text); font-weight: 700; padding-top: 8px; }
+.client-box { font-size: 14.5px; line-height: 1.5; margin-top: 8px; }
+.client-box b { font-weight: 600; }
+.link--back { padding: 0 0 8px; }
+.link--danger { color: #8e2b2b; }
+@media (prefers-color-scheme: dark) { .link--danger { color: #f2a4a4; } }
+.actions--row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 4px 0 12px; }
+.dline { display: grid; grid-template-columns: minmax(0,1fr) 104px 36px; gap: 8px; align-items: center; margin-top: 10px; }
+.dash { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.dash div { display: flex; flex-direction: column; gap: 2px; }
+.dash span { font-size: 12px; color: var(--text-2); }
+.dash b { font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.meter { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; margin-top: 12px; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9cc3ee, var(--accent)); }
+.meter.is-high i { background: linear-gradient(90deg, #f2bf95, #8a4a1c); }
+.grid3:has([data-cf="citta"], [data-pf="citta"], [data-ck="citta"]) { grid-template-columns: minmax(0,0.9fr) minmax(0,1.6fr) minmax(0,0.6fr); }
+.dline .price { width: 100%; } .dline .input--price { width: 100%; min-width: 0; }
