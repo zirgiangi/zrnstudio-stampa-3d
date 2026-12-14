@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.16",
+  version: "1.0.17",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -673,6 +673,67 @@ function renderHome() {
 }
 
 /* ----- Home: dashboard come nel Gestionale ----- */
+/* Suggerimenti: materiali e colori del catalogo che non hai ancora, con l'uso nel design.
+   Escludo ABS, ASA, PA e PC: sulla A1 (aperta, senza camera chiusa) si deformano o servono accortezze che non valgono un acquisto alla cieca. */
+const DESIGN_USES = [
+  [/glow/, { t: "Si illumina al buio.", d: "Interruttori, segnaletica, dettagli che si ritrovano di notte, oggetti per bambini.", n: "È abrasivo: va con l'ugello temprato." }],
+  [/aero/, { t: "Schiumato e leggerissimo.", d: "Modellismo, ali e droni, prototipi grandi dove conta il peso." }],
+  [/silk/, { t: "Lucido setoso.", d: "Vasi, oggetti decorativi e regali: la superficie brilla e gli strati si notano meno. Meno robusto del PLA normale." }],
+  [/marble/, { t: "Effetto pietra.", d: "Vasi, basi per lampade, oggettistica e plastici d'architettura con un'aria materica." }],
+  [/sparkle|galaxy/, { t: "Glitter nella massa.", d: "Superfici dove le linee di strato quasi spariscono: oggetti regalo, gadget, finiture da vetrina." }],
+  [/wood/, { t: "Effetto legno, si carteggia.", d: "Maniglie, pomelli, oggettistica e modellini dal tono naturale.", n: "Meglio l'ugello 0,4: con lo 0,2 rischia di intasarsi." }],
+  [/metal/, { t: "Riflessi metallici.", d: "Prototipi che devono sembrare parti in metallo, dettagli premium, modelli di prodotto da presentare." }],
+  [/translucent|transparent/, { t: "Lascia passare la luce.", d: "Paralumi, diffusori per LED, coperture e prototipi di prodotti luminosi." }],
+  [/matte/, { t: "Opaco, nasconde gli strati.", d: "Modelli da presentazione e prototipi estetici: sembrano già prodotti finiti, perfetti per foto ed esami." }],
+  [/tough/, { t: "Più resistente agli urti.", d: "Clip, cerniere, ganci e pezzi funzionali da maneggiare tutti i giorni." }],
+  [/dynamic|palette|gradient|rainbow/, { t: "Il colore cambia lungo la stampa.", d: "Oggetti decorativi multicolore senza cambiare bobina." }],
+  [/^rpla|recycl/, { t: "Riciclato.", d: "Per progetti che raccontano la sostenibilità: stesso uso del PLA, storia migliore." }],
+  [/tpu|flex/, { t: "Flessibile.", d: "Guarnizioni, piedini antiscivolo, cover, impugnature morbide e cerniere che si piegano senza rompersi.", n: "Si stampa piano: i tempi si allungano." }],
+  [/petg cf|petg.*cf/, { t: "Rigido e tecnico.", d: "Staffe, supporti e pezzi strutturali a vista con finitura opaca.", n: "È abrasivo: serve l'ugello temprato." }],
+  [/pla cf/, { t: "Rigido, opaco e vellutato.", d: "Pezzi tecnici che devono anche farsi guardare: supporti, carter, prototipi di prodotto." }],
+  [/petg hf/, { t: "PETG veloce.", d: "Pezzi funzionali in più copie: stessa resistenza, meno ore di stampa." }],
+  [/petg/, { t: "Regge caldo e urti.", d: "Pezzi da esterno, in auto o al sole, contenitori e supporti che lavorano davvero." }],
+  [/pla\+|pla plus|premium/, { t: "PLA più tenace.", d: "Oggetti di tutti i giorni che si maneggiano spesso: manopole, clip, organizer." }],
+  [/pla/, { t: "Il materiale di base.", d: "Prototipi, modellini, oggetti da scrivania: preciso e facile, in tantissimi colori." }],
+];
+const designUse = (name) => { const n = name.toLowerCase(); for (const [re, u] of DESIGN_USES) if (re.test(n)) return u; return null; };
+const SKIP_MAT = /\b(abs|asa|pa\d*|pa6|pa12|pa612|nylon|pc|pps|pet-cf|support)\b/i;
+let suggSeed = Math.random();                       // nuovo giro a ogni apertura dell'app
+function seeded(seed) { let s = Math.floor(seed * 2 ** 31) || 1; return () => (s = (s * 48271) % 2147483647) / 2147483647; }
+function suggestions(n) {
+  const cat = state.catalog; if (!cat || !cat.brands) return [];
+  const norm = (x) => String(x || "").toLowerCase().replace(/\s+/g, " ").trim();
+  const ownedMat = new Set(state.filamenti.map((f) => norm(f.name.split(" - ")[0])));
+  const ownedTypes = new Set(state.filamenti.map((f) => f.type));
+  const ownedFull = new Set(state.filamenti.map((f) => norm(f.brand) + "|" + norm(f.name)));
+  const pool = [];
+  for (const b of cat.brands) {
+    if (b.hidden) continue;
+    for (const m of b.materials || []) {
+      if (m.discontinued || m.hidden || SKIP_MAT.test(m.name)) continue;
+      const use = designUse(m.name); if (!use) continue;
+      const cols = (m.colors || []).filter((c) => !c.hidden && !c.discontinued && c.hex);
+      if (!cols.length) continue;
+      // le linee "base" (PLA, PLA+, PETG) contano come nuove solo se quel tipo non ce l'hai proprio
+      const generic = ["Il materiale di base.", "PLA più tenace.", "Regge caldo e urti."].includes(use.t);
+      const isNew = generic ? !ownedTypes.has(typeFor(m.name)) : !ownedMat.has(norm(m.name));
+      pool.push({ b, m, cols, use, isNew });
+    }
+  }
+  const rnd = seeded(suggSeed);
+  pool.forEach((p) => (p.k = rnd() + (p.isNew ? 0 : 0.6) + (p.use.t === "Il materiale di base." ? 0.8 : 0)));
+  pool.sort((a, b) => a.k - b.k);
+  const out = [], usedUse = new Set();
+  for (const p of pool) {
+    if (out.length >= n) break;
+    if (usedUse.has(p.use.t)) continue;
+    const free = p.cols.filter((c) => !ownedFull.has(norm(p.b.name) + "|" + norm(p.m.name + " - " + c.name)));
+    if (!free.length) continue;
+    usedUse.add(p.use.t);
+    out.push({ ...p, c: free[Math.floor(rnd() * free.length)] });
+  }
+  return out;
+}
 function renderDash() {
   const root = $("#dash-root"); if (!root) return;
   const now = new Date(), h = now.getHours();
@@ -682,7 +743,7 @@ function renderDash() {
   const avg = spools ? Math.round(all.reduce((n, f) => n + f.stock.reduce((m, s) => m + s.pct, 0), 0) / spools) : 0;
   const types = typesInUse().map((t) => ({ t, n: all.filter((f) => f.type === t).length })).sort((a, b) => b.n - a.n);
   const maxN = Math.max(1, ...types.map((x) => x.n));
-  const entries = (state.changelog && state.changelog.entries) || [];
+  const sugg = suggestions(3);
   const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const chev = `<svg class="d-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
   root.innerHTML = `
@@ -710,9 +771,13 @@ function renderDash() {
       <h2 class="d-label">Da riordinare</h2>
       <div id="d-low">${lowList.length ? lowList.map((f) => `<button class="d-row" type="button" data-id="${esc(f.id)}">${spoolHTML({ color: f.color, light: f.light, finish: f.finish, cls: "d-spool" })}<span class="d-row__main"><span class="d-row__t">${esc(f.name)}</span><span class="d-row__s">${esc(f.brand)}</span></span><span class="d-row__pct">${f.stock.map((s) => s.pct + "%").join(" · ")}</span>${chev}</button>`).join("") : `<p class="d-empty">Tutto in ordine: nessun filamento in esaurimento.</p>`}</div>
     </section>
-    ${entries.length ? `<section class="d-card">
-      <h2 class="d-label">Novità del catalogo</h2>
-      ${entries.slice(0, 3).map((e) => `<button class="d-row d-row--news" type="button"><span class="d-row__main"><span class="d-row__t">${esc(e.summary)}</span><span class="d-row__s">${esc(fmtDate(e.date))}</span></span>${chev}</button>`).join("")}
+    ${sugg.length ? `<section class="d-card">
+      <div class="d-cardhead"><h2 class="d-label">Suggerimenti</h2><button class="d-shuffle" type="button" id="d-shuffle" aria-label="Altri suggerimenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg></button></div>
+      ${sugg.map((s) => `<button class="d-sugg" type="button" data-b="${esc(s.b.id)}" data-m="${esc(s.m.id)}">
+        <span class="d-sugg__top">${spoolHTML({ color: s.c.hex || "#ccc", finish: s.c.finish, cls: "" })}<span class="d-row__main"><span class="d-row__t">${esc(s.m.name)}</span><span class="d-row__s">${esc(s.c.name)} · ${esc(s.b.name)}</span></span><span class="d-tag${s.isNew ? " d-tag--new" : ""}">${s.isNew ? "Nuovo materiale" : "Nuovo colore"}</span></span>
+        <span class="d-sugg__use"><b>${esc(s.use.t)}</b> ${esc(s.use.d)}${s.use.n ? `<small>${esc(s.use.n)}</small>` : ""}</span>
+      </button>`).join("")}
+      <p class="d-foot">Cambiano a ogni apertura. Tocca un suggerimento per vedere tutti i colori di quel materiale.</p>
     </section>` : ""}`;
   requestAnimationFrame(() => requestAnimationFrame(() => { const m = $(".d-meter i", root); if (m) m.style.width = Math.max(avg, all.length ? 2 : 0) + "%"; }));
   $("#d-new", root).addEventListener("click", () => openEditor(null));
@@ -720,7 +785,8 @@ function renderDash() {
   $("#d-hist", root).addEventListener("click", () => pushPage({ title: "Cronologia", render: renderHistory }));
   const q = $("#d-queue", root); if (q) q.addEventListener("click", () => flushQueue());
   $$(".d-row[data-id]", root).forEach((r) => r.addEventListener("click", () => { const f = byId(r.dataset.id); if (f) openQuickStock(f); }));
-  $$(".d-row--news", root).forEach((r) => r.addEventListener("click", () => pushPage({ title: "Novità", render: renderNews })));
+  $$(".d-sugg", root).forEach((r) => r.addEventListener("click", () => openMaterial(r.dataset.b, r.dataset.m)));
+  const sh = $("#d-shuffle", root); if (sh) sh.addEventListener("click", () => { suggSeed = Math.random(); haptic(); renderDash(); });
   $$(".d-type", root).forEach((r) => r.addEventListener("click", () => { state.filter = r.dataset.type; state.query = ""; const s = $("#home-search"); if (s) s.value = ""; setTab("home"); }));
 }
 function renderBanner() {
