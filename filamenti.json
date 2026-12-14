@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T10:41:41.246Z",
+  "updatedAt": "2026-12-14T10:41:51.482Z",
   "filamenti": [
     {
       "id": "f-esun-pla-basic-nero",
@@ -8,7 +8,7 @@
       "name": "PLA Basic - Nero",
       "brand": "eSUN",
       "color": "#1d1d1f",
-      "note": "Bobina in cartone, 1 kg",
+      "note": "",
       "stock": [
         {
           "s": "low",
@@ -16,7 +16,7 @@
         }
       ],
       "weight": 1000,
-      "updatedAt": "2026-12-04T16:00:00+01:00"
+      "updatedAt": "2026-12-14T10:41:51.137Z"
     },
     {
       "id": "f-esun-pla-basic-arancione",
