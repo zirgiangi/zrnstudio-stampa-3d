@@ -1302,19 +1302,9 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       <!-- Calcolatore -->
       <div class="card calc reveal" aria-labelledby="calc-title">
         <h3 id="calc-title">Quanto mi costa?</h3>
-        <p class="calc__intro">Scegli listino, ugello e ore stimate.</p>
+        <p class="calc__intro">Scegli ugello e ore stimate. Il listino è quello selezionato in&nbsp;alto.</p>
 
         <form class="calc__grid" id="calc" onsubmit="return false">
-          <fieldset class="field">
-            <legend>Listino</legend>
-            <div class="segmented" id="seg-calc-list" style="--n:2">
-              <span class="segmented__thumb" aria-hidden="true"></span>
-              <input type="radio" name="clist" id="c-base" value="base" checked>
-              <label for="c-base">Base</label>
-              <input type="radio" name="clist" id="c-extra" value="extra">
-              <label for="c-extra">Extra</label>
-            </div>
-          </fieldset>
           <fieldset class="field">
             <legend>Ugello</legend>
             <div class="segmented" id="seg-calc-nozzle" style="--n:2">
@@ -1857,7 +1847,8 @@ function estMat(type) {
   const priceEl = $("#calc-price");
   const hintEl = $("#calc-hint");
   const calcWa = $("#calc-wa");
-  const getList = initSegmented($("#seg-calc-list"), calc);
+  const getList = () => $('#seg-list input[name="list"]:checked').value;
+  $$('#seg-list input[name="list"]').forEach((inp) => inp.addEventListener("change", calc));
   const getNozzle = initSegmented($("#seg-calc-nozzle"), calc);
   hours.addEventListener("input", calc);
 
