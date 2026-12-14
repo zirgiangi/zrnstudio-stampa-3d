@@ -10,7 +10,7 @@
   // Stesso listino del sito
   const PRICE_LISTS = {
     base:  { label: "Base",  note: "materiale incluso", rows: [{ max: 2, p04: 15, p02: 15 }, { max: 4, p04: 20, p02: 25 }, { max: 6, p04: 25, p02: 30 }, { max: 8, p04: 35, p02: 40 }, { max: null, p04: null, p02: null }] },
-    extra: { label: "Extra", note: "filamento del cliente", rows: [{ max: 2, p04: 10, p02: 10 }, { max: 4, p04: 15, p02: 18 }, { max: 6, p04: 20, p02: 24 }, { max: 8, p04: 28, p02: 32 }, { max: null, p04: null, p02: null }] },
+    extra: { label: "Eco", note: "filamento del cliente", rows: [{ max: 2, p04: 10, p02: 10 }, { max: 4, p04: 15, p02: 18 }, { max: 6, p04: 20, p02: 24 }, { max: 8, p04: 28, p02: 32 }, { max: null, p04: null, p02: null }] },
   };
   const BAND_LABEL = ["fino a 2 h", "2–4 h", "4–6 h", "6–8 h", "oltre 8 h"];
   const CF_KEYS = ["piva", "cf", "via", "cap", "citta", "prov", "sdi", "pec"];
