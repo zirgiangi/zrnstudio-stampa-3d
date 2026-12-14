@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T12:29:35.703Z",
+  "updatedAt": "2026-12-14T10:41:41.246Z",
   "filamenti": [
     {
       "id": "f-esun-pla-basic-nero",
@@ -57,7 +57,7 @@
       "brand": "eSUN",
       "color": "#f2f2f2",
       "light": true,
-      "note": "Due bobine",
+      "note": "",
       "stock": [
         {
           "s": "full",
@@ -65,7 +65,7 @@
         }
       ],
       "weight": 1000,
-      "updatedAt": "2026-12-13T12:29:35.460Z"
+      "updatedAt": "2026-12-14T10:41:40.974Z"
     },
     {
       "id": "f-geeetech-petg-trasparente",
