@@ -531,10 +531,9 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Barra delle schede ---------- */
 .a-tabs {
-  /* Distanza uguale dal bordo laterale e da quello in basso: la barra resta concentrica agli angoli del telefono */
-  --a-tab-gap: max(8px, calc(var(--a-safe-bottom) - 24px));
+    /* Stessa posizione del gestionale: ~24 pt dal fondo e 18 pt dai lati sugli iPhone con Face ID */
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  padding: 6px var(--a-tab-gap) var(--a-tab-gap);
+  padding: 6px 18px max(12px, calc(var(--a-safe-bottom) - 10px));
   display: flex; justify-content: center; pointer-events: none;
 }
 .a-tabs__inner { pointer-events: auto; }
