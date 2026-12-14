@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.14",
+  version: "1.0.15",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -561,8 +561,9 @@ function renderBar() {
   }
   if (state.tab === "home") {
     T.textContent = "Filamenti";
-    L.appendChild(btn(state.selecting ? "Fine" : "Seleziona", () => setSelecting(!state.selecting), state.selecting ? "a-barbtn--strong" : ""));
-    if (!state.selecting) R.appendChild(btn(ICON.plus, () => openEditor(null), "a-barbtn--icon", "Aggiungi filamento"));
+    // La selezione si attiva tenendo premuto un filamento; "Fine" compare solo mentre selezioni
+    if (state.selecting) L.appendChild(btn("Fine", () => setSelecting(false), "a-barbtn--strong"));
+    else R.appendChild(btn(ICON.plus, () => openEditor(null), "a-barbtn--icon", "Aggiungi filamento"));
   } else if (state.tab === "catalog") T.textContent = "Catalogo";
   else T.textContent = "Impostazioni";
 }
@@ -829,7 +830,8 @@ function endDrag(e, cancelled) {
   d.rows.forEach((r) => { r.style.transform = ""; r.classList.remove("is-shifting", "is-dragging"); });
   swipe.justSwiped = true; setTimeout(() => (swipe.justSwiped = false), 350);
   const f = byId(d.row.dataset.id);
-  if (!d.moved && !cancelled) { if (f) openQuickStock(f); return; }
+  // pressione lunga senza spostare: entra in selezione con questo filamento già scelto
+  if (!d.moved && !cancelled) { if (f) { setSelecting(true); state.selected.add(f.id); renderHome(); } return; }
   if (!d.canReorder) { if (d.moved) toast("Per riordinare togli filtri e ricerca."); return; }
   if (cancelled || d.target === d.index) return;
   const ids = state.filamenti.map((x) => x.id);
