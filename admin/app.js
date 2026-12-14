@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.18",
+  version: "1.0.19",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
