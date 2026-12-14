@@ -1,13 +1,13 @@
 {
  "version": 1,
- "updatedAt": "2026-12-14T07:51:54.891Z",
+ "updatedAt": "2026-12-14T23:06:41.833Z",
  "brands": [
   {
    "id": "bambu-lab",
    "name": "Bambu Lab",
    "website": "https://bambulab.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "github.com/bambulab/BambuStudio · filaments_color_codes.json (colori e hex ufficiali)",
    "popularity": 1,
    "materials": [
@@ -4981,7 +4981,7 @@
    "name": "eSUN",
    "website": "https://www.esun3d.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "esun3d.com pagine prodotto (Magento, colori e hex ufficiali)",
    "popularity": 2,
    "materials": [
@@ -9996,7 +9996,7 @@
    "name": "Polymaker",
    "website": "https://shop.polymaker.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "shop.polymaker.com/products.json (Shopify)",
    "popularity": 3,
    "materials": [
@@ -19055,7 +19055,7 @@
    "name": "Prusament",
    "website": "https://www.prusa3d.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "prusament.com/materials (pagine delle linee)",
    "popularity": 4,
    "materials": [
@@ -36034,7 +36034,7 @@
    "name": "Sunlu",
    "website": "https://store.sunlu.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "store.sunlu.com/products.json (Shopify)",
    "popularity": 6,
    "materials": [
@@ -41480,6 +41480,132 @@
        "verified": true,
        "source": "auto",
        "addedAt": "2026-12-14T07:51:54.891Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-abs-bl-1kg",
+       "name": "Klein Blue (Blue)",
+       "sku": "DLZ-EU-SL-ABS-BL-1KG",
+       "hex": "#C2C4DE",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/klein_blue_SUNLU_ABS_3D_Printer_Filament_1KG.jpg?v=1791394136",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53826035351834",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-plaflu-bl-1kg",
+       "name": "Fluorescent Blue",
+       "sku": "DLZ-EU-SL-PLAFLU-BL-1KG",
+       "hex": "#C3C5F0",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-fluorescent-blue.jpg?v=1796881882",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898295869722",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-plaflu-gn-1kg",
+       "name": "Fluorescent Green",
+       "sku": "DLZ-EU-SL-PLAFLU-GN-1KG",
+       "hex": "#B7EDBA",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-fluorescent-green.jpg?v=1796881877",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898295902490",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-plaflu-pp-1kg",
+       "name": "Fluorescent Purple",
+       "sku": "DLZ-EU-SL-PLAFLU-PP-1KG",
+       "hex": "#D6C7F2",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-fluorescent-purple.jpg?v=1796881871",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898295935258",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-plaflu-rd-1kg",
+       "name": "Fluorescent Red",
+       "sku": "DLZ-EU-SL-PLAFLU-RD-1KG",
+       "hex": "#F2C6B9",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-fluorescent-red.jpg?v=1796881891",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898295968026",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-plaflu-or-1kg",
+       "name": "Fluorescent Orange",
+       "sku": "DLZ-EU-SL-PLAFLU-OR-1KG",
+       "hex": "#F3D2BF",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-fluorescent-orange.jpg?v=1796881897",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898296000794",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-plaflu-yl-1kg",
+       "name": "Fluorescent Yellow",
+       "sku": "DLZ-EU-SL-PLAFLU-YL-1KG",
+       "hex": "#EEEEB5",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-fluorescent-yellow.jpg?v=1796881886",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898296033562",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-pla-pgn-1kg",
+       "name": "Pistachio Green",
+       "sku": "DLZ-EU-SL-PLA-PGN-1KG",
+       "hex": "#C7DCA9",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_Pastel_Pistachio_Green_1KG_SUNLU.jpg?v=1789497051",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898296262938",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-pla-sgn-1kg",
+       "name": "Sage Green",
+       "sku": "DLZ-EU-SL-PLA-SGN-1KG",
+       "hex": "#B8CBBE",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_Pastel_Sage_Green_1KG_SUNLU.jpg?v=1789497051",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898296295706",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-14T23:06:41.833Z"
       }
      ]
     },
@@ -44705,7 +44831,7 @@
      "type": "BASIC",
      "weightG": null,
      "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results",
-     "discontinued": false,
+     "discontinued": true,
      "source": "auto",
      "colors": [
       {
@@ -44717,10 +44843,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_black_23c6fc1f-b128-4d10-9225-3f2a465fc1b6.jpg?v=1776410808",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664639770",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-wt-1kg",
@@ -44731,10 +44858,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_white_e7254b25-c330-402a-97bc-59d67f979e2a.jpg?v=1776410748",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664672538",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-gy-1kg",
@@ -44745,10 +44873,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_grey_cdbeeb9e-ac30-4dab-8a31-c915d67b5e54.jpg?v=1776410827",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664705306",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-bwt-1kg",
@@ -44759,10 +44888,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_bone_white_419e146a-c714-45f3-8fb7-eed802140ca8.jpg?v=1776410819",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664738074",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-rd-1kg",
@@ -44773,10 +44903,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_red_213cd9e4-0dfa-468a-8c97-383542ef304f.jpg?v=1776411009",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664770842",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-gn-1kg",
@@ -44787,10 +44918,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_green_2a811050-928f-403e-8019-003083c3d66d.jpg?v=1776410908",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664803610",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-or-1kg",
@@ -44801,10 +44933,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_orange_a0c3af9b-7c63-49bb-9c5c-000ce1f2d5b6.jpg?v=1776411268",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664836378",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-sk-1kg",
@@ -44815,10 +44948,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_beige.jpg?v=1776410951",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664869146",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-cm-1kg",
@@ -44829,10 +44963,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_ceramic_white.jpg?v=1776410794",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664901914",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-rcn-1kg",
@@ -44843,10 +44978,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_roasted_chestnut_black.jpg?v=1776410883",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664934682",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-vy-1kg",
@@ -44857,10 +44993,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_vivid_yellow_d67c9b53-aff5-43c2-8c4d-55d65daf5273.jpg?v=1776411049",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796664967450",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-ok-1kg",
@@ -44871,10 +45008,11 @@
        "finish": "wood",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_oak.jpg?v=1776411117",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665000218",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-bl-1kg",
@@ -44885,10 +45023,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_Klein_blue.jpg?v=1776410893",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665032986",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-yl-1kg",
@@ -44899,10 +45038,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_yellow_a2414930-2597-4c40-83cb-c60259ca3775.jpg?v=1776410901",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665065754",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-gg-1kg",
@@ -44913,10 +45053,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_grass_green_ca2388b6-1a83-43fc-b468-6a9ba055287e.jpg?v=1776411245",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665098522",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-pp-1kg",
@@ -44927,10 +45068,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_lavender_purple.jpg?v=1776411170",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665131290",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-cy-1kg",
@@ -44941,10 +45083,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_cyan_3a79f88a-01be-4443-8fae-69322f5651a5.jpg?v=1776411157",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665164058",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tp-1kg",
@@ -44955,10 +45098,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_37415cc8-0148-4076-b9a8-1f8667427dbb.jpg?v=1776411781",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665196826",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-ty2-1kg",
@@ -44969,10 +45113,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_yellow.jpg?v=1776411778",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665229594",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpgn-1kg",
@@ -44983,10 +45128,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_green_8cec6ab6-fe01-497c-80c7-acd78f6dbc79.jpg?v=1776411776",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665262362",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpp2-1kg",
@@ -44997,10 +45143,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_purple.jpg?v=1776411785",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665295130",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpbl-1kg",
@@ -45011,10 +45158,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_blue_9503ef2e-7a61-475f-8c34-03f140a7e2cf.jpg?v=1776411773",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665327898",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-to2-1kg",
@@ -45025,10 +45173,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_orange.jpg?v=1776411788",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665360666",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-gd-1kg",
@@ -45039,10 +45188,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_gold_581ef15e-51f1-42a5-bc53-04040348649f.jpg?v=1776411252",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665393434",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-sv-1kg",
@@ -45053,10 +45203,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_silver_a2f86e8f-1400-4c44-bd8d-67f7ae82568d.jpg?v=1776411261",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665426202",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tprd-1kg",
@@ -45067,10 +45218,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_red_bea54713-70f1-48ab-8671-66b5502ed306.jpg?v=1776411683",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665458970",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-mag-1kg",
@@ -45081,10 +45233,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_megenta.jpg?v=1776411877",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665491738",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-cbn-1kg",
@@ -45095,10 +45248,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_coffee_brown_78e1f730-9fc5-4f2c-925f-727b33c28b9e.jpg?v=1776411036",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665524506",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-bg-1kg",
@@ -45109,10 +45263,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_blue_grey_7c5a0cad-dec8-4e6e-b286-acf7a5718fa1.jpg?v=1776411440",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665590042",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-fc-1kg",
@@ -45123,10 +45278,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_fushia.jpg?v=1776412525",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796665622810",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-bl-1kg",
@@ -45137,10 +45293,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_Klein_blue.jpg?v=1776410893",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666376474",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-sp-1kg",
@@ -45151,10 +45308,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_sakura_pink.jpg?v=1776411324",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666409242",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-so-1kg",
@@ -45165,10 +45323,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_sunny_orange.jpg?v=1776411188",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666442010",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-cr-1kg",
@@ -45179,10 +45338,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_cherry_red_ac07a020-1894-449c-8d56-a1e26451c1b6.jpg?v=1776411810",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666474778",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-mg-1kg",
@@ -45193,10 +45353,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_mint_green_7b0b6d5b-25af-45b6-b9fe-67fd9b63be7a.jpg?v=1776411285",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666507546",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-sb-1kg",
@@ -45207,10 +45368,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_sky_blue_7984ed4f-c562-4452-b66f-5505f7025f15.jpg?v=1776411305",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666540314",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-gg-1kg",
@@ -45221,10 +45383,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_grass_green_ca2388b6-1a83-43fc-b468-6a9ba055287e.jpg?v=1776411245",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666573082",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-fs-1kg",
@@ -45235,10 +45398,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_fushia.jpg?v=1776412525",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666605850",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-tp-1kg",
@@ -45249,10 +45413,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_37415cc8-0148-4076-b9a8-1f8667427dbb.jpg?v=1776411781",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666638618",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-mn-1kg",
@@ -45263,10 +45428,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_midnight.jpg?v=1776410740",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796666704154",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-og-1kg",
@@ -45277,10 +45443,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_olive_green.jpg?v=1776410966",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667359514",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-py-1kg",
@@ -45291,10 +45458,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_vivid_yellow_d67c9b53-aff5-43c2-8c4d-55d65daf5273.jpg?v=1776411049",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667392282",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-bg-1kg",
@@ -45305,10 +45473,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_blue_grey_7c5a0cad-dec8-4e6e-b286-acf7a5718fa1.jpg?v=1776411440",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667425050",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-lp-1kg",
@@ -45319,10 +45488,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_lavender_purple.jpg?v=1776411170",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667457818",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-sk-1kg",
@@ -45333,10 +45503,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_beige.jpg?v=1776410951",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667490586",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-bl-1kg",
@@ -45347,10 +45518,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_sky_blue.jpg?v=1778144963",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667687194",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-rd-1kg",
@@ -45361,10 +45533,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_cherry_red.jpg?v=1778144952",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667719962",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-yl-1kg",
@@ -45375,10 +45548,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_lemon_yellow.jpg?v=1778144971",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667752730",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-gn-1kg",
@@ -45389,10 +45563,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_mint_green.jpg?v=1778144934",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667785498",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-sp-1kg",
@@ -45403,10 +45578,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_sakura_pink.jpg?v=1778144983",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667818266",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-cc-1kg",
@@ -45417,10 +45593,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_chocolate.jpg?v=1778144991",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667851034",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-top-1kg",
@@ -45431,10 +45608,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_taro_purple.jpg?v=1778145002",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667883802",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-cw-1kg",
@@ -45445,10 +45623,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_cream_white.jpg?v=1778145012",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667916570",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-ib-1kg",
@@ -45459,10 +45638,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_ice_blue.jpg?v=1778144930",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667949338",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-plamt-ag-1kg",
@@ -45473,10 +45653,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_META_apple_green.jpg?v=1778145022",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796667982106",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-abs-lg-1kg",
@@ -45487,10 +45668,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/light_gold_SUNLU_ABS_3D_Printer_Filament_1KG.jpg?v=1791394137",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53826034958618",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-abs-og-1kg",
@@ -45501,10 +45683,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/oliver_green_SUNLU_ABS_3D_Printer_Filament_1KG.jpg?v=1791394136",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53826035155226",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-abs-tp-1kg",
@@ -45515,10 +45698,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_transparent_d1188008-91a0-4234-b837-ebf4bbb8d046.jpg?v=1776411682",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53826035187994",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-gd-rf-1kg",
@@ -45529,10 +45713,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_REFILL_GOLD_05172ff4-1935-41e6-b54f-d37daed8b317.jpg?v=1773626487",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668375322",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-or-rf-1kg",
@@ -45543,10 +45728,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_REFILL_ORANGE.jpg?v=1773626487",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668408090",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-og-rf-1kg",
@@ -45557,10 +45743,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_REFILL_OLIVER_GREEN.jpg?v=1773626487",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668440858",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-tp-rf-1kg",
@@ -45571,10 +45758,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_REFILL_TRANSPARENT.jpg?v=1773626487",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668473626",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-fs-rf-1kg",
@@ -45585,10 +45773,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_REFILL_FUCHSIA.jpg?v=1773626487",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668506394",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-gy-rf-1kg",
@@ -45599,10 +45788,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_REFILL_GREY_013794f8-ae63-4fc3-b3b9-eb0835729d54.jpg?v=1773626487",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668571930",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-so-rf-1kg",
@@ -45613,10 +45803,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/sunny_orange_SUNLU_PLA_plus_refill_filament_1KG.jpg?v=1780984277",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796668604698",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-ly-rf-1kg",
@@ -45627,10 +45818,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-plus-v2-refill-lemon-yellow.jpg?v=1795681151",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796669456666",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-plus-v2-py-rf-1kg",
@@ -45641,10 +45833,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-plus-v2-refill-vivid-yellow.jpg?v=1795681152",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796669489434",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tppp-rf-1kg",
@@ -45655,10 +45848,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLATPPP_REFILL.jpg?v=1783346373",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673618202",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-sk-rf-1kg",
@@ -45669,10 +45863,11 @@
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/sunlu-pla-color-refill-beige.jpg?v=1794885840",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673650970",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpoj-rf-1kg",
@@ -45683,10 +45878,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-refill-orange-juice-sunlu.jpg?v=1795597135",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673683738",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpsj-rf-1kg",
@@ -45697,10 +45893,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-refill-strawberry-jam-sunlu.jpg?v=1795597135",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673716506",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpgj-rf-1kg",
@@ -45711,10 +45908,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-refill-grape-jelly.jpg?v=1795597134",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673749274",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpmi-rf-1kg",
@@ -45725,10 +45923,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-refill-mint-ice-sunlu.jpg?v=1795597134",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673782042",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpoh-rf-1kg",
@@ -45739,10 +45938,11 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-refill-ocean-haze-sunlu.jpg?v=1795597135",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673814810",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       },
       {
        "id": "sunlu/basic-collection-from/dlz-us-sl-pla-tpmb-rf-1kg",
@@ -45753,12 +45953,14 @@
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pla-refill-mist-black-sunlu.jpg?v=1795597134",
        "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53796673847578",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-07T17:39:34.022Z"
+       "addedAt": "2026-12-07T17:39:34.022Z",
+       "discontinuedAt": "2026-12-14T23:06:41.833Z"
       }
-     ]
+     ],
+     "discontinuedAt": "2026-12-14T23:06:41.833Z"
     },
     {
      "id": "sunlu/tpu",
@@ -46467,8 +46669,8 @@
        "id": "sunlu/petg/dlz-us-sl-petg-pbl-1kg",
        "name": "Pastel Blue",
        "sku": "DLZ-US-SL-PETG-PBL-1KG",
-       "hex": "#799FD9",
-       "hexSource": "approx",
+       "hex": "#DFE7EB",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Pastel_Blue.jpg?v=1795794782",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=53634253783322",
@@ -46481,8 +46683,8 @@
        "id": "sunlu/petg/dlz-us-sl-petg-spp-1kg",
        "name": "Lilac",
        "sku": "DLZ-US-SL-PETG-SPP-1KG",
-       "hex": null,
-       "hexSource": null,
+       "hex": "#E2E0E5",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Lilac_36549064-2332-4ad1-8e4c-d39d6a04cccd.jpg?v=1795794790",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=53634253816090",
@@ -46495,8 +46697,8 @@
        "id": "sunlu/petg/dlz-us-sl-petg-npk-1kg",
        "name": "Nude Pink",
        "sku": "DLZ-US-SL-PETG-NPK-1KG",
-       "hex": "#F48FB1",
-       "hexSource": "approx",
+       "hex": "#E6DDDC",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Nude_Pink.jpg?v=1795794802",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=53634253848858",
@@ -46509,8 +46711,8 @@
        "id": "sunlu/petg/dlz-us-sl-petg-pep-1kg",
        "name": "Peach Pink",
        "sku": "DLZ-US-SL-PETG-PEP-1KG",
-       "hex": "#F6B8A4",
-       "hexSource": "approx",
+       "hex": "#EDD5D0",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Peach_Pink.jpg?v=1795794812",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=53634253881626",
@@ -46523,8 +46725,8 @@
        "id": "sunlu/petg/dlz-us-sl-petg-ppe-1kg",
        "name": "Plum Purple",
        "sku": "DLZ-US-SL-PETG-PPE-1KG",
-       "hex": "#6A3FA0",
-       "hexSource": "approx",
+       "hex": "#CAC2C8",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Plum_Purple.jpg?v=1795794706",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=53634253619482",
@@ -46537,8 +46739,8 @@
        "id": "sunlu/petg/dlz-us-sl-petg-egn-1kg",
        "name": "Earth Green",
        "sku": "DLZ-US-SL-PETG-EGN-1KG",
-       "hex": "#2E8B3D",
-       "hexSource": "approx",
+       "hex": "#C1C3BA",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/Earth_Green.jpg?v=1795794724",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=53634253652250",
@@ -46551,8 +46753,8 @@
        "id": "sunlu/petg/dlz-eu-sl-petg-co-1kg",
        "name": "PETG Coffee",
        "sku": "DLZ-EU-SL-PETG-CO-1KG",
-       "hex": null,
-       "hexSource": null,
+       "hex": "#5C4B49",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/SUNLUPETG1KGcoffee.jpg?v=1773392689",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=50890884022554",
@@ -46565,8 +46767,8 @@
        "id": "sunlu/petg/dlz-ca-sl-petg-tp-1kg",
        "name": "PETG Transparent",
        "sku": "DLZ-CA-SL-PETG-TP-1KG",
-       "hex": "#FFFFFF",
-       "hexSource": "approx",
+       "hex": "#EDEDEC",
+       "hexSource": "swatch",
        "finish": "transparent",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/pteg-transparent-white-sunlu-color.jpg?v=1796883388",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=51566974599450",
@@ -46579,8 +46781,8 @@
        "id": "sunlu/petg/dlz-ca-sl-petg-og-1kg",
        "name": "PETG Olive Green",
        "sku": "DLZ-CA-SL-PETG-OG-1KG",
-       "hex": "#6B7A3A",
-       "hexSource": "approx",
+       "hex": "#CAD0C9",
+       "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/petg-olive-green-sunlu-color.jpg?v=1796882953",
        "url": "https://store.sunlu.com/products/over-6kg-bundle-sale-petg-3d-printer-filament-1-75mm-1kg-roll?variant=51645142171930",
@@ -46598,7 +46800,7 @@
    "name": "Geeetech",
    "website": "https://www.geeetech.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "www.geeetech.com/products.json (Shopify)",
    "popularity": 7,
    "materials": [
@@ -49438,7 +49640,7 @@
    "name": "Creality",
    "website": "https://www.creality.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "store.creality.com sitemap + pagine prodotto",
    "popularity": 8,
    "materials": [
@@ -52032,7 +52234,7 @@
    "name": "Overture",
    "website": "https://overture3d.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "overture3d.com/products.json (Shopify)",
    "popularity": 9,
    "materials": [
@@ -53793,7 +53995,7 @@
    "name": "Eryone",
    "website": "https://eryone3d.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "eryone3d.com/products.json (Shopify)",
    "popularity": 10,
    "materials": [
@@ -60562,7 +60764,7 @@
    "name": "Kingroon",
    "website": "https://kingroon.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "kingroon.com/products.json (Shopify)",
    "popularity": 11,
    "materials": [
@@ -63614,7 +63816,7 @@
    "name": "Anycubic",
    "website": "https://www.anycubic.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "store.anycubic.com/products.json (Shopify)",
    "popularity": 12,
    "materials": [
@@ -67050,7 +67252,7 @@
    "name": "Jayo",
    "website": "https://jayo3d.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "jayo3d.com/products.json (Shopify)",
    "popularity": 13,
    "materials": [
@@ -67209,7 +67411,7 @@
    "name": "ColorFabb",
    "website": "https://colorfabb.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "colorfabb.com/filaments (un prodotto per colore)",
    "popularity": 14,
    "materials": [
@@ -69654,7 +69856,7 @@
    "name": "Fiberlogy",
    "website": "https://fiberlogy.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "fiberlogy.com Store API (WooCommerce)",
    "popularity": 15,
    "materials": [
@@ -75980,7 +76182,7 @@
    "name": "Extrudr",
    "website": "https://extrudr.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "extrudr.com pagine prodotto (schema.org ProductGroup)",
    "popularity": 16,
    "materials": [
@@ -80081,7 +80283,7 @@
    "name": "Fillamentum",
    "website": "https://fillamentum.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "shop.fillamentum.com/products.json (Shopify)",
    "popularity": 17,
    "materials": [
@@ -82217,7 +82419,7 @@
    "name": "Spectrum",
    "website": "https://spectrumfilaments.com",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "us.spectrumfilaments.com/products.json (Shopify)",
    "popularity": 18,
    "materials": [
@@ -87842,7 +88044,7 @@
    "name": "Das Filament",
    "website": "https://dasfilament.de",
    "source": "auto",
-   "lastSync": "2026-12-14T07:51:54.891Z",
+   "lastSync": "2026-12-14T23:06:41.833Z",
    "syncSource": "dasfilament.de Store API (WooCommerce, hex ufficiale quando c'è)",
    "popularity": 21,
    "materials": [
