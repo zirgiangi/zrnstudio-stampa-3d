@@ -1284,7 +1284,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
           <input type="radio" name="list" id="list-base" value="base" checked>
           <label for="list-base">Base</label>
           <input type="radio" name="list" id="list-extra" value="extra">
-          <label for="list-extra">Porti tu</label>
+          <label for="list-extra">Eco</label>
         </fieldset>
       </div>
       <p class="pricing__desc reveal" id="list-desc" aria-live="polite"></p>
@@ -1422,7 +1422,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
                 <input type="radio" name="elist" id="e-base" value="base" checked>
                 <label for="e-base">Base</label>
                 <input type="radio" name="elist" id="e-extra" value="extra">
-                <label for="e-extra">Porti tu</label>
+                <label for="e-extra">Eco</label>
               </div>
               <p class="est__note-inline" id="est-list-desc"></p>
             </fieldset>
@@ -1617,7 +1617,7 @@ const PRICE_LISTS = {
     ],
   },
   extra: {
-    label: "Porti tu",
+    label: "Eco",
     desc: "Hai dei filamenti che ti avanzano?", sub: "Portameli: paghi solo la stampa, il materiale ce lo metti tu.",
     rows: [
       { label: "fino a 2 h", max: 2,    p04: 10,   p02: 10 },
@@ -1828,7 +1828,7 @@ function estMat(type) {
     const list = PRICE_LISTS[key];
     const glue = (t) => esc(t).replace(/ (\S+)$/, "&nbsp;$1");   // niente vedove
     $("#list-desc").innerHTML = '<span class="pricing__ask">' + glue(list.desc) + "</span>" + glue(list.sub);
-    $("#table-caption").textContent = "Listino «" + list.label + "»: " + list.desc + " " + list.sub;
+    $("#table-caption").textContent = "Listino " + list.label + ": " + list.desc + " " + list.sub;
     const html = list.rows.map((r) =>
       "<tr><th scope=\"row\">" + esc(r.label) + "</th>" +
       '<td class="' + (r.p04 == null ? "quote" : "") + '">' + fmt(r.p04) + "</td>" +
@@ -1869,13 +1869,13 @@ function estMat(type) {
       priceEl.textContent = "Da concordare";
       priceEl.classList.add("is-quote");
       hintEl.textContent = "Sopra le 8 ore il prezzo lo decidiamo insieme.";
-      calcWa.dataset.mailMsg = "Ciao! Ho una stampa di circa " + hLabel + " (listino «" + list.label + "», ugello " + nozzle + " mm). Possiamo concordare il prezzo?";
+      calcWa.dataset.mailMsg = "Ciao! Ho una stampa di circa " + hLabel + " (listino " + list.label + ", ugello " + nozzle + " mm). Possiamo concordare il prezzo?";
       setMail(calcWa);
       calcWa.hidden = false;
     } else {
       priceEl.textContent = price + " €";
       priceEl.classList.remove("is-quote");
-      hintEl.textContent = "Listino «" + list.label + "» · ugello " + nozzle + " mm · fascia " + row.label;
+      hintEl.textContent = "Listino " + list.label + " · ugello " + nozzle + " mm · fascia " + row.label;
       calcWa.hidden = true;
     }
   }
@@ -2460,13 +2460,13 @@ function estMat(type) {
           const range = lo.price !== hi.price
             ? " · con il margine ±" + Math.round(ESTIMATE.margin * 100) + "%: " + (hi.price == null ? "da " + lo.price + " € in su" : "tra " + lo.price + " € e " + hi.price + " €")
             : "";
-          out.hint.textContent = "Fascia " + mid.row.label + " · listino «" + list.label + "» · ugello " + nozzle + " mm" + range;
+          out.hint.textContent = "Fascia " + mid.row.label + " · listino " + list.label + " · ugello " + nozzle + " mm" + range;
           priceTxt = "circa " + mid.price + " €";
         }
       }
       out.wa.dataset.mailMsg = "Ciao! Vorrei stampare \"" + model.name + "\" (" + dimTxt + ", " + e.copies + (e.copies > 1 ? " copie" : " copia") + ", " + matSel.value +
         ", ugello " + nozzle + " mm, riempimento " + getInfill() + "%" + (suppIn.checked ? ", con supporti" : "") + "). " +
-        "La stima del sito dice ~" + fmtTime(e.hours) + " e ~" + nf(e.grams) + " g, listino «" + list.label + "»: " + priceTxt + ".\n\nTi allego il file a questa email.";
+        "La stima del sito dice ~" + fmtTime(e.hours) + " e ~" + nf(e.grams) + " g, listino " + list.label + ": " + priceTxt + ".\n\nTi allego il file a questa email.";
       setMail(out.wa);
       out.wa.hidden = false;
       canvas.setAttribute("aria-label", "Anteprima 3D di " + model.name + ", " + dimTxt);
