@@ -51,7 +51,7 @@ document.documentElement.classList.add(apple?'is-apple':'no-sf');
 if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='../inter.css';document.head.appendChild(l);}})();
 </script>
 <link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="style.css?v=1.0.15">
+<link rel="stylesheet" href="style.css?v=1.0.16">
 </head>
 <body>
 <div class="a-app" id="app">
@@ -82,6 +82,11 @@ if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='../in
     </div>
   </section>
 
+  <!-- ================= HOME (dashboard) ================= -->
+  <section class="a-view" id="v-dash" aria-hidden="true" aria-labelledby="dash-title">
+    <div class="a-inner" id="dash-root"></div>
+  </section>
+
   <!-- ================= FILAMENTI ================= -->
   <section class="a-view" id="v-home" aria-hidden="true" aria-labelledby="home-title">
     <div class="a-ptr" id="ptr" aria-hidden="true"><div class="a-ptr__spin"></div></div>
@@ -89,6 +94,7 @@ if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='../in
       <div class="a-large">
         <img class="a-large__logo js-themelogo" src="icons/default-180.png" alt="" width="40" height="40">
         <h1 id="home-title">Filamenti</h1>
+        <div class="a-large__act" id="home-act"></div>
       </div>
       <p class="a-summary" id="home-summary" role="status"></p>
       <div id="home-banner"></div>
@@ -134,7 +140,9 @@ if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='../in
   <!-- Schede -->
   <nav class="a-tabs" id="tabs" aria-label="Sezioni">
     <div class="a-tabs__inner" role="tablist">
-      <button class="a-tab" role="tab" type="button" data-tab="home" aria-selected="true">
+      <button class="a-tab" role="tab" type="button" data-tab="dash" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5L12 4.5l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5h-5v5H6A1.5 1.5 0 0 1 4.5 19z"/></svg>Home</button>
+      <button class="a-tab" role="tab" type="button" data-tab="home" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Filamenti</button>
       <button class="a-tab" role="tab" type="button" data-tab="catalog" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="17" rx="2"/><path d="M9.5 8.2l3.3-3.3a2 2 0 0 1 2.8 0l1.6 1.6a2 2 0 0 1 0 2.8L9.5 17"/><path d="M9.5 14.5h6.8a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6.5"/><circle cx="6.5" cy="17" r="1"/></svg>Catalogo</button>
@@ -148,6 +156,6 @@ if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='../in
 </div>
 
 <noscript><p style="padding:40px;text-align:center">Serve JavaScript per usare l'app.</p></noscript>
-<script src="app.js?v=1.0.15"></script>
+<script src="app.js?v=1.0.16"></script>
 </body>
 </html>

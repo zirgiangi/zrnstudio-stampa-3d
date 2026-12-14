@@ -18,7 +18,7 @@ const CONFIG = {
   fileChangelog: "admin/catalogo-changelog.json",
   workflow: "aggiorna-catalogo.yml",
   siteUrl: "https://zirgiangi.github.io/zrnstudio-stampa-3d/",
-  version: "1.0.15",
+  version: "1.0.16",
   maxSpools: 10,
   defaultWeightG: 1000,
   undoSeconds: 6,
@@ -526,7 +526,7 @@ if (window.visualViewport) {
 /* =========================================================
    NAVIGAZIONE: schede, barra, titoli grandi, pagine "push"
    ========================================================= */
-const views = { home: "#v-home", catalog: "#v-catalog", settings: "#v-settings" };
+const views = { dash: "#v-dash", home: "#v-home", catalog: "#v-catalog", settings: "#v-settings" };
 const pushStack = [];
 function showView(id) {
   $$(".a-view").forEach((v) => {
@@ -543,6 +543,7 @@ function setTab(tab) {
   state.tab = tab;
   $$(".a-tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
   showView(views[tab].slice(1));
+  if (tab === "dash") renderDash();
   if (tab === "home") renderHome();
   if (tab === "catalog") renderCatalog();
   if (tab === "settings") renderSettings();
@@ -550,7 +551,7 @@ function setTab(tab) {
 }
 function renderBar() {
   const L = $("#bar-l"), R = $("#bar-r"), T = $("#bar-title"), bar = $("#bar");
-  L.innerHTML = ""; R.innerHTML = ""; bar.classList.toggle("is-always", pushStack.length > 0); bar.classList.toggle("is-off", !pushStack.length && state.tab !== "home");
+  L.innerHTML = ""; R.innerHTML = ""; bar.classList.toggle("is-always", pushStack.length > 0); bar.classList.toggle("is-off", !pushStack.length);
   const btn = (html, fn, cls = "", aria) => { const b = document.createElement("button"); b.type = "button"; b.className = "a-barbtn " + cls; b.innerHTML = html; if (aria) b.setAttribute("aria-label", aria); b.addEventListener("click", fn); return b; };
   if (pushStack.length) {
     const top = pushStack[pushStack.length - 1];
@@ -559,12 +560,10 @@ function renderBar() {
     if (top.right) R.appendChild(btn(top.right.html || esc(top.right.label), top.right.fn, top.right.strong ? "a-barbtn--strong" : "", top.right.aria));
     return;
   }
-  if (state.tab === "home") {
-    T.textContent = "Filamenti";
-    // La selezione si attiva tenendo premuto un filamento; "Fine" compare solo mentre selezioni
-    if (state.selecting) L.appendChild(btn("Fine", () => setSelecting(false), "a-barbtn--strong"));
-    else R.appendChild(btn(ICON.plus, () => openEditor(null), "a-barbtn--icon", "Aggiungi filamento"));
-  } else if (state.tab === "catalog") T.textContent = "Catalogo";
+  // Nelle schede principali la barra resta spenta: in alto c'è l'intestazione con logo e "Filamenti"
+  if (state.tab === "dash") T.textContent = "Home";
+  else if (state.tab === "home") T.textContent = "Filamenti";
+  else if (state.tab === "catalog") T.textContent = "Catalogo";
   else T.textContent = "Impostazioni";
 }
 let titleIO = null;
@@ -663,7 +662,66 @@ function renderHome() {
       ? `<strong>Niente qui</strong>Nessun filamento corrisponde a ricerca o filtro.`
       : `<span class="spool" aria-hidden="true"></span><strong>Nessun filamento</strong>Tocca + per aggiungerne uno.`;
   }
+  // + per aggiungere; mentre selezioni (pressione lunga) diventa "Fine"
+  const act = $("#home-act"); act.innerHTML = "";
+  const b = document.createElement("button"); b.type = "button";
+  if (state.selecting) { b.className = "a-barbtn a-barbtn--strong"; b.textContent = "Fine"; b.addEventListener("click", () => setSelecting(false)); }
+  else { b.className = "a-barbtn a-barbtn--icon"; b.innerHTML = ICON.plus; b.setAttribute("aria-label", "Aggiungi filamento"); b.addEventListener("click", () => openEditor(null)); }
+  act.appendChild(b);
   renderBanner(); updateSelbar();
+  if (state.tab === "dash") renderDash();
+}
+
+/* ----- Home: dashboard come nel Gestionale ----- */
+function renderDash() {
+  const root = $("#dash-root"); if (!root) return;
+  const now = new Date(), h = now.getHours();
+  const all = state.filamenti;
+  const spools = all.reduce((n, f) => n + f.stock.length, 0);
+  const lowList = all.filter((f) => f.stock.some((s) => s.s === "low"));
+  const avg = spools ? Math.round(all.reduce((n, f) => n + f.stock.reduce((m, s) => m + s.pct, 0), 0) / spools) : 0;
+  const types = typesInUse().map((t) => ({ t, n: all.filter((f) => f.type === t).length })).sort((a, b) => b.n - a.n);
+  const maxN = Math.max(1, ...types.map((x) => x.n));
+  const entries = (state.changelog && state.changelog.entries) || [];
+  const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const chev = `<svg class="d-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+  root.innerHTML = `
+    <div class="d-head">
+      <p class="d-eyebrow">${esc(now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }))}</p>
+      <h1 id="dash-title"><span class="d-pieno">${h < 13 ? "Buongiorno" : h < 18 ? "Ciao" : "Buonasera"}</span><br>Gian Gabriele</h1>
+    </div>
+    <div class="d-quick">
+      <button class="d-tile d-tile--primary" type="button" id="d-new">${icon('<path d="M12 5v14M5 12h14"/>')}<span>Nuovo filamento</span></button>
+      <button class="d-tile" type="button" id="d-sync">${icon('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>')}<span>Aggiorna catalogo</span></button>
+      <button class="d-tile" type="button" id="d-hist">${icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<span>Cronologia</span></button>
+    </div>
+    ${state.queue.length ? `<button class="d-resume" type="button" id="d-queue"><span><b>${state.queue.length} ${state.queue.length === 1 ? "modifica in attesa" : "modifiche in attesa"}</b><small>${navigator.onLine ? "Tocca per riprovare a salvarle sul sito" : "Sei offline: le salvo appena torna la rete"}</small></span>${chev}</button>` : ""}
+    <section class="d-card">
+      <h2 class="d-label">Il tuo magazzino</h2>
+      <div class="d-kpis">
+        <div class="d-kpi d-kpi--big"><span>Filamenti</span><b>${all.length}</b><small>${spools} ${spools === 1 ? "bobina" : "bobine"}</small></div>
+        <div class="d-kpi"><span>In esaurimento</span><b class="${lowList.length ? "is-low" : ""}">${lowList.length}</b></div>
+        <div class="d-kpi"><span>Scorta media</span><b>${avg}%</b></div>
+      </div>
+      <div class="d-meter${avg < 25 ? " is-low" : ""}"><i style="width:0"></i></div>
+      ${types.length ? `<div class="d-types">${types.map((x) => `<button class="d-type" type="button" data-type="${esc(x.t)}"><span>${esc(x.t)}</span><span class="d-type__bar"><i style="width:${Math.round(x.n / maxN * 100)}%"></i></span><b>${x.n}</b></button>`).join("")}</div>` : ""}
+    </section>
+    <section class="d-card">
+      <h2 class="d-label">Da riordinare</h2>
+      <div id="d-low">${lowList.length ? lowList.map((f) => `<button class="d-row" type="button" data-id="${esc(f.id)}">${spoolHTML({ color: f.color, light: f.light, finish: f.finish, cls: "d-spool" })}<span class="d-row__main"><span class="d-row__t">${esc(f.name)}</span><span class="d-row__s">${esc(f.brand)}</span></span><span class="d-row__pct">${f.stock.map((s) => s.pct + "%").join(" · ")}</span>${chev}</button>`).join("") : `<p class="d-empty">Tutto in ordine: nessun filamento in esaurimento.</p>`}</div>
+    </section>
+    ${entries.length ? `<section class="d-card">
+      <h2 class="d-label">Novità del catalogo</h2>
+      ${entries.slice(0, 3).map((e) => `<button class="d-row d-row--news" type="button"><span class="d-row__main"><span class="d-row__t">${esc(e.summary)}</span><span class="d-row__s">${esc(fmtDate(e.date))}</span></span>${chev}</button>`).join("")}
+    </section>` : ""}`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const m = $(".d-meter i", root); if (m) m.style.width = Math.max(avg, all.length ? 2 : 0) + "%"; }));
+  $("#d-new", root).addEventListener("click", () => openEditor(null));
+  $("#d-sync", root).addEventListener("click", () => { setTab("catalog"); runCatalogSync(); });
+  $("#d-hist", root).addEventListener("click", () => pushPage({ title: "Cronologia", render: renderHistory }));
+  const q = $("#d-queue", root); if (q) q.addEventListener("click", () => flushQueue());
+  $$(".d-row[data-id]", root).forEach((r) => r.addEventListener("click", () => { const f = byId(r.dataset.id); if (f) openQuickStock(f); }));
+  $$(".d-row--news", root).forEach((r) => r.addEventListener("click", () => pushPage({ title: "Novità", render: renderNews })));
+  $$(".d-type", root).forEach((r) => r.addEventListener("click", () => { state.filter = r.dataset.type; state.query = ""; const s = $("#home-search"); if (s) s.value = ""; setTab("home"); }));
 }
 function renderBanner() {
   const b = $("#home-banner"); if (!b) return;
@@ -1469,7 +1527,7 @@ $$(".a-tab").forEach((t) => t.addEventListener("click", () => { if (state.tab ==
 function start() {
   $("#v-welcome").setAttribute("aria-hidden", "true");
   $("#bar").hidden = false; $("#tabs").hidden = false;
-  setTab("home");
+  setTab("dash");
   refreshAll(false).then(() => { if (wfState.status && wfState.status !== "completed") pollWorkflow(); });
 }
 function init() {
