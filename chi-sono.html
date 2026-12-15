@@ -995,26 +995,35 @@ a.prow .prow__value { color: var(--accent-text); }     /* i valori cliccabili so
 .prow__thumb { flex: none; width: 56px; height: 56px; object-fit: contain; }
 .prow__single { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
 .prow__chev { flex: none; width: 14px; height: 22px; color: var(--text-2); }
-/* Mappa sotto l'indirizzo, come nella scheda Contatti di iOS: tocchi e si apre Mappe */
-.pmap { position: relative; display: block; height: 168px; margin: 0 12px 12px; border-radius: 18px; overflow: hidden; isolation: isolate;
-  background: #f2efe9; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); transition: transform 0.25s var(--ease); }
-.pmap:hover { transform: scale(1.02); text-decoration: none; }
-.pmap:active { transform: scale(0.98); }
-.pmap__tiles { position: absolute; left: calc(50% - 420px); top: calc(50% - 235px); width: 896px; height: 512px;
-  filter: saturate(0.55) brightness(1.04) contrast(0.92); }
-.pmap__tiles img { position: absolute; width: 128px; height: 128px; max-width: none; user-select: none; -webkit-user-drag: none; }
-.pmap__pin { position: absolute; left: 50%; top: 50%; width: 30px; height: 40px; margin: -40px 0 0 -15px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+/* Mappa navigabile sotto l'indirizzo, come nella scheda Contatti di iOS */
+.pmap { position: relative; height: 230px; margin: 0 12px 12px; border-radius: 18px; overflow: hidden; isolation: isolate;
+  background: #f2efe9; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+.pmap__map { position: absolute; inset: 0; background: #f2efe9; font: inherit; z-index: 0; }
+.pmap__map .leaflet-tile-pane { filter: saturate(0.55) brightness(1.04) contrast(0.92); }
+.pmap__map .leaflet-control-zoom { border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.pmap__map .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; font-size: 18px; color: #1d1d1f; background: rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom-color: rgba(0,0,0,0.08); }
+.pmap__map .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,0.7); border-top-left-radius: 8px; }
+.pmap__pin { width: 30px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
 .pmap__pin svg { display: block; width: 30px; height: 40px; }
 .pmap__pin span { position: absolute; left: 36px; top: 9px; font-size: 13px; font-weight: 600; color: #1d1d1f; white-space: nowrap;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }
-.pmap__credit { position: absolute; right: 10px; bottom: 7px; font-size: 10px; color: rgba(0,0,0,0.55); text-shadow: 0 0 2px rgba(255,255,255,0.9); }
+.pmap__open { position: absolute; top: 10px; right: 10px; z-index: 500; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  color: var(--accent-text); background: rgba(255,255,255,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15); text-decoration: none; transition: transform 0.2s var(--ease); }
+.pmap__open:hover { text-decoration: none; transform: scale(1.04); }
+.pmap__open:active { transform: scale(0.97); }
 @media (prefers-color-scheme: dark) {
-  .pmap { background: #2a2a2c; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
-  .pmap__tiles { filter: invert(0.9) hue-rotate(180deg) saturate(0.45) brightness(0.95) contrast(0.9); }
+  .pmap, .pmap__map { background: #2a2a2c; }
+  .pmap { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .pmap__map .leaflet-tile-pane { filter: invert(0.9) hue-rotate(180deg) saturate(0.45) brightness(0.95) contrast(0.9); }
+  .pmap__map .leaflet-control-zoom a, .pmap__open { background: rgba(44,44,46,0.9); color: #f5f5f7; }
+  .pmap__open { color: var(--accent-text); }
+  .pmap__map .leaflet-control-attribution { background: rgba(28,28,30,0.7); color: #aaa; }
+  .pmap__map .leaflet-control-attribution a { color: #ccc; }
   .pmap__pin span { color: #f5f5f7; text-shadow: 0 0 2px #000, 0 0 3px #000; }
-  .pmap__credit { color: rgba(255,255,255,0.55); text-shadow: 0 0 2px rgba(0,0,0,0.9); }
 }
-@media (prefers-reduced-motion: reduce) { .pmap { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pmap__open { transition: none; } }
 .pnote { padding: 16px 22px 20px; }
 .pnote p { font-size: 18px; line-height: 1.5; color: var(--text); }
 .pnote p + p { margin-top: 10px; }
@@ -1287,11 +1296,10 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
         </span>
         <span class="prow__icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg></span>
       </div>
-      <a class="pmap" href="https://maps.apple.com/?q=Pianoro&amp;ll=44.3880,11.3410&amp;z=14" target="_blank" rel="noopener" aria-label="Apri Pianoro in Mappe">
-        <span class="pmap__tiles" aria-hidden="true"><img src="https://tile.openstreetmap.org/15/17413/11864.png" alt="" style="left:0px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17414/11864.png" alt="" style="left:128px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17415/11864.png" alt="" style="left:256px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17416/11864.png" alt="" style="left:384px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17417/11864.png" alt="" style="left:512px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17418/11864.png" alt="" style="left:640px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17419/11864.png" alt="" style="left:768px;top:0px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17413/11865.png" alt="" style="left:0px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17414/11865.png" alt="" style="left:128px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17415/11865.png" alt="" style="left:256px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17416/11865.png" alt="" style="left:384px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17417/11865.png" alt="" style="left:512px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17418/11865.png" alt="" style="left:640px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17419/11865.png" alt="" style="left:768px;top:128px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17413/11866.png" alt="" style="left:0px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17414/11866.png" alt="" style="left:128px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17415/11866.png" alt="" style="left:256px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17416/11866.png" alt="" style="left:384px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17417/11866.png" alt="" style="left:512px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17418/11866.png" alt="" style="left:640px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17419/11866.png" alt="" style="left:768px;top:256px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17413/11867.png" alt="" style="left:0px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17414/11867.png" alt="" style="left:128px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17415/11867.png" alt="" style="left:256px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17416/11867.png" alt="" style="left:384px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17417/11867.png" alt="" style="left:512px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17418/11867.png" alt="" style="left:640px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"><img src="https://tile.openstreetmap.org/15/17419/11867.png" alt="" style="left:768px;top:384px" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin"></span>
-        <span class="pmap__pin" aria-hidden="true"><svg viewBox="0 0 30 40"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span></span>
-        <span class="pmap__credit">© OpenStreetMap</span>
-      </a>
+      <div class="pmap">
+        <div class="pmap__map" id="pmap" role="region" aria-label="Mappa di Pianoro: trascina per spostarti, usa + e − per lo zoom"></div>
+        <a class="pmap__open" href="https://maps.apple.com/?q=Pianoro&amp;ll=44.3880,11.3410&amp;z=14" target="_blank" rel="noopener">Apri in Mappe</a>
+      </div>
     </div>
 
     <div class="pcard">
@@ -1415,6 +1423,45 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
   new MutationObserver((list) => list.forEach((r) => r.addedNodes.forEach((nd) => nd.nodeType === 1 && noWidows(nd.parentNode || nd))))
     .observe(document.body, { childList: true, subtree: true });
 
+})();
+</script>
+<script>
+/* Mappa navigabile di Pianoro (Leaflet + OpenStreetMap), caricata solo quando arriva sullo schermo */
+(function () {
+  var el = document.getElementById("pmap");
+  if (!el) return;
+  function load(tag, attrs) {
+    return new Promise(function (ok, ko) {
+      var n = document.createElement(tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      n.onload = ok; n.onerror = ko;
+      document.head.appendChild(n);
+    });
+  }
+  function init() {
+    var map = L.map(el, { center: [44.3880, 11.3410], zoom: 14, scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, minZoom: 8,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    var pin = L.divIcon({ className: "pmap__pin", iconSize: [30, 40], iconAnchor: [15, 39],
+      html: '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span>' });
+    L.marker([44.3880, 11.3410], { icon: pin, keyboard: false, interactive: false }).addTo(map);
+    // la rotella zooma solo dopo un clic sulla mappa, così la pagina scorre normalmente
+    map.on("click focus", function () { map.scrollWheelZoom.enable(); });
+    map.on("mouseout blur", function () { map.scrollWheelZoom.disable(); });
+  }
+  function start() {
+    Promise.all([
+      load("link", { rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css", crossorigin: "" }),
+      load("script", { src: "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", crossorigin: "" })
+    ]).then(init).catch(function () { el.parentNode.classList.add("is-off"); });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "300px" });
+    io.observe(el);
+  } else start();
 })();
 </script>
 </body>
