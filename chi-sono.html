@@ -1235,12 +1235,12 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
 
 /* 3. Dove sono */
 .ct-place { display: grid; grid-template-columns: 0.85fr 1.15fr; overflow: hidden; }
-.ct-place__info { padding: clamp(26px, 4vw, 40px); display: flex; flex-direction: column; justify-content: center; }
+.ct-place__info { padding: clamp(26px, 3.4vw, 36px); display: flex; flex-direction: column; justify-content: center; }
 .ct-kicker { font-size: 14px; font-weight: 600; color: var(--text-2); }
 .ct-place__name { margin: 6px 0 14px; font-size: clamp(26px, 3.2vw, 34px); font-weight: 600; letter-spacing: -0.02em; }
 .ct-place__info p { margin: 0 0 10px; font-size: 17px; line-height: 1.42; color: var(--text-2); }
 .ct-place__info .ct-link { margin-top: 10px; }
-.ct-place .pmap { height: auto; min-height: 340px; margin: 10px; border-radius: 20px; }
+.ct-place .pmap { height: auto; min-height: 0; margin: 10px; border-radius: 20px; }   /* la mappa prende l'altezza del testo: niente vuoti */
 
 /* 4. Chi sono */
 .ct-bio { display: grid; grid-template-columns: 0.6fr 1.4fr; gap: clamp(16px, 4vw, 56px); align-items: start; }
