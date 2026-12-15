@@ -2032,13 +2032,13 @@ function estMat(type) {
       return btoa(bin);
     };
     const openMail = (url) => {
-      const msg = (out.wa.dataset.mailMsg || "").replace("Ti allego il file a questa email.", "Il file è qui: " + url);
+      const msg = (out.wa.dataset.mailMsg || "").replace("Ti allego il file a questa email.", "Scarica il file: " + url);
       location.href = mailUrl(msg);
     };
     out.wa.addEventListener("click", async (e) => {
       const file = attachment();
       if (!file) return;
-      if (FILE_ENDPOINT && file.size <= 30 * 1024 * 1024) {
+      if (FILE_ENDPOINT && srcFile && file.size <= 30 * 1024 * 1024) {
         e.preventDefault();
         if (busy) return;
         const key = file.name + "|" + file.size + "|" + file.lastModified;
