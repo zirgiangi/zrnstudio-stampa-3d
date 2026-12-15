@@ -1499,15 +1499,22 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     pin.className = "pmap__pin";
     pin.innerHTML = '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span>';
     new maplibregl.Marker({ element: pin, anchor: "bottom" }).setLngLat(CENTER).addTo(map);
-    // Zoom: il pizzico (trackpad o dita) zooma sempre la mappa, non la pagina.
-    // La rotella normale invece fa scorrere la pagina, finché non clicchi sulla mappa.
+    // Sopra la mappa i gesti muovono la mappa, non la pagina, come in Apple Mappe:
+    //  - trackpad, due dita: sposta la mappa; pizzico: zoom
+    //  - mouse, rotella: zoom; trascinamento: sposta
     map.scrollZoom.enable();
-    var attiva = false;
-    map.on("click", function () { attiva = true; });
-    el.addEventListener("mouseleave", function () { attiva = false; });
+    map.scrollZoom.setWheelZoomRate(1 / 200);
+    function daTrackpad(e) {
+      if (e.ctrlKey) return false;                              // pizzico = zoom, ci pensa MapLibre
+      if (typeof e.wheelDeltaY === "number" && e.wheelDeltaY !== 0) return e.wheelDeltaY === -3 * e.deltaY;
+      if (typeof e.wheelDeltaX === "number" && e.wheelDeltaX !== 0) return true;
+      return e.deltaMode === 0 && (e.deltaX !== 0 || Math.abs(e.deltaY) < 50);
+    }
     el.addEventListener("wheel", function (e) {
-      if (!e.ctrlKey && !attiva) e.stopPropagation();   // pizzico su Chrome/Firefox = rotella con ctrl
-    }, { capture: true, passive: true });
+      if (!daTrackpad(e)) return;                               // rotella del mouse o pizzico: zoom
+      e.preventDefault(); e.stopPropagation();
+      map.panBy([e.deltaX, e.deltaY], { animate: false });
+    }, { capture: true, passive: false });
     // Safari su Mac: il pizzico del trackpad arriva come "gesture", non come rotella
     if (!("ontouchstart" in window)) {
       var z0 = 0;
