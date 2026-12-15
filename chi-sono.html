@@ -997,30 +997,26 @@ a.prow .prow__value { color: var(--accent-text); }     /* i valori cliccabili so
 .prow__chev { flex: none; width: 14px; height: 22px; color: var(--text-2); }
 /* Mappa navigabile sotto l'indirizzo, come nella scheda Contatti di iOS */
 .pmap { position: relative; height: 230px; margin: 0 12px 12px; border-radius: 18px; overflow: hidden; isolation: isolate;
-  background: #f2efe9; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
-.pmap__map { position: absolute; inset: 0; background: #f2efe9; font: inherit; z-index: 0; }
-.pmap__map .leaflet-tile-pane { filter: saturate(0.55) brightness(1.04) contrast(0.92); }
-.pmap__map .leaflet-control-zoom { border: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
-.pmap__map .leaflet-control-zoom a { width: 34px; height: 34px; line-height: 34px; font-size: 18px; color: #1d1d1f; background: rgba(255,255,255,0.9);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom-color: rgba(0,0,0,0.08); }
-.pmap__map .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,0.7); border-top-left-radius: 8px; }
-.pmap__pin { width: 30px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+  background: #f8f4ec; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+.pmap__map { position: absolute; inset: 0; z-index: 0; }
+.pmap__map .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.pmap__map .maplibregl-ctrl-group button { width: 34px; height: 34px; }
+.pmap__map .maplibregl-ctrl-attrib { font-size: 10px; }
+.pmap__pin { position: relative; width: 30px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
 .pmap__pin svg { display: block; width: 30px; height: 40px; }
 .pmap__pin span { position: absolute; left: 36px; top: 9px; font-size: 13px; font-weight: 600; color: #1d1d1f; white-space: nowrap;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }
-.pmap__open { position: absolute; top: 10px; right: 10px; z-index: 500; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+.pmap__open { position: absolute; top: 10px; right: 10px; z-index: 5; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
   color: var(--accent-text); background: rgba(255,255,255,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 2px 10px rgba(0,0,0,0.15); text-decoration: none; transition: transform 0.2s var(--ease); }
 .pmap__open:hover { text-decoration: none; transform: scale(1.04); }
 .pmap__open:active { transform: scale(0.97); }
 @media (prefers-color-scheme: dark) {
-  .pmap, .pmap__map { background: #2a2a2c; }
-  .pmap { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
-  .pmap__map .leaflet-tile-pane { filter: invert(0.9) hue-rotate(180deg) saturate(0.45) brightness(0.95) contrast(0.9); }
-  .pmap__map .leaflet-control-zoom a, .pmap__open { background: rgba(44,44,46,0.9); color: #f5f5f7; }
-  .pmap__open { color: var(--accent-text); }
-  .pmap__map .leaflet-control-attribution { background: rgba(28,28,30,0.7); color: #aaa; }
-  .pmap__map .leaflet-control-attribution a { color: #ccc; }
+  .pmap { background: #252527; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .pmap__map .maplibregl-ctrl-group, .pmap__open { background: rgba(44,44,46,0.9); }
+  .pmap__map .maplibregl-ctrl-group button + button { border-top-color: rgba(255,255,255,0.12); }
+  .pmap__map .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1); }
   .pmap__pin span { color: #f5f5f7; text-shadow: 0 0 2px #000, 0 0 3px #000; }
 }
 @media (prefers-reduced-motion: reduce) { .pmap__open { transition: none; } }
@@ -1426,10 +1422,22 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
 })();
 </script>
 <script>
-/* Mappa navigabile di Pianoro (Leaflet + OpenStreetMap), caricata solo quando arriva sullo schermo */
+/* Mappa navigabile di Pianoro: MapLibre + OpenFreeMap (gratis, senza chiavi né cookie),
+   ricolorata con la palette di Apple Mappe e caricata solo quando arriva sullo schermo */
 (function () {
   var el = document.getElementById("pmap");
   if (!el) return;
+  var CENTER = [11.3410, 44.3880];
+  var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  var C = dark ? {
+    land: "#252527", res: "#2a2a2c", green: "#263325", wood: "#24311f", water: "#1d3a55", sand: "#3a3528",
+    road: "#47474b", minor: "#3b3b3e", major: "#7c6534", casing: "#1b1b1d", rail: "#55555a", building: "#323235",
+    text: "#e5e5ea", halo: "#1c1c1e", waterText: "#7fa8cc"
+  } : {
+    land: "#f8f4ec", res: "#f2eee6", green: "#cfe8b9", wood: "#c3e2a8", water: "#a6d3f5", sand: "#f3e9c6",
+    road: "#ffffff", minor: "#ffffff", major: "#ffd97a", casing: "#d9d3c7", rail: "#c4c0b8", building: "#e9e3d9",
+    text: "#3a3a3c", halo: "#ffffff", waterText: "#4a86b8"
+  };
   function load(tag, attrs) {
     return new Promise(function (ok, ko) {
       var n = document.createElement(tag);
@@ -1438,24 +1446,65 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       document.head.appendChild(n);
     });
   }
+  function paint(map, id, prop, val) { try { map.setPaintProperty(id, prop, val); } catch (e) {} }
+  function hide(map, id) { try { map.setLayoutProperty(id, "visibility", "none"); } catch (e) {} }
+  function stileApple(map) {
+    map.getStyle().layers.forEach(function (l) {
+      var id = l.id, t = l.type;
+      if (t === "background") return paint(map, id, "background-color", C.land);
+      if (t === "raster" || t === "hillshade") return hide(map, id);
+      if (t === "fill-extrusion") return hide(map, id);
+      if (t === "symbol") {
+        if (/poi|shield|aerodrome|housenumber|oneway|highway-name-path/.test(id)) return hide(map, id);
+        paint(map, id, "text-color", /water/.test(id) ? C.waterText : C.text);
+        paint(map, id, "text-halo-color", C.halo);
+        paint(map, id, "text-halo-width", 1.4);
+        return;
+      }
+      if (t === "fill") {
+        if (/water/.test(id)) return paint(map, id, "fill-color", C.water);
+        if (/wood/.test(id)) return paint(map, id, "fill-color", C.wood);
+        if (/park|grass|pitch|cemetery|wetland|track/.test(id)) return paint(map, id, "fill-color", C.green);
+        if (/sand/.test(id)) return paint(map, id, "fill-color", C.sand);
+        if (/building/.test(id)) { paint(map, id, "fill-color", C.building); paint(map, id, "fill-outline-color", C.building); return; }
+        if (/residential|hospital|school|aeroway/.test(id)) return paint(map, id, "fill-color", C.res);
+        return;
+      }
+      if (t === "line") {
+        if (/water/.test(id)) return paint(map, id, "line-color", C.water);
+        if (/park_outline|boundary|admin/.test(id)) return hide(map, id);
+        if (/rail|transit/.test(id)) { paint(map, id, "line-color", C.rail); return; }
+        if (/casing/.test(id)) return paint(map, id, "line-color", C.casing);
+        if (/path|pedestrian|cable|ferry/.test(id)) return hide(map, id);
+        if (/motorway|trunk|primary/.test(id)) return paint(map, id, "line-color", C.major);
+        if (/secondary|tertiary/.test(id)) return paint(map, id, "line-color", C.road);
+        if (/minor|street|service|track|link|road|bridge|tunnel/.test(id)) return paint(map, id, "line-color", C.minor);
+      }
+    });
+  }
   function init() {
-    var map = L.map(el, { center: [44.3880, 11.3410], zoom: 14, scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19, minZoom: 8,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(map);
-    map.attributionControl.setPrefix(false);
-    var pin = L.divIcon({ className: "pmap__pin", iconSize: [30, 40], iconAnchor: [15, 39],
-      html: '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span>' });
-    L.marker([44.3880, 11.3410], { icon: pin, keyboard: false, interactive: false }).addTo(map);
+    var map = new maplibregl.Map({
+      container: el, style: "https://tiles.openfreemap.org/styles/liberty",
+      center: CENTER, zoom: 13.6, minZoom: 8, maxZoom: 18,
+      attributionControl: false, dragRotate: false, pitchWithRotate: false, scrollZoom: false
+    });
+    map.touchZoomRotate.disableRotation();
+    map.keyboard.disableRotation();
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>' }), "bottom-right");
+    map.on("style.load", function () { stileApple(map); });
+    var pin = document.createElement("div");
+    pin.className = "pmap__pin";
+    pin.innerHTML = '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span>';
+    new maplibregl.Marker({ element: pin, anchor: "bottom" }).setLngLat(CENTER).addTo(map);
     // la rotella zooma solo dopo un clic sulla mappa, così la pagina scorre normalmente
-    map.on("click focus", function () { map.scrollWheelZoom.enable(); });
-    map.on("mouseout blur", function () { map.scrollWheelZoom.disable(); });
+    map.on("click", function () { map.scrollZoom.enable(); });
+    el.addEventListener("mouseleave", function () { map.scrollZoom.disable(); });
   }
   function start() {
     Promise.all([
-      load("link", { rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css", crossorigin: "" }),
-      load("script", { src: "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js", crossorigin: "" })
+      load("link", { rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" }),
+      load("script", { src: "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" })
     ]).then(init).catch(function () { el.parentNode.classList.add("is-off"); });
   }
   if ("IntersectionObserver" in window) {
