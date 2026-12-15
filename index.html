@@ -1983,7 +1983,7 @@ function estMat(type) {
         if (!pos || pos.length < 9) throw new Error("vuoto");
         unitSel.value = "mm"; scaleIn.value = 100;
         if (unitHint && UNIT[unitHint]) unitSel.value = unitHint;
-        setModel(file.name, pos);
+        setModel(file.name, pos, file);
         const d = model.max.map((v, i) => (v - model.min[i]) * UNIT[unitSel.value]);
         if (Math.max(...d) < 5) setStatus("Il modello sembra minuscolo: forse il file è in cm o pollici? Cambia l'unità qui a destra", true);
         else setStatus(nf(model.tris) + " triangoli letti");
@@ -1994,7 +1994,8 @@ function estMat(type) {
       }
     }
 
-    function setModel(name, pos) {
+    function setModel(name, pos, file) {
+      srcFile = file || null; srcPos = pos;
       model = analyze(pos);
       suppManual = false;
       model.name = name;
@@ -2005,6 +2006,33 @@ function estMat(type) {
       else { canvas.hidden = true; hint3d.hidden = true; setStatus("Anteprima 3D non disponibile su questo browser, ma la stima funziona"); }
       update();
     }
+
+    /* ---- Email con il file allegato ---- */
+    // mailto non può allegare file: dove il browser lo permette (iPhone, iPad, Mac, Android, Windows)
+    // apro il foglio di condivisione con il file già allegato; altrimenti resta la mail normale.
+    let srcFile = null, srcPos = null;
+    function stlFromPos(pos, name) {
+      const n = pos.length / 9, buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf);
+      dv.setUint32(80, n, true);
+      for (let t = 0, o = 84; t < n; t++, o += 50) for (let k = 0; k < 9; k++) dv.setFloat32(o + 12 + k * 4, pos[t * 9 + k], true);
+      return new File([buf], name.replace(/\.[^.]+$/, "") + ".stl", { type: "model/stl" });
+    }
+    function attachment() {
+      if (srcFile) return srcFile;
+      if (srcPos && model) return stlFromPos(srcPos, model.name || "modello.stl");
+      return null;
+    }
+    out.wa.addEventListener("click", async (e) => {
+      const file = attachment();
+      if (!file || !navigator.canShare) return;
+      let ok = false;
+      try { ok = navigator.canShare({ files: [file] }); } catch (_) {}
+      if (!ok) return; // si apre la mail normale
+      e.preventDefault();
+      const text = (out.wa.dataset.mailMsg || "") + "\n\nDa mandare a: " + CONTACT_EMAIL;
+      try { await navigator.share({ files: [file], title: MAIL_SUBJECT, text }); }
+      catch (err) { if (!err || err.name !== "AbortError") location.href = out.wa.href; }
+    });
 
     /* ---- Lettori di formato ---- */
     function parseSTL(buf) {
