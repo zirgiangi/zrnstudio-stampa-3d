@@ -2032,7 +2032,15 @@ function estMat(type) {
       return btoa(bin);
     };
     const openMail = (url) => {
-      const msg = (out.wa.dataset.mailMsg || "").replace("Ti allego il file a questa email.", "Il file è qui: " + url);
+      // mailto accetta solo testo semplice: il link va subito dopo il nome del file
+      const nm = "\"" + (model && model.name || "") + "\"";
+      let msg = (out.wa.dataset.mailMsg || "").replace(/\n\nTi allego il file a questa email\./, "");
+      const i = msg.indexOf(nm + " (");
+      const j = i >= 0 ? msg.indexOf("). ", i) : -1;
+      if (j > 0) { // Vorrei stampare "pezzo.stl": link, poi i dettagli
+        const det = msg.slice(i + nm.length + 2, j);
+        msg = msg.slice(0, i) + nm + ": " + url + "\n\n" + det.charAt(0).toUpperCase() + det.slice(1) + ". " + msg.slice(j + 3);
+      } else msg += "\n\nFile: " + url;
       location.href = mailUrl(msg);
     };
     out.wa.addEventListener("click", async (e) => {
