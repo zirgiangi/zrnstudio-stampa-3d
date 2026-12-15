@@ -1564,6 +1564,8 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
    con oggetto e testo già compilati. */
 const CONTACT_EMAIL = "zirgiangi@gmail.com";
 const MAIL_SUBJECT = "Stampa 3D – richiesta dal sito";
+// URL dello script Google "file-dal-sito" (finisce con /exec). Vuoto = niente caricamento del file
+const FILE_ENDPOINT = "https://script.google.com/macros/s/AKfycbwH3HKY_ZugQHv-eRKXfMZHPWgnFImTzazmQ95a_eAhW1z7ydxkRq0Dq3zef85QNE5ebA/exec";
 
 /* ---------------------------------------------------------
    MATERIALI (in filamenti.json)
@@ -2022,12 +2024,48 @@ function estMat(type) {
       if (srcPos && model) return stlFromPos(srcPos, model.name || "modello.stl");
       return null;
     }
+    const waLabel = out.wa.textContent; out.wa.dataset.label = waLabel;
+    let upKey = null, upUrl = null, busy = false;
+    const b64 = async (file) => {
+      const bytes = new Uint8Array(await file.arrayBuffer()); let bin = "";
+      for (let k = 0; k < bytes.length; k += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(k, k + 0x8000));
+      return btoa(bin);
+    };
+    const openMail = (url) => {
+      const msg = (out.wa.dataset.mailMsg || "").replace("Ti allego il file a questa email.", "Il file è qui: " + url);
+      location.href = mailUrl(msg);
+    };
     out.wa.addEventListener("click", async (e) => {
       const file = attachment();
-      if (!file || !navigator.canShare) return;
+      if (!file) return;
+      if (FILE_ENDPOINT && file.size <= 30 * 1024 * 1024) {
+        e.preventDefault();
+        if (busy) return;
+        const key = file.name + "|" + file.size + "|" + file.lastModified;
+        if (upKey === key && upUrl) { openMail(upUrl); return; }
+        busy = true; out.wa.textContent = "Carico il file…"; out.wa.setAttribute("aria-busy", "true");
+        const t0 = Date.now();
+        try {
+          const res = await fetch(FILE_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ nome: file.name, base64: await b64(file), nota: out.wa.dataset.mailMsg || "" }) });
+          const j = await res.json();
+          if (!j.ok || !j.url) throw new Error(j.errore || "upload");
+          upKey = key; upUrl = j.url;
+          out.wa.textContent = "Apri la mail";
+          if (Date.now() - t0 < 4500) openMail(upUrl); // se ci ha messo troppo, il browser blocca l'apertura: serve un tocco
+        } catch (err) {
+          console.error(err);
+          out.wa.textContent = waLabel;
+          setStatus("Non sono riuscito a caricare il file: si apre la mail, allegalo tu", true);
+          location.href = out.wa.href;
+        } finally { busy = false; out.wa.removeAttribute("aria-busy"); }
+        return;
+      }
+      // Senza caricamento: dove si può, foglio di condivisione con il file allegato
+      if (!navigator.canShare) return;
       let ok = false;
       try { ok = navigator.canShare({ files: [file] }); } catch (_) {}
-      if (!ok) return; // si apre la mail normale
+      if (!ok) return;
       e.preventDefault();
       const text = (out.wa.dataset.mailMsg || "") + "\n\nDa mandare a: " + CONTACT_EMAIL;
       try { await navigator.share({ files: [file], title: MAIL_SUBJECT, text }); }
@@ -2510,6 +2548,7 @@ function estMat(type) {
         ", ugello " + nozzle + " mm, riempimento " + getInfill() + "%" + (suppIn.checked ? ", con supporti" : "") + "). " +
         "La stima del sito dice ~" + fmtTime(e.hours) + " e ~" + nf(e.grams) + " g, listino " + list.label + ": " + priceTxt + ".\n\nTi allego il file a questa email.";
       setMail(out.wa);
+      if (out.wa.getAttribute("aria-busy") !== "true" && out.wa.dataset.label) out.wa.textContent = out.wa.dataset.label;
       out.wa.hidden = false;
       canvas.setAttribute("aria-label", "Anteprima 3D di " + model.name + ", " + dimTxt);
     }
