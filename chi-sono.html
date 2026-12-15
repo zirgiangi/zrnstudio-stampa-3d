@@ -1499,9 +1499,22 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     pin.className = "pmap__pin";
     pin.innerHTML = '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span>';
     new maplibregl.Marker({ element: pin, anchor: "bottom" }).setLngLat(CENTER).addTo(map);
-    // la rotella zooma solo dopo un clic sulla mappa, così la pagina scorre normalmente
-    map.on("click", function () { map.scrollZoom.enable(); });
-    el.addEventListener("mouseleave", function () { map.scrollZoom.disable(); });
+    // Zoom: il pizzico (trackpad o dita) zooma sempre la mappa, non la pagina.
+    // La rotella normale invece fa scorrere la pagina, finché non clicchi sulla mappa.
+    map.scrollZoom.enable();
+    var attiva = false;
+    map.on("click", function () { attiva = true; });
+    el.addEventListener("mouseleave", function () { attiva = false; });
+    el.addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !attiva) e.stopPropagation();   // pizzico su Chrome/Firefox = rotella con ctrl
+    }, { capture: true, passive: true });
+    // Safari su Mac: il pizzico del trackpad arriva come "gesture", non come rotella
+    if (!("ontouchstart" in window)) {
+      var z0 = 0;
+      el.addEventListener("gesturestart", function (e) { e.preventDefault(); z0 = map.getZoom(); });
+      el.addEventListener("gesturechange", function (e) { e.preventDefault(); map.setZoom(z0 + Math.log2(e.scale)); });
+      el.addEventListener("gestureend", function (e) { e.preventDefault(); });
+    }
   }
   function start() {
     Promise.all([
