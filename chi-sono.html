@@ -1247,12 +1247,12 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
 .ct-bio__title { margin: 0; }
 .ct-bio__text p { margin: 0 0 1em; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; color: var(--text); }
 .ct-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(32px, 5vw, 56px) 0 0; border-top: 1px solid var(--line); }
-.ct-spec { position: relative; padding: 26px 20px 4px 0; display: flex; flex-direction: column; gap: 4px; }
+.ct-spec { position: relative; padding: 26px 20px 4px 0; display: flex; flex-direction: column; gap: 0; }
 .ct-spec + .ct-spec { padding-left: 24px; border-left: 1px solid var(--line); }
-.ct-spec dt { order: 2; font-size: 15px; font-weight: 500; color: var(--text-2); }
+.ct-spec dt { order: 2; margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.25; color: var(--text-2); }
 .ct-spec dd { order: 1; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 48px); font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--text); }
 .ct-spec dd small { font-size: 0.45em; font-weight: 400; }
-.ct-spec__note { order: 3; font-size: 14px; color: var(--text-2); }
+.ct-spec__note { order: 3; margin-top: 1px; font-size: 14px; line-height: 1.25; color: var(--text-2); }
 .ct-spec dd.ct-spec__name { font-family: inherit; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 .ct-spec--img img { order: 0; width: 56px; height: 56px; object-fit: contain; margin-bottom: 6px; }
 
