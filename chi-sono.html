@@ -998,7 +998,7 @@ a.prow .prow__value { color: var(--accent-text); }     /* i valori cliccabili so
 /* Mappa navigabile sotto l'indirizzo, come nella scheda Contatti di iOS */
 .pmap { position: relative; height: 230px; margin: 0 12px 12px; border-radius: 18px; overflow: hidden; isolation: isolate;
   background: #f8f4ec; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
-.pmap__map { position: absolute; inset: 0; z-index: 0; }
+.pmap .pmap__map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }  /* più specifico di .maplibregl-map */
 .pmap__map .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.9);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
 .pmap__map .maplibregl-ctrl-group button { width: 34px; height: 34px; }
@@ -1463,8 +1463,8 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       }
       if (t === "fill") {
         if (/water/.test(id)) return paint(map, id, "fill-color", C.water);
-        if (/wood/.test(id)) return paint(map, id, "fill-color", C.wood);
-        if (/park|grass|pitch|cemetery|wetland|track/.test(id)) return paint(map, id, "fill-color", C.green);
+        if (/wood/.test(id)) { paint(map, id, "fill-color", C.wood); paint(map, id, "fill-opacity", 0.9); return; }
+        if (/park|grass|pitch|cemetery|wetland|track/.test(id)) { paint(map, id, "fill-color", C.green); paint(map, id, "fill-opacity", 0.9); return; }
         if (/sand/.test(id)) return paint(map, id, "fill-color", C.sand);
         if (/building/.test(id)) { paint(map, id, "fill-color", C.building); paint(map, id, "fill-outline-color", C.building); return; }
         if (/residential|hospital|school|aeroway/.test(id)) return paint(map, id, "fill-color", C.res);
@@ -1491,8 +1491,10 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
-    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>' }), "bottom-right");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
     map.on("style.load", function () { stileApple(map); });
+    // crediti chiusi nella "i", come i piccoli avvisi di Apple Mappe
+    map.once("idle", function () { var a = el.querySelector(".maplibregl-ctrl-attrib"); if (a) a.classList.remove("maplibregl-compact-show"); });
     var pin = document.createElement("div");
     pin.className = "pmap__pin";
     pin.innerHTML = '<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1Z" fill="#ff3b30" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg><span>Pianoro</span>';
