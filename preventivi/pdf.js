@@ -107,7 +107,7 @@
     return o;
   }
 
-  const CONTATTI = "zirgiangi@gmail.com  ·  @zironidesign";
+  const CONTATTI = "zirgiangi@gmail.com  ·  @zrnstudio.bo";
   const RULES = ["1. Ogni lavoro parte solo dopo la tua conferma via email.", "2. Per iniziare chiedo un acconto minimo del 20%.", "3. Progettazione, finiture e spedizioni sono escluse e si concordano a parte.", "4. Se il pezzo non è conforme, lo rifaccio gratis."];
 
   /* ---------- Preventivo ---------- */

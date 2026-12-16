@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestionale · ZRNSTUDIO</title>
+<meta name="theme-color" content="#eef7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050507" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gestionale">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<script>
+(function(){var n=navigator,u=n.userAgentData,p=(u&&u.platform)||n.platform||'';
+var apple=/mac|iphone|ipad|ipod/i.test(p)||/iPhone|iPad|iPod|Macintosh/.test(n.userAgent);
+document.documentElement.classList.add(apple?'is-apple':'no-sf');
+if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='../inter.css';document.head.appendChild(l);}})();
+</script>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<div class="atmo" aria-hidden="true"></div>
+
+<header class="top">
+  <svg class="logo" viewBox="0 0 2602 304" role="img" aria-label="ZRNSTUDIO"><use href="#zrn"/></svg>
+  <span class="top__title">Gestionale</span>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view" aria-labelledby="hm-title">
+    <div class="head">
+      <p class="eyebrow" id="hm-date">—</p>
+      <h1 id="hm-title"><span class="pieno">Ciao</span> Gian Gabriele</h1>
+    </div>
+    <div class="quick">
+      <button class="tile tile--primary" id="hm-quote" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Nuovo preventivo</span></button>
+      <button class="tile" id="hm-doc" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h6.5L18.5 8.5v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5V7a1.5 1.5 0 0 0 1.5 1.5h3.5M9 13h6M9 16.5h4"/></svg>
+        <span id="hm-doc-l">Nuova ricevuta</span></button>
+      <button class="tile" id="hm-client" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg>
+        <span>Nuovo cliente</span></button>
+    </div>
+    <button class="resume" id="hm-resume" type="button" hidden><span><b>Bozza in corso</b><small id="hm-resume-s"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="card" id="hm-kpi"></div>
+    <div class="card" id="hm-todo-card"><h2 class="label">Da fare</h2><div id="hm-todo"></div></div>
+    <div class="card" id="hm-recent-card"><h2 class="label">Ultimi movimenti</h2><div id="hm-recent"></div></div>
+  </section>
+
+  <!-- ============ PREVENTIVO ============ -->
+  <section id="view-editor" class="view" hidden aria-labelledby="ed-title">
+    <div class="head">
+      <button class="link link--back" id="ed-back" type="button">← Preventivi</button>
+      <h1 id="ed-title"><span class="pieno">Nuovo</span> preventivo</h1>
+      <p class="muted" id="ed-meta">—</p>
+    </div>
+
+    <div class="card" id="client-card">
+      <div class="row-between"><h2 class="label">Cliente</h2>
+        <select class="input input--mini" id="c-pick" aria-label="Scegli un cliente salvato"><option value="">Clienti salvati…</option></select></div>
+      <div class="seg" role="radiogroup" aria-label="Tipo di cliente">
+        <button type="button" data-ctype="privato" role="radio">Privato</button>
+        <button type="button" data-ctype="azienda" role="radio">Azienda o P.IVA</button>
+      </div>
+      <div class="grid2">
+        <label class="field"><span id="c-name-l">Nome e cognome</span><input id="c-name" class="input" autocomplete="off" placeholder="Marco Rossi"></label>
+        <label class="field"><span>Email</span><input id="c-email" class="input" type="email" inputmode="email" autocomplete="off" placeholder="nome@email.it"></label>
+      </div>
+      <details class="more" id="c-more">
+        <summary>Dati per ricevuta o fattura <span class="muted" id="c-more-state"></span></summary>
+        <p class="hint">Per il preventivo bastano nome ed email. Servono quando emetti la ricevuta o la fattura: puoi aggiungerli anche dopo.</p>
+        <div class="grid2">
+          <label class="field" data-for="azienda"><span>Partita IVA</span><input class="input" data-cf="piva" inputmode="numeric" maxlength="11" placeholder="11 cifre"></label>
+          <label class="field"><span>Codice fiscale</span><input class="input" data-cf="cf" maxlength="16" autocapitalize="characters" placeholder="16 caratteri"></label>
+        </div>
+        <label class="field"><span>Indirizzo</span><input class="input" data-cf="via" placeholder="Via Roma 1"></label>
+        <div class="grid3">
+          <label class="field"><span>CAP</span><input class="input" data-cf="cap" inputmode="numeric" maxlength="5"></label>
+          <label class="field"><span>Comune</span><input class="input" data-cf="citta"></label>
+          <label class="field"><span>Prov.</span><input class="input" data-cf="prov" maxlength="2" autocapitalize="characters" placeholder="BO"></label>
+        </div>
+        <div class="grid2" data-for="azienda">
+          <label class="field"><span>Codice destinatario SDI</span><input class="input" data-cf="sdi" maxlength="7" autocapitalize="characters" placeholder="7 caratteri"></label>
+          <label class="field"><span>PEC</span><input class="input" data-cf="pec" type="email" inputmode="email"></label>
+        </div>
+        <p class="warn warn--soft" id="c-check" hidden></p>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="row-between"><h2 class="label">Lavori di stampa</h2><button class="btn btn--ghost btn--sm" id="add-item" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi</button></div>
+      <div id="items"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between"><h2 class="label">Altre voci</h2><button class="btn btn--ghost btn--sm" id="add-extra" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi</button></div>
+      <p class="hint">Progettazione, finiture, spedizione: si concordano a parte, qui metti il prezzo deciso.</p>
+      <div id="extras"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="label">Condizioni</h2>
+      <div class="grid3">
+        <label class="field"><span>Acconto %</span><input id="q-dep" class="input" type="number" inputmode="numeric" min="20" max="100" step="5" value="20"></label>
+        <label class="field"><span>Valido (giorni)</span><input id="q-valid" class="input" type="number" inputmode="numeric" min="1" value="15"></label>
+        <label class="field"><span>Pronto in</span><input id="q-days" class="input" placeholder="2 giorni lavorativi"></label>
+      </div>
+      <label class="field"><span>Note per il cliente</span><textarea id="q-notes" class="input" rows="2" placeholder="Facoltative"></textarea></label>
+    </div>
+
+    <div class="card card--sum" aria-live="polite">
+      <div class="sum"><span>Totale</span><strong id="s-total">0 €</strong></div>
+      <div class="sum sum--sm"><span id="s-dep-l">Acconto per partire (20%)</span><b id="s-dep">0 €</b></div>
+      <div class="sum sum--sm"><span>Saldo al ritiro</span><b id="s-bal">0 €</b></div>
+      <p class="warn" id="s-warn" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn--primary" id="act-send" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></svg>
+        Invia per email
+      </button>
+      <button class="btn btn--ghost" id="act-pdf" type="button">Condividi PDF</button>
+      <button class="btn btn--ghost" id="act-preview" type="button">Anteprima</button>
+      <button class="btn btn--ghost" id="act-todoc" type="button">Crea ricevuta o fattura</button>
+    </div>
+    <p class="hint center">"Invia per email" apre Mail con il testo del preventivo. "Condividi PDF" crea il PDF da allegare: scegli Mail dal foglio di condivisione.</p>
+    <div class="center"><button class="link" id="act-new" type="button">Nuovo preventivo vuoto</button></div>
+  </section>
+
+  <!-- ============ ARCHIVIO PREVENTIVI ============ -->
+  <section id="view-list" class="view" hidden aria-labelledby="ls-title">
+    <div class="head">
+      <h1 id="ls-title"><span class="pieno">Preventivi</span></h1>
+      <p class="muted">Tocca un preventivo per aprirlo. Lo stato lo cambi dal menu.</p>
+    </div>
+    <div class="actions actions--row"><button class="btn btn--primary btn--sm" id="ls-new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuovo preventivo</button></div>
+    <div id="list"></div>
+    <p class="muted center" id="list-empty" hidden>Ancora nessun preventivo.</p>
+  </section>
+
+  <!-- ============ DOCUMENTI ============ -->
+  <section id="view-docs" class="view" hidden aria-labelledby="dc-title">
+    <div class="head">
+      <h1 id="dc-title"><span class="pieno">Ricevute</span> e fatture</h1>
+      <p class="muted" id="dc-mode">—</p>
+    </div>
+    <div class="card" id="dash"></div>
+    <div class="actions actions--row"><button class="btn btn--ghost btn--sm" id="doc-new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Documento vuoto</button></div>
+    <div id="doc-list"></div>
+    <p class="muted center" id="doc-empty" hidden>Ancora nessun documento. Crealo da un preventivo accettato.</p>
+  </section>
+
+  <!-- ============ EDITOR DOCUMENTO ============ -->
+  <section id="view-doc" class="view" hidden aria-labelledby="de-title">
+    <div class="head">
+      <button class="link link--back" id="de-back" type="button">← Documenti</button>
+      <h1 id="de-title"><span class="pieno">Ricevuta</span> 2026-001</h1>
+      <p class="muted" id="de-sub">—</p>
+    </div>
+    <div class="card">
+      <h2 class="label">Documento</h2>
+      <div class="seg" role="radiogroup" aria-label="Tipo di documento">
+        <button type="button" data-dkind="ricevuta" role="radio">Ricevuta</button>
+        <button type="button" data-dkind="fattura" role="radio">Fattura</button>
+      </div>
+      <p class="hint" id="de-kind-hint"></p>
+      <div class="grid2">
+        <label class="field"><span>Numero</span><input id="de-num" class="input"></label>
+        <label class="field"><span>Data</span><input id="de-date" class="input" type="date"></label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row-between"><h2 class="label">Cliente</h2><select class="input input--mini" id="de-client" aria-label="Cliente del documento"></select></div>
+      <div id="de-client-box" class="client-box"></div>
+      <p class="warn warn--soft" id="de-client-warn" hidden></p>
+    </div>
+    <div class="card">
+      <div class="row-between"><h2 class="label">Voci</h2><button class="btn btn--ghost btn--sm" id="de-add" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Aggiungi</button></div>
+      <div id="de-lines"></div>
+    </div>
+    <div class="card">
+      <h2 class="label">Importi</h2>
+      <label class="check" id="de-rit-row"><input type="checkbox" id="de-rit"> <span>Ritenuta d'acconto 20% <small class="muted" id="de-rit-hint"></small></span></label>
+      <label class="check"><input type="checkbox" id="de-bollo"> <span>Imposta di bollo 2 € <small class="muted" id="de-bollo-hint"></small></span></label>
+      <label class="check"><input type="checkbox" id="de-bollo-add"> <span>Riaddebita il bollo al cliente</span></label>
+      <label class="field" id="de-marca-row"><span>Numero della marca da bollo</span><input id="de-marca" class="input" inputmode="numeric" placeholder="14 cifre, sulla marca"></label>
+      <div class="grid2">
+        <label class="field"><span>Pagamento</span><select id="de-pay" class="input"><option value="MP05">Bonifico</option><option value="MP01">Contanti</option><option value="MP08">Carta</option><option value="MP02">Assegno</option></select></label>
+        <label class="field"><span>Pagato il</span><input id="de-paid" class="input" type="date"></label>
+      </div>
+      <label class="field"><span>Note</span><textarea id="de-notes" class="input" rows="2" placeholder="Facoltative"></textarea></label>
+      <div class="totals" id="de-totals"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn--primary" id="de-share" type="button">Condividi PDF</button>
+      <button class="btn btn--ghost" id="de-xml" type="button">Scarica file XML per lo SdI</button>
+      <button class="btn btn--ghost" id="de-mail" type="button">Invia per email</button>
+      <button class="btn btn--ghost" id="de-preview" type="button">Anteprima</button>
+    </div>
+    <p class="hint center" id="de-howto"></p>
+    <div class="center"><button class="link link--danger" id="de-del" type="button">Elimina documento</button></div>
+  </section>
+
+  <!-- ============ CLIENTI ============ -->
+  <section id="view-clients" class="view" hidden aria-labelledby="cl-title">
+    <div class="head">
+      <h1 id="cl-title"><span class="pieno">Clienti</span></h1>
+      <p class="muted">Si salvano da soli quando fai un preventivo. Tocca per modificarli.</p>
+    </div>
+    <div id="cl-list"></div>
+    <p class="muted center" id="cl-empty" hidden>Ancora nessun cliente.</p>
+    <div class="card" id="cl-edit" hidden></div>
+  </section>
+
+  <!-- ============ PROFILO ============ -->
+  <section id="view-profile" class="view" hidden aria-labelledby="pf-title">
+    <div class="head">
+      <h1 id="pf-title"><span class="pieno">I tuoi</span> dati</h1>
+      <p class="muted">Servono su ricevute e fatture. Restano solo su questo dispositivo, non sono online.</p>
+    </div>
+    <div class="card" id="pf-card">
+      <div class="row-between"><h2 class="label">Anagrafica</h2>
+        <button class="btn btn--ghost btn--sm" id="pf-edit" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1-4L15.8 5.2a2 2 0 0 1 2.9 0l.1.1a2 2 0 0 1 0 2.9L8.5 18.5z"/><path d="M13.8 7.2l3 3"/></svg><span>Modifica</span></button></div>
+      <dl class="kv" id="pf-view"></dl>
+      <div id="pf-form" hidden>
+        <div id="pf-id">
+          <div class="grid2">
+            <label class="field"><span>Nome</span><input class="input" data-pf="nome" autocomplete="given-name"></label>
+            <label class="field"><span>Cognome</span><input class="input" data-pf="cognome" autocomplete="family-name"></label>
+          </div>
+          <label class="field"><span>Codice fiscale</span><input class="input" data-pf="cf" maxlength="16" autocapitalize="characters"></label>
+        </div>
+        <label class="field"><span>Indirizzo</span><input class="input" data-pf="via"></label>
+        <div class="grid3">
+          <label class="field"><span>CAP</span><input class="input" data-pf="cap" inputmode="numeric" maxlength="5"></label>
+          <label class="field"><span>Comune</span><input class="input" data-pf="citta"></label>
+          <label class="field"><span>Prov.</span><input class="input" data-pf="prov" maxlength="2" autocapitalize="characters"></label>
+        </div>
+        <label class="field"><span>IBAN per i bonifici</span><input class="input" data-pf="iban" autocapitalize="characters" placeholder="IT…"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2 class="label">Partita IVA</h2>
+      <label class="field"><span>Partita IVA</span><input class="input" data-pf="piva" inputmode="numeric" maxlength="11"></label>
+      <div class="seg" role="radiogroup" aria-label="Regime fiscale">
+        <button type="button" data-regime="RF19" role="radio">Forfettario</button>
+        <button type="button" data-regime="RF01" role="radio">Ordinario (IVA 22%)</button>
+      </div>
+      <p class="warn warn--soft" id="pf-check" hidden></p>
+    </div>
+    <div class="card">
+      <h2 class="label">Backup</h2>
+      <p class="hint">Tutto (preventivi, clienti, documenti, i tuoi dati) è salvato su questo telefono. Esporta ogni tanto una copia.</p>
+      <div class="actions actions--row">
+        <button class="btn btn--ghost btn--sm" id="act-export" type="button">Esporta backup</button>
+        <label class="btn btn--ghost btn--sm">Importa backup<input type="file" id="act-import" accept="application/json,.json" hidden></label>
+      </div>
+    </div>
+    <p class="hint center">Questa app ti aiuta a preparare i documenti ma non sostituisce il commercialista: per dubbi su ritenute, bollo, contributi e partita IVA chiedi a lui.</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Sezioni">
+  <button class="tab is-on" data-view="home" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10.5L12 4.5l7.5 6V19a1.5 1.5 0 0 1-1.5 1.5h-3.5v-5h-5v5H6A1.5 1.5 0 0 1 4.5 19z"/></svg><span>Home</span></button>
+  <button class="tab" data-view="list" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8h5M9 13h6M9 16.5h4"/></svg><span>Preventivi</span></button>
+  <button class="tab" data-view="docs" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h6.5L18.5 8.5v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M13.5 3.5V7a1.5 1.5 0 0 0 1.5 1.5h3.5"/><path d="M11.75 9.9l3.4 1.8v3.6l-3.4 1.8-3.4-1.8v-3.6z"/><path d="M8.35 11.7l3.4 1.8 3.4-1.8M11.75 13.5v3.6"/></svg><span>Documenti</span></button>
+  <button class="tab" data-view="clients" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5"/></svg><span>Clienti</span></button>
+  <button class="tab" data-view="profile" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M20.5 12h-2.2M5.7 12H3.5M18 6l-1.6 1.6M7.6 16.4L6 18M18 18l-1.6-1.6M7.6 7.6L6 6"/></svg><span>Profilo</span></button>
+</nav>
+
+<template id="tpl-item">
+  <div class="item">
+    <div class="row-between">
+      <input class="input input--title" data-k="desc" placeholder="Cosa stampo (es. Supporto lampada)">
+      <button class="icon-btn" data-act="del" type="button" aria-label="Elimina lavoro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>Materiale</span>
+        <select class="input" data-k="material"><option>PLA</option><option>PLA+</option><option>PETG</option><option>PLA CF</option></select></label>
+      <label class="field"><span>Colore</span><input class="input" data-k="color" placeholder="Nero"></label>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Ugello">
+      <button type="button" data-seg="nozzle" data-v="04" role="radio">Ugello 0,4</button>
+      <button type="button" data-seg="nozzle" data-v="02" role="radio">Ugello 0,2</button>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Listino">
+      <button type="button" data-seg="list" data-v="base" role="radio">Base · materiale mio</button>
+      <button type="button" data-seg="list" data-v="extra" role="radio">Eco · filamento suo</button>
+    </div>
+    <div class="grid3">
+      <label class="field"><span>Ore</span><input class="input" data-k="h" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+      <label class="field"><span>Minuti</span><input class="input" data-k="m" type="number" inputmode="numeric" min="0" max="59" step="5" value="0"></label>
+      <label class="field"><span>Copie</span><input class="input" data-k="copies" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+    </div>
+    <div class="row-between item__price">
+      <span class="muted" data-out="band">—</span>
+      <label class="price"><input class="input input--price" data-k="price" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"><span>€</span></label>
+    </div>
+    <p class="hint" data-out="hint"></p>
+  </div>
+</template>
+
+<template id="tpl-extra">
+  <div class="extra">
+    <input class="input" data-k="desc" placeholder="Es. Finitura carteggiata">
+    <label class="price"><input class="input input--price" data-k="price" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"><span>€</span></label>
+    <button class="icon-btn" data-act="del" type="button" aria-label="Elimina voce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</template>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!--ZRN-SYMBOL-->
+
+<script src="pdf.js?v=9"></script>
+<script src="fiscale.js?v=9"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>

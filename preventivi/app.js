@@ -5,7 +5,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const F = window.ZFISC;
   const STORE = "zrn-preventivi-v1";
-  const ME = { email: "zirgiangi@gmail.com", ig: "@zironidesign", name: "Gian Gabriele", brand: "ZRNSTUDIO" };
+  const ME = { email: "zirgiangi@gmail.com", ig: "@zrnstudio.bo", name: "Gian Gabriele", brand: "ZRNSTUDIO" };
 
   // Stesso listino del sito
   const PRICE_LISTS = {
