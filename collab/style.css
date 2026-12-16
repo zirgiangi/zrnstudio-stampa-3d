@@ -85,3 +85,4 @@ body { padding-bottom: calc(var(--safe-b) + 32px); }
 .pv.is-moving:hover .pv__track { animation-play-state: paused; }
 .pv__track img { transition: transform .45s var(--ease); }
 .pv__track img:hover { transform: translateY(-4px) rotate(-1.5deg) scale(1.04); }
+.list-info { margin: -6px 0 6px; text-align: left; }
