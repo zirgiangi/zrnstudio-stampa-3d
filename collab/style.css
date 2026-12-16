@@ -73,3 +73,4 @@ code { font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(
 .is-busy { pointer-events: none; opacity: .6; }
 @keyframes sheet-up { from { transform: translateY(60px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
+body { padding-bottom: calc(var(--safe-b) + 32px); }

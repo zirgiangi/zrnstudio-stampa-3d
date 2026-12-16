@@ -52,7 +52,7 @@ async function gh(path, opts = {}) {
 function errText(e) {
   if (!(e instanceof GhError)) return (e && e.message) || "Qualcosa è andato storto.";
   if (e.status === 0) return "Sei offline: riprova quando torna la rete.";
-  if (e.status === 401) return "Il token non è valido o è scaduto: esci e incollane uno nuovo.";
+  if (e.status === 401) return "Il token non è valido o è scaduto: incollane uno nuovo.";
   if (e.status === 403) return "Il token non può scrivere: serve Contents → Read and write.";
   if (e.status === 404) return "Non trovo il repository: controlla che il token abbia accesso a zrnstudio-stampa-3d.";
   if (e.status === 409 || e.status === 422) return "Il file è cambiato nel frattempo: riprova.";
@@ -137,6 +137,7 @@ const imgTag = (it, cls = "") => `<img class="${cls}" alt="${esc(it.nome)}" src=
 /* ---------------- Interfaccia (stile Gestionale) ---------------- */
 let toastTimer;
 function toast(msg, err) {
+  if (err && /token non è valido/.test(msg)) { store.del("token"); state.token = ""; go("welcome"); $("#w-msg").textContent = msg; return; }
   document.querySelectorAll(".toast").forEach((t) => t.remove());
   const t = document.createElement("div"); t.className = "toast is-in"; t.setAttribute("role", "status"); t.textContent = msg;
   if (err) t.style.background = "rgba(142,43,43,.92)";
@@ -144,15 +145,11 @@ function toast(msg, err) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.classList.replace("is-in", "is-out"); setTimeout(() => t.remove(), 300); }, err ? 5500 : 3200);
 }
-const VIEWS = ["welcome", "home", "list", "profile"];
+const VIEWS = ["welcome", "home"];
 function go(v) {
   VIEWS.forEach((n) => { const el = $("#view-" + n); el.hidden = n !== v; if (n === v) { el.classList.remove("view-in"); void el.offsetWidth; el.classList.add("view-in"); } });
-  $("#tabs").hidden = v === "welcome";
-  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-on", t.dataset.view === v));
   window.scrollTo(0, 0);
-  if (v === "home") requestAnimationFrame(() => renderPreview());
 }
-document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => go(t.dataset.view)));
 
 const items = () => (state.doc && state.doc.collaboratori) || [];
 const visible = () => items().filter((i) => i.visibile !== false);
@@ -170,17 +167,6 @@ function render() {
   const now = new Date(), h = now.getHours();
   $("#hm-date").textContent = now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
   $("#hm-hello").textContent = h < 13 ? "Buongiorno" : h < 18 ? "Ciao" : "Buonasera";
-  $("#hm-kpi").innerHTML = `<h2 class="label">I tuoi collaboratori</h2>
-    <div class="kpis">
-      <div class="kpi kpi--big"><span>Sul sito</span><b>${vis.length}</b></div>
-      <div class="kpi"><span>Nascosti</span><b>${all.length - vis.length}</b><small>${all.length - vis.length ? "non si vedono" : "nessuno"}</small></div>
-      <div class="kpi"><span>Ultima modifica</span><b style="font-size:17px">${esc(when(state.doc && state.doc.aggiornato))}</b></div>
-    </div>`;
-  const todo = [];
-  all.filter((i) => !i.sito).forEach((i) => todo.push({ t: `${i.nome}: manca il sito`, id: i.id }));
-  $("#hm-todo").innerHTML = todo.length
-    ? todo.map((x) => `<div class="todo"><span>${esc(x.t)}</span><button class="btn btn--ghost btn--sm" type="button" data-open="${esc(x.id)}">Sistema</button></div>`).join("")
-    : '<p class="empty">Tutto in ordine. Niente da fare per ora.</p>';
   // Elenco
   $("#empty").hidden = all.length > 0;
   $("#list-card").hidden = !all.length;
@@ -196,30 +182,7 @@ function render() {
         <button class="mini" type="button" data-move="1" aria-label="Sposta dopo" ${i === all.length - 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
     </div>`).join("");
-  // Profilo
-  $("#pf-token").textContent = state.token ? "Salvata · …" + state.token.slice(-4) : "—";
-  $("#pf-upd").textContent = when(state.doc && state.doc.aggiornato);
-  renderPreview();
 }
-/* Anteprima: stessa logica del sito. Se i loghi non ci stanno, scorrono verso destra e ricompaiono a sinistra */
-function renderPreview() {
-  const box = $("#preview"), tr = $("#preview-track"), vis = visible();
-  box.classList.remove("is-moving", "is-still", "is-empty");
-  if (!vis.length) { tr.innerHTML = ""; box.classList.add("is-empty"); $("#pv-hint").textContent = ""; return; }
-  tr.innerHTML = vis.map((it) => imgTag(it)).join("");
-  const imgs = [...tr.querySelectorAll("img")]; let left = imgs.length;
-  const done = () => {
-    if (--left > 0) return;
-    if (!box.clientWidth) return;                                      // scheda non visibile: lo rifaccio quando la apri
-    if (tr.scrollWidth <= box.clientWidth) { box.classList.add("is-still"); $("#pv-hint").textContent = "I loghi stanno tutti nella riga: sul sito restano fermi e centrati."; return; }
-    tr.innerHTML += vis.map((it) => imgTag(it)).join("");
-    box.style.setProperty("--dur", Math.max(8, tr.scrollWidth / 2 / 40) + "s");
-    box.classList.add("is-moving");
-    $("#pv-hint").textContent = "Non ci stanno tutti: sul sito scorrono verso destra e ricompaiono dall'altra parte.";
-  };
-  imgs.forEach((im) => (im.complete ? done() : (im.addEventListener("load", done, { once: true }), im.addEventListener("error", done, { once: true }))));
-}
-
 async function load(quiet) {
   try {
     const r = await readDoc(); state.doc = r.doc; state.sha = r.sha; store.set("cache.collab", r.doc);
@@ -269,9 +232,6 @@ async function useFile(f) {
   } catch (e) { toast(e.message, true); }
 }
 const pick = (target) => { pickTarget = target; picker.click(); };
-$("#hm-add").addEventListener("click", () => pick("new"));
-$("#hm-list").addEventListener("click", () => go("list"));
-$("#hm-site").addEventListener("click", () => window.open(CONFIG.site + "#collaboratori", "_blank", "noopener"));
 $("#f-change").addEventListener("click", () => pick("change"));
 picker.addEventListener("change", () => { useFile(picker.files[0]); picker.value = ""; });
 $("#file").addEventListener("change", (e) => { pickTarget = "new"; useFile(e.target.files[0]); e.target.value = ""; });
@@ -304,7 +264,7 @@ $("#form").addEventListener("submit", async (e) => {
     if (ed.id) {
       await commitDoc((doc) => {
         const it = doc.collaboratori.find((x) => x.id === ed.id);
-        if (!it) throw new Error("Questo collaboratore non c'è più: aggiorna l'elenco dal Profilo.");
+        if (!it) throw new Error("Questo collaboratore non c'è più: riapri l'app per aggiornare l'elenco.");
         if (newPath) { oldPath = it.logo; it.logo = newPath; }
         Object.assign(it, { nome, sito, visibile });
       }, `Collaboratori: aggiorno ${nome}`);
@@ -349,14 +309,7 @@ $("#list").addEventListener("click", async (e) => {
     render();
   } catch (err) { toast(errText(err), true); load(true); }
 });
-$("#hm-todo").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openSheet(items().find((x) => x.id === b.dataset.open)); });
 
-$("#reload").addEventListener("click", () => load());
-$("#change").addEventListener("click", () => { $("#w-token").value = ""; $("#w-msg").textContent = ""; go("welcome"); });
-$("#logout").addEventListener("click", () => {
-  if (!confirm("Cancellare la chiave da questo dispositivo? I collaboratori sul sito restano dove sono.")) return;
-  store.del("token"); state.token = ""; $("#w-token").value = ""; go("welcome");
-});
 
 /* ---------------- Benvenuto ---------------- */
 $("#w-go").addEventListener("click", async () => {
@@ -373,4 +326,3 @@ $("#w-go").addEventListener("click", async () => {
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 if (state.token) { state.doc = store.get("cache.collab", null); go("home"); if (state.doc) render(); load(true); }
 else go("welcome");
-let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderPreview, 150); });
