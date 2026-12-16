@@ -42,9 +42,16 @@
     ".cc__b button:active{transform:scale(.98)}" +
     ".cc__no{background:transparent;color:var(--accent-text)}" +
     ".cc__yes{background:var(--accent-grad,var(--accent));color:var(--on-accent,#fff)}" +
-    ".footer__btn{all:unset;cursor:pointer;color:inherit}.footer__btn:hover{text-decoration:underline}" +
-    ".footer__btn:focus-visible,.cc button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}" +
+    ".cc button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}" +
     "@media (prefers-reduced-motion:reduce){.cc{transition:none}}";
+
+
+  /* "Preferenze cookie" nel footer: è un pulsante, ma deve sembrare uguale agli altri link della riga */
+  var footCss = ".footer__btn{all:unset;display:inline;cursor:pointer;font:inherit;line-height:inherit;color:#3a4049}" +
+    ".footer__btn:hover{text-decoration:underline;color:#14171c}" +
+    ".footer__btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}" +
+    "@media (prefers-color-scheme:dark){.footer__btn{color:#dee1e7}.footer__btn:hover{color:#f4f5f8}}";
+  var fst = document.createElement("style"); fst.textContent = footCss; document.head.appendChild(fst);
 
   var box = null;
   function open() {
