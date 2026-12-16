@@ -450,9 +450,23 @@ p { margin: 0; }
    ========================================================= */
 .steps { display: grid; gap: var(--s-3); grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
 @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+/* tutte le schede della stessa grandezza */
+.steps { grid-auto-rows: 1fr; }
 @media (min-width: 1000px) { .steps { grid-template-columns: repeat(6, 1fr); } .steps > li { grid-column: span 2; } .steps > li:nth-child(4) { grid-column: 2 / span 2; } }
 .step__icon { width: 40px; height: 40px; color: var(--accent-text); margin-bottom: var(--s-3); }
 .step p { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+/* Scheda "prestazione occasionale": i dettagli compaiono in hover (o con un tocco su mobile) */
+.step--note { position: relative; overflow: hidden; cursor: help; outline: none; }
+.step--note:focus-visible { box-shadow: 0 0 0 3px var(--accent-shadow), var(--glass-shadow); }
+.step--note > .step__more { position: absolute; top: 20px; right: 20px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 13px/1 Georgia, serif; font-style: italic; color: var(--accent-text); background: var(--glass-tint-blue); transition: opacity .3s var(--ease); }
+.step--note > .step__note { position: absolute; inset: 0; display: flex; align-items: center; padding: inherit; border-radius: inherit;
+  background: var(--card, #fff); opacity: 0; transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease); pointer-events: none; }
+.step__note p { font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--text); }
+.step--note:hover .step__note, .step--note:focus .step__note, .step--note:focus-within .step__note { opacity: 1; transform: none; }
+.step--note:hover .step__more, .step--note:focus .step__more { opacity: 0; }
+@media (prefers-color-scheme: dark) { .step__note { background: #1c1c1e; } }
+@media (prefers-reduced-motion: reduce) { .step__note { transition: none; transform: none; } }
 
 /* =========================================================
    11. CTA FINALE + FOOTER
@@ -676,12 +690,14 @@ html { scroll-padding-top: 84px; }
 }
 @media (max-width: 1000px) { .final .wrap { margin: 0 var(--gutter); } }
 /* CTA finale e Collaboratori affiancati: stessa scheda di vetro, due colonne su schermi larghi */
-@media (min-width: 1000px) {
-  .finals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
-  .finals .final .wrap { height: 100%; max-width: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .finals .final h2 { font-size: clamp(26px, 3.6vw, 48px); }
-}
-@media (max-width: 999px) { .finals .final + .final { padding-top: 0; } }
+/* Le due schede finali: gemelle in tutto (larghezza, titolo, margini), su ogni schermo */
+.finals { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--s-3); max-width: 1180px; margin: 0 auto; padding: var(--section-y) var(--gutter); }
+@media (min-width: 900px) { .finals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+.finals .final { padding: 0; }
+.finals .final .wrap { margin: 0; height: 100%; max-width: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(28px, 4.5vw, 52px); border-radius: clamp(28px, 3.4vw, 40px); container-type: inline-size; }
+.finals .final h2 { font-size: min(44px, 8.4cqi); white-space: nowrap; line-height: 1.04; }
+.finals .final p { margin: clamp(14px, 2vw, 20px) auto clamp(20px, 3vw, 28px); max-width: 30ch; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.35; text-wrap: balance; }
 /* Collaboratori: solo il logo, si muove appena ci passi sopra */
 .partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
 .partner a { display: block; width: min(80vw, 300px); border-radius: 12px; transition: transform 0.45s var(--ease), filter 0.45s var(--ease); }
@@ -1518,10 +1534,14 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
           <svg class="step__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20a11 11 0 1 0 3.2-7.8"/><path d="M10 6v7h7"/></svg>
           <p>Se il pezzo non è conforme, lo rifaccio a costo zero</p>
         </li>
-        <li class="card step reveal">
+        <li class="card step step--note reveal" tabindex="0" aria-describedby="nota-ricevuta">
           <!-- icona: ricevuta -->
           <svg class="step__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5h20v30l-3.3-2.5L23.3 35 20 32.5 16.7 35l-3.4-2.5L10 35Z"/><path d="M15 13h10M15 19h10M15 25h6"/></svg>
-          <p>Lavoro con prestazione occasionale: niente IVA, ti rilascio una ricevuta. Se sei un'azienda, c'è la ritenuta d'acconto del 20%</p>
+          <p>Lavoro con prestazione occasionale, senza partita IVA</p>
+          <span class="step__more" aria-hidden="true">i</span>
+          <div class="step__note" id="nota-ricevuta" role="note">
+            <p>Niente IVA: ti rilascio una ricevuta. Se sei un'azienda o un professionista, c'è la ritenuta d'acconto del 20%. Sopra i 77,47&nbsp;€ si aggiunge la marca da bollo da 2&nbsp;€</p>
+          </div>
         </li>
       </ol>
     </div>
@@ -2921,6 +2941,29 @@ function estMat(type) {
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => navIo.observe(s));
   }
+})();
+</script>
+
+<script>
+/* Schede finali: i due titoli hanno sempre la stessa grandezza e stanno nella scheda, qualunque font arrivi */
+(function () {
+  var hs = [].slice.call(document.querySelectorAll(".finals .final h2"));
+  if (!hs.length) return;
+  function fit() {
+    var size = 44;
+    hs.forEach(function (h) {
+      h.style.fontSize = "100px"; h.style.display = "inline-block";
+      var w = h.getBoundingClientRect().width;
+      h.style.display = "";
+      var box = h.parentElement, cs = getComputedStyle(box);
+      var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (w > 0) size = Math.min(size, Math.floor(100 * avail / w * 0.98));
+    });
+    hs.forEach(function (h) { h.style.fontSize = size + "px"; });
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 80); });
 })();
 </script>
 </body>
