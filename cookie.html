@@ -1365,28 +1365,33 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
 <main id="main" class="ct">
   <article class="lg" aria-labelledby="lg-title">
     <h1 class="ct-title" id="lg-title">Cookie</h1>
-    <p class="ct-lead">Questo sito non usa cookie. Nessuno. Per questo non vedi banner</p>
+    <p class="ct-lead">Il sito di suo non usa cookie. Alcune cose però arrivano da fuori, e per quelle ti chiedo il permesso</p>
 
     <h2>Cosa c'è e cosa no</h2>
     <ul>
-      <li>Niente cookie, né miei né di altri</li>
-      <li>Niente statistiche, pubblicità, pixel o profilazione</li>
+      <li>Niente cookie di profilazione, statistiche, pubblicità o pixel</li>
       <li>I font sono dentro il sito, non arrivano da Google Fonts o simili</li>
-      <li>Nessun dato salvato nel tuo browser dalle pagine pubbliche</li>
+      <li>Prima che tu scelga, il sito non contatta nessun servizio esterno</li>
     </ul>
 
-    <h2>Risorse esterne, solo se le chiedi tu</h2>
+    <h2>Cosa ti chiedo nel riquadro</h2>
     <div class="lg-box">
       <h3>Mappa nella pagina Contatto</h3>
-      <p>Si carica solo se premi «Mostra la mappa». Il browser scarica la libreria MapLibre da jsDelivr e le mappe da OpenFreeMap: vedono il tuo indirizzo IP ma non mettono cookie. Il browser può tenere in cache i pezzi di mappa per caricarli più in fretta: è una cosa tecnica, che serve solo a mostrarti la mappa che hai chiesto</p>
+      <p>Se accetti, il browser scarica la libreria MapLibre da jsDelivr e le mappe da OpenFreeMap. Vedono il tuo indirizzo IP e il browser può tenere in cache i pezzi di mappa per caricarli più in fretta. Se rifiuti, al posto della mappa trovi il link ad Apple Mappe</p>
     </div>
     <div class="lg-box">
-      <h3>File STEP nella stima</h3>
-      <p>Se carichi un file STEP, il browser scarica un lettore da jsDelivr. Niente cookie, e il file resta sul tuo dispositivo</p>
+      <h3>Lettore dei file STEP</h3>
+      <p>Se accetti, quando carichi un file STEP il browser scarica il lettore da jsDelivr. Il file resta comunque sul tuo dispositivo. Se rifiuti, puoi esportare il file in STL, 3MF o OBJ</p>
     </div>
 
-    <h2>Se vuoi bloccarli comunque</h2>
-    <p>Puoi gestire o bloccare i cookie dalle impostazioni del tuo browser: il sito funziona lo stesso. Se un giorno aggiungerò qualcosa che usa cookie non tecnici, prima ti chiederò il consenso con un banner, come dicono le <a href="https://www.garanteprivacy.it/temi/cookie" rel="noopener">linee guida del Garante</a></p>
+    <h2>Cosa salvo nel tuo browser</h2>
+    <div class="lg-box">
+      <h3>zrn-consent</h3>
+      <p>Una sola voce nella memoria locale del browser, con la tua scelta e la data. Serve solo a non chiedertelo a ogni pagina. È tecnica, quindi non richiede consenso. Dura 6 mesi, poi te lo richiedo</p>
+    </div>
+
+    <h2>Cambiare idea</h2>
+    <p>Puoi cambiare scelta quando vuoi: <button type="button" class="footer__btn js-cookie-prefs" style="color:var(--accent-text)">apri le preferenze cookie</button>. Lo trovi anche in fondo a ogni pagina. Il riquadro segue le <a href="https://www.garanteprivacy.it/temi/cookie" rel="noopener">linee guida del Garante</a>: «Rifiuta» vale quanto «Accetta», e chiudere con la X equivale a rifiutare</p>
 
     <small>Ultimo aggiornamento: 16 dicembre 2026 · Vedi anche l'<a href="privacy.html">informativa privacy</a></small>
   </article>
@@ -1443,6 +1448,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       <ul class="footer__links">
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="cookie.html">Cookie</a></li>
+        <li><button type="button" class="footer__btn js-cookie-prefs">Preferenze cookie</button></li>
         <li><a href="chi-sono.html">Contatto</a></li>
         <li><span>Italia</span></li>
       </ul>
@@ -1450,6 +1456,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
   </div>
 </footer>
 
+<script src="consent.js"></script>
 <script>
 (function () {
   document.body.classList.remove("no-js");

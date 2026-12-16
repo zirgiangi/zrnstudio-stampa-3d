@@ -681,14 +681,31 @@ html { scroll-padding-top: 84px; }
   .finals .final .wrap { height: 100%; max-width: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .finals .final h2 { font-size: clamp(26px, 3.6vw, 48px); }
 }
-@media (max-width: 999px) { .finals .collab { padding-top: 0; } }
-.collab .eyebrow { display: block; margin-bottom: var(--s-2); }
-.collab__card { margin: 0 auto var(--s-5); width: min(100%, 300px); padding: 22px 26px; border-radius: 24px; background: rgba(255,255,255,0.7);
-  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi); }
-.collab__card img { display: block; width: 100%; height: auto; max-height: 96px; object-fit: contain; }
-.collab__card figcaption { display: none; font-weight: 600; font-size: 20px; }
-.collab__card.is-empty img { display: none; }
-.collab__card.is-empty figcaption { display: block; }
+@media (max-width: 999px) { .finals .final + .final { padding-top: 0; } }
+/* Collaboratori: loghi su schede di vetro */
+.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.partner { width: min(100%, 340px); aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 28px 34px; border-radius: 28px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.partner img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+/* Scheda "Vuoi creare con me?": stesso layout dell'altra, colori del brand */
+.final--collab .wrap { color: #fff; border-color: rgba(255,255,255,0.22); overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(60% 70% at 12% 8%, rgba(198,220,244,0.55), transparent 70%),
+    radial-gradient(55% 60% at 95% 20%, rgba(235,224,245,0.45), transparent 70%),
+    radial-gradient(70% 70% at 85% 105%, rgba(244,227,217,0.55), transparent 70%),
+    radial-gradient(60% 60% at 0% 100%, rgba(219,239,227,0.40), transparent 70%),
+    linear-gradient(160deg, #3a6ba0 0%, #2e5e91 45%, #1c3a5b 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 24px 60px rgba(46,94,145,0.30); }
+.final--collab .wrap::before { content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0 60%, rgba(255,255,255,0.16) 75%, transparent 90%);
+  animation: collab-spin 18s linear infinite; }
+@keyframes collab-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .final--collab .wrap::before { animation: none; } }
+.final--collab h2, .final--collab .t-pieno { color: #fff; }
+.final--collab p { color: rgba(255,255,255,0.86); }
+.final--collab .btn--primary { background: #fff; color: #1c3a5b; box-shadow: 0 8px 24px rgba(20,23,28,0.18); }
+.final--collab .btn--primary:hover { background: #f4f5f8; color: #1c3a5b; }
 
 /* Icone delle regole dentro una piccola bolla di vetro */
 .step__icon {
@@ -1365,7 +1382,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
 
       <!-- Pannello 2: stima dal file (STL / 3MF / OBJ / STEP) -->
       <div class="pricing__panel" id="panel-file" role="region" aria-label="Stima dal tuo file" hidden>
-        <p class="pricing__desc"><span class="pricing__ask">Droppa il 3D e guarda la&nbsp;magia</span>Il file resta sul tuo dispositivo: niente upload, solo un po' di&nbsp;stregoneria. Per i file STEP il browser scarica un lettore da jsDelivr, solo in quel&nbsp;momento</p>
+        <p class="pricing__desc"><span class="pricing__ask">Droppa il 3D e guarda la&nbsp;magia</span>Il file resta sul tuo dispositivo: niente upload, solo un po' di&nbsp;stregoneria. Per i file STEP serve un lettore da jsDelivr, che carico solo se lo&nbsp;accetti</p>
       <div class="card est">
         <!-- Colonna sinistra: caricamento + anteprima 3D -->
         <div class="est__view">
@@ -1514,7 +1531,23 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     </div>
   </section>
 
-  <!-- ============ 7. CTA FINALE + COLLABORATORI ============ -->
+  <!-- ============ 7. COLLABORATORI ============ -->
+  <section class="section" id="collaboratori" aria-labelledby="collab-title">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <span class="eyebrow">Collaboratori</span>
+        <h2 id="collab-title"><span class="t-pieno">In buona</span><br>compagnia</h2>
+        <p>Progetti, negozi e persone con cui ho stampato, progettato o fatto squadra</p>
+      </div>
+      <ul class="partners reveal">
+        <li class="partner">
+          <img src="img/123fatto.png" alt="Logo di 123fatto" width="598" height="203" loading="lazy" decoding="async">
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 8. CTA FINALI: due schede gemelle ============ -->
   <div class="finals">
     <section class="section final" aria-labelledby="final-title">
       <div class="wrap reveal">
@@ -1527,15 +1560,10 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       </div>
     </section>
 
-    <section class="section final collab" id="collaboratori" aria-labelledby="collab-title">
+    <section class="section final final--collab" aria-labelledby="collab-cta-title">
       <div class="wrap reveal">
-        <span class="eyebrow">Collaboratori</span>
-        <h2 id="collab-title">Vuoi creare<br><span class="t-pieno">con me<span class="hang">?</span></span></h2>
+        <h2 id="collab-cta-title">Vuoi creare<br><span class="t-pieno">con me<span class="hang">?</span></span></h2>
         <p>Designer, maker, negozi o altri progetti: se hai un'idea da costruire insieme, parliamone</p>
-        <figure class="collab__card">
-          <img src="img/123fatto.png" alt="Logo di 123fatto" width="240" height="96" loading="lazy" decoding="async" onerror="this.closest('.collab__card').classList.add('is-empty')">
-          <figcaption>123fatto</figcaption>
-        </figure>
         <a class="btn btn--primary js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao Gian Gabriele! Vorrei collaborare con te.">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
           Scrivimi una email
@@ -1597,6 +1625,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       <ul class="footer__links">
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="cookie.html">Cookie</a></li>
+        <li><button type="button" class="footer__btn js-cookie-prefs">Preferenze cookie</button></li>
         <li><a href="chi-sono.html">Contatto</a></li>
         <li><span>Italia</span></li>
       </ul>
@@ -1604,6 +1633,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
   </div>
 </footer>
 
+<script src="consent.js"></script>
 <script>
 /* =========================================================
    CONFIGURAZIONE — modifica qui
@@ -2041,7 +2071,8 @@ function estMat(type) {
         else setStatus(nf(model.tris) + " triangoli letti");
       } catch (err) {
         console.error(err);
-        if (err && err.code === "STEP_LIB") setStatus("Non riesco a scaricare il lettore STEP: controlla la connessione, oppure esporta il file in STL", true);
+        if (err && err.code === "STEP_CONSENT") setStatus("Per leggere i file STEP serve un lettore esterno: accettalo nel riquadro dei cookie e ricarica il file, oppure esporta in STL", true);
+        else if (err && err.code === "STEP_LIB") setStatus("Non riesco a scaricare il lettore STEP: controlla la connessione, oppure esporta il file in STL", true);
         else setStatus("Non riesco a leggere questo file. Prova a esportarlo di nuovo in STL, oppure mandamelo via email", true);
       }
     }
@@ -2173,6 +2204,10 @@ function estMat(type) {
     let occtPromise = null;
     function loadOcct() {
       if (occtPromise) return occtPromise;
+      if (!window.ZRNConsent || window.ZRNConsent.get() !== "yes") {
+        if (window.ZRNConsent) window.ZRNConsent.open();
+        const err = new Error("consenso mancante"); err.code = "STEP_CONSENT"; return Promise.reject(err);
+      }
       const base = ESTIMATE.stepLibrary;
       occtPromise = new Promise((resolve, reject) => {
         const s = document.createElement("script");

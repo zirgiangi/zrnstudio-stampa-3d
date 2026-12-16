@@ -1387,9 +1387,9 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       </div>
       <div class="pmap">
         <div class="pmap__map" id="pmap" role="region" aria-label="Mappa di Pianoro: trascina per spostarti, usa + e − per lo zoom"></div>
-        <div class="pmap__gate" id="pmap-gate">
-          <button class="btn btn--primary pmap__btn" type="button" id="pmap-load">Mostra la mappa</button>
-          <p>La mappa arriva da OpenFreeMap e jsDelivr: premendo il pulsante il tuo browser si collega a loro. Niente cookie. <a href="cookie.html">Dettagli</a></p>
+        <div class="pmap__gate" id="pmap-gate" hidden>
+          <p>La mappa arriva da servizi esterni (OpenFreeMap e jsDelivr), quindi compare solo se li accetti</p>
+          <button class="btn btn--primary pmap__btn js-cookie-prefs" type="button">Preferenze cookie</button>
         </div>
       </div>
     </div>
@@ -1473,6 +1473,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       <ul class="footer__links">
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="cookie.html">Cookie</a></li>
+        <li><button type="button" class="footer__btn js-cookie-prefs">Preferenze cookie</button></li>
         <li><a href="chi-sono.html">Contatto</a></li>
         <li><span>Italia</span></li>
       </ul>
@@ -1480,6 +1481,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
   </div>
 </footer>
 
+<script src="consent.js"></script>
 <script>
 (function () {
   document.body.classList.remove("no-js");
@@ -1644,12 +1646,18 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       load("script", { src: "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" })
     ]).then(init).catch(function () { el.parentNode.classList.add("is-off"); });
   }
-  // Si carica solo quando la chiedi: prima del clic il browser non contatta nessun servizio esterno
-  var gate = document.getElementById("pmap-gate");
-  document.getElementById("pmap-load").addEventListener("click", function () {
-    if (gate) gate.remove();
-    start();
-  });
+  // Si carica solo con il consenso: prima il browser non contatta nessun servizio esterno
+  var gate = document.getElementById("pmap-gate"), started = false;
+  function go() {
+    if (started) return; started = true; gate.hidden = true;
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "300px" });
+      io.observe(el);
+    } else start();
+  }
+  function apply(c) { if (c === "yes") go(); else if (!started) gate.hidden = c !== "no"; }
+  var C = window.ZRNConsent;
+  if (C) { apply(C.get()); C.on(apply); }
 })();
 </script>
 </body>

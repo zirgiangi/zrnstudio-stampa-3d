@@ -1380,7 +1380,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     </div>
     <div class="lg-box">
       <h3>Quando usi la stima dal file</h3>
-      <p>Il file viene letto solo dal tuo browser, sul tuo dispositivo: a me non arriva nulla. Se carichi un file STEP, il browser scarica un lettore gratuito da jsDelivr, che vede il tuo indirizzo IP come qualsiasi sito. Il file però non lascia il tuo dispositivo</p>
+      <p>Il file viene letto solo dal tuo browser, sul tuo dispositivo: a me non arriva nulla. Per i file STEP serve un lettore gratuito da jsDelivr: lo carico solo se hai accettato i servizi esterni, e jsDelivr vede il tuo indirizzo IP come qualsiasi sito. Il file però non lascia il tuo dispositivo</p>
     </div>
     <div class="lg-box">
       <h3>Quando premi «Mandamelo via email»</h3>
@@ -1390,7 +1390,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     <div class="lg-box">
       <h3>Quando apri il sito</h3>
       <p>Il sito è ospitato su GitHub Pages: GitHub, come ogni hosting, può registrare l'indirizzo IP e i dati tecnici della visita per tenere il servizio sicuro (legittimo interesse, art. 6.1.f GDPR). Io non uso statistiche, pubblicità né profilazione</p>
-      <p>La mappa nella pagina Contatto si carica solo se premi «Mostra la mappa»: in quel momento il browser si collega a jsDelivr e OpenFreeMap</p>
+      <p>La mappa nella pagina Contatto si carica solo se hai accettato i servizi esterni nel riquadro dei cookie: in quel caso il browser si collega a jsDelivr e OpenFreeMap (base giuridica: il tuo consenso, art. 6.1.a GDPR, che puoi ritirare quando vuoi da «Preferenze cookie»)</p>
     </div>
 
     <h2>Con chi li condivido</h2>
@@ -1455,6 +1455,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       <ul class="footer__links">
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="cookie.html">Cookie</a></li>
+        <li><button type="button" class="footer__btn js-cookie-prefs">Preferenze cookie</button></li>
         <li><a href="chi-sono.html">Contatto</a></li>
         <li><span>Italia</span></li>
       </ul>
@@ -1462,6 +1463,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
   </div>
 </footer>
 
+<script src="consent.js"></script>
 <script>
 (function () {
   document.body.classList.remove("no-js");
