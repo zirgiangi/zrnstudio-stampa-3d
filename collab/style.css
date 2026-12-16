@@ -66,7 +66,7 @@ code { font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(
 .sheet__bar .link--bold { justify-self: end; font-weight: 700; }
 .link:disabled { opacity: .45; }
 .logo2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.logo2 > div { height: 104px; display: grid; place-items: center; padding: 14px; border-radius: 16px; }
+.logo2__l, .logo2__d { height: 104px; display: grid; place-items: center; padding: 14px; border-radius: 16px; }
 .logo2__l { background: #f4f5f8; box-shadow: inset 0 0 0 1px rgba(20,23,28,.08); } .logo2__d { background: #050507; }
 .logo2 img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .logo2 img:not([src]), .logo2 img[src=""] { display: none; }
@@ -86,3 +86,23 @@ body { padding-bottom: calc(var(--safe-b) + 32px); }
 .pv__track img { transition: transform .45s var(--ease); }
 .pv__track img:hover { transform: translateY(-4px) rotate(-1.5deg) scale(1.04); }
 .list-info { margin: -6px 0 6px; text-align: left; }
+
+/* Logo per sfondo chiaro e scuro */
+.side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.side__st { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ok-fg); }
+.side__st.is-weak { color: var(--low-fg); }
+.side__up { align-self: stretch; white-space: nowrap; }
+.side__opt { display: flex; flex-direction: column; gap: 4px; }
+.side__opt span { font-size: 12px; font-weight: 600; color: var(--text-2); padding-left: 2px; }
+.side__opt .input--mini { max-width: none; width: 100%; }
+.logo2 { margin-top: 14px; align-items: start; }
+.logo2 img.halo-l, .lrow__logo img.halo-l { filter: drop-shadow(0 0 1px rgba(20,23,28,.55)) drop-shadow(0 0 6px rgba(20,23,28,.28)); }
+.logo2 img.halo-d { filter: drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,255,255,.4)); }
+@media (prefers-color-scheme: dark) {
+  .lrow__logo img.halo-l, .pv img.halo-l { filter: none; }
+  .lrow__logo img.halo-d, .pv img.halo-d { filter: drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 7px rgba(255,255,255,.4)); }
+}
+@media (prefers-color-scheme: light) { .pv img.halo-l { filter: drop-shadow(0 0 1px rgba(20,23,28,.55)) drop-shadow(0 0 6px rgba(20,23,28,.28)); } }
+.pv picture, .lrow__logo picture { display: contents; }
+.side__title { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--text-2); padding-left: 2px; }
+.side .input--mini { max-width: none; width: 100%; }

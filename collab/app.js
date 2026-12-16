@@ -121,7 +121,7 @@ function processImage(file) {
         const ox = o.getContext("2d"); ox.imageSmoothingQuality = "high"; ox.drawImage(c, l, t, cw, ch, 0, 0, o.width, o.height);
         const dataUrl = o.toDataURL("image/png");
         const b64 = dataUrl.split(",")[1];
-        ok({ dataUrl, b64, w: o.width, h: o.height, kb: Math.round(b64.length * 0.75 / 1024), transparent: hasAlpha(d) });
+        ok({ canvas: o, dataUrl, b64, w: o.width, h: o.height, kb: Math.round(b64.length * 0.75 / 1024), transparent: hasAlpha(d) });
       } catch (e) { ko(e); } finally { URL.revokeObjectURL(url); }
     };
     img.onerror = () => { URL.revokeObjectURL(url); ko(new Error("Non riesco a leggere questa immagine: prova con un PNG.")); };
@@ -131,8 +131,15 @@ function processImage(file) {
 function hasAlpha(d) { for (let i = 3; i < d.length; i += 4 * 97) if (d[i] < 250) return true; return false; }
 const slug = (s) => (s || "logo").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "logo";
 const niceUrl = (u) => { u = (u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u; try { return new URL(u).href; } catch { return ""; } };
-const logoSrc = (it) => state.fresh[it.logo] || "../" + it.logo;
-const imgTag = (it, cls = "") => `<img class="${cls}" alt="${esc(it.nome)}" src="${esc(logoSrc(it))}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${CONFIG.raw}${esc(it.logo)}'}">`;
+const srcOf = (path) => state.fresh[path] || "../" + path;
+const logoSrc = (it) => srcOf(it.logo);
+const fallback = (path) => `onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${CONFIG.raw}${esc(path)}'}"`;
+/* Logo con la sua versione per la dark mode (se c'è) e l'alone dove serve */
+const imgTag = (it, cls = "") => {
+  const halo = [it.aloneChiaro ? "halo-l" : "", it.aloneScuro ? "halo-d" : ""].join(" ").trim();
+  const img = `<img class="${cls} ${halo}" alt="${esc(it.nome)}" src="${esc(logoSrc(it))}" ${fallback(it.logo)}>`;
+  return it.logoScuro ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${esc(srcOf(it.logoScuro))}">${img}</picture>` : img;
+};
 
 /* ---------------- Interfaccia (stile Gestionale) ---------------- */
 let toastTimer;
@@ -214,29 +221,129 @@ async function load(quiet) {
 
 /* ---------------- Scheda nuovo / modifica ---------------- */
 const sheet = $("#sheet");
-function openSheet(item, file) {
-  state.edit = { id: item ? item.id : null, file: file || null };
+const SIDES = ["light", "dark"];
+const other = (s) => (s === "light" ? "dark" : "light");
+const BG = { light: [244, 245, 248], dark: [5, 5, 7] };
+
+/* ---- strumenti sulle immagini ---- */
+const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+/* Quanto si vede il logo su uno sfondo: quota dei pixel con contrasto sufficiente */
+function visibility(cv, side) {
+  const x = cv.getContext("2d"), d = x.getImageData(0, 0, cv.width, cv.height).data;
+  const Lb = lum(...BG[side]); const step = Math.max(1, Math.floor(d.length / 4 / 6000)) * 4;
+  let seen = 0, ok = 0;
+  for (let i = 0; i < d.length; i += step) { if (d[i + 3] < 110) continue; seen++; const L = lum(d[i], d[i + 1], d[i + 2]); if ((Math.max(L, Lb) + 0.05) / (Math.min(L, Lb) + 0.05) >= 1.8) ok++; }
+  return seen ? ok / seen : 1;
+}
+function opaque(cv) { const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data; for (let i = 3; i < d.length; i += 4 * 61) if (d[i] < 250) return false; return true; }
+/* Versione tutta bianca / tutta nera (tiene la forma) o con la luminosità invertita (tiene i colori) */
+function transform(cv, how, side) {
+  if (how === "orig" || how === "halo") return cv;
+  const o = document.createElement("canvas"); o.width = cv.width; o.height = cv.height;
+  const x = o.getContext("2d"); x.drawImage(cv, 0, 0);
+  const im = x.getImageData(0, 0, o.width, o.height), d = im.data;
+  const mono = side === "dark" ? [255, 255, 255] : [20, 23, 28];
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    if (how === "mono") { d[i] = mono[0]; d[i + 1] = mono[1]; d[i + 2] = mono[2]; continue; }
+    // inverti la luminosità mantenendo la tinta (HSL)
+    let r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0, l = (mx + mn) / 2;
+    if (mx !== mn) { const dd = mx - mn; s = l > 0.5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+      h = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; h /= 6; }
+    l = 1 - l;
+    const q2 = l < 0.5 ? l * (1 + s) : l + s - l * s, p2 = 2 * l - q2;
+    const hue = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p2 + (q2 - p2) * 6 * t : t < 1 / 2 ? q2 : t < 2 / 3 ? p2 + (q2 - p2) * (2 / 3 - t) * 6 : p2; };
+    d[i] = Math.round((s ? hue(h + 1 / 3) : l) * 255); d[i + 1] = Math.round((s ? hue(h) : l) * 255); d[i + 2] = Math.round((s ? hue(h - 1 / 3) : l) * 255);
+  }
+  x.putImageData(im, 0, 0);
+  return o;
+}
+const loadCanvas = (src, raw) => new Promise((ok) => {
+  const im = new Image(); im.crossOrigin = "anonymous";
+  im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); ok(c); };
+  im.onerror = () => { if (raw) { const r = raw; raw = null; im.src = r; } else ok(null); };
+  im.src = src;
+});
+
+/* ---- stato della scheda ----
+   mode "one": un solo logo, la versione per l'altro sfondo la creo io se serve
+   mode "two": due loghi, uno per lo sfondo chiaro e uno per quello scuro (quello che manca lo creo dall'altro) */
+function sourceFor(ed, side) { return ed.mode === "one" ? ed.src.one : ed.src[side] || ed.src[other(side)]; }
+function outFor(ed, side) { const s = sourceFor(ed, side); return s ? transform(s, ed.opt[side], side) : null; }
+function autoOpts(ed) {
+  SIDES.forEach((side) => {
+    const own = ed.mode === "two" && ed.src[side];
+    const s = sourceFor(ed, side); if (!s) return;
+    if (own) { ed.opt[side] = visibility(s, side) < 0.3 ? "halo" : "orig"; return; }
+    if (visibility(s, side) >= 0.3) { ed.opt[side] = "orig"; return; }
+    // non si vede: se è trasparente faccio la versione bianca o nera, altrimenti metto l'alone
+    ed.opt[side] = opaque(s) ? "halo" : "mono";
+  });
+}
+function paintSheet() {
+  const ed = state.edit; if (!ed) return;
+  document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-checked", String(ed.mode === b.dataset.mode)));
+  $("#f-modehint").textContent = ed.mode === "one"
+    ? "Carichi un logo solo. Se su uno dei due sfondi non si vede, creo io la versione giusta: scegli sotto come."
+    : "Carichi due loghi, uno per il sito chiaro e uno per la dark mode. Se ne manca uno lo creo dall'altro.";
+  $("#f-change-row").hidden = ed.mode !== "one";
+  document.querySelectorAll(".side__up").forEach((b) => { b.hidden = ed.mode !== "two"; const has = ed.src[b.dataset.up]; b.textContent = has ? "Cambia logo" : "Carica logo"; });
+  SIDES.forEach((side) => {
+    const out = outFor(ed, side), im = $(side === "light" ? "#f-img-l" : "#f-img-d"), st = $("#f-st-" + side), sel = $(`[data-opt="${side}"]`);
+    sel.value = ed.opt[side];
+    const src = sourceFor(ed, side);
+    sel.disabled = !src;
+    // con un logo pieno (senza trasparenza) "tutto bianco/nero" farebbe un rettangolo: lo tolgo
+    sel.querySelector('[value="mono"]').disabled = !!(src && opaque(src));
+    im.className = ed.opt[side] === "halo" ? (side === "light" ? "halo-l" : "halo-d") : "";
+    if (!out) { im.removeAttribute("src"); st.textContent = ""; return; }
+    im.src = out.toDataURL("image/png");
+    const v = visibility(out, side), weak = v < 0.3 && ed.opt[side] !== "halo";
+    st.className = "side__st" + (weak ? " is-weak" : "");
+    const made = ed.mode === "two" && !ed.src[side] ? "Creato dall'altro logo · " : (ed.opt[side] === "mono" || ed.opt[side] === "invert") ? "Creato in automatico · " : "";
+    st.textContent = made + (weak ? "si vede poco: cambia l'opzione sotto" : ed.opt[side] === "halo" ? "con alone, si vede" : "si vede bene");
+    st.textContent = st.textContent.charAt(0).toUpperCase() + st.textContent.slice(1);
+  });
+  $("#f-imginfo").textContent = ed.info || "";
+}
+document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+  const ed = state.edit; if (!ed || ed.mode === b.dataset.mode) return;
+  if (b.dataset.mode === "two") { ed.src.light = ed.src.light || ed.src.one; }
+  else { ed.src.one = ed.src.light || ed.src.dark || ed.src.one; ed.src.light = ed.src.dark = null; }
+  ed.mode = b.dataset.mode; ed.dirty = true; autoOpts(ed); paintSheet();
+}));
+document.querySelectorAll("[data-opt]").forEach((sel) => sel.addEventListener("change", () => { const ed = state.edit; if (!ed) return; ed.opt[sel.dataset.opt] = sel.value; ed.dirty = true; paintSheet(); }));
+document.querySelectorAll("[data-up]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.up)));
+
+async function openSheet(item, file) {
+  const ed = { id: item ? item.id : null, mode: "one", src: { one: null, light: null, dark: null }, opt: { light: "orig", dark: "orig" }, dirty: !item, info: "" };
+  state.edit = ed;
   $("#sheet-title").textContent = item ? "Modifica" : "Nuovo collaboratore";
   $("#f-name").value = item ? item.nome : (file && file.name) || "";
   $("#f-url").value = item ? host(item.sito) : "";
   $("#f-vis").checked = item ? item.visibile !== false : true;
   $("#f-del").hidden = !item;
-  setPreviewImg(file ? file.dataUrl : item ? logoSrc(item) : "", item);
-  $("#f-imginfo").textContent = file ? info(file) : item ? "Logo attuale. Per sostituirlo tocca «Cambia logo…»" : "Scegli il logo con «Cambia logo…»";
   sheet.hidden = false;
+  if (file) { ed.src.one = file.canvas; ed.info = info(file); autoOpts(ed); }
+  else if (item) {
+    ed.info = "Logo attuale. Puoi cambiarlo o creare la versione per l'altro sfondo.";
+    paintSheet();
+    const L = await loadCanvas(logoSrc(item), CONFIG.raw + item.logo);
+    const D = item.logoScuro ? await loadCanvas(srcOf(item.logoScuro), CONFIG.raw + item.logoScuro) : null;
+    if (state.edit !== ed) return;
+    if (D) { ed.mode = "two"; ed.src.light = L; ed.src.dark = D; } else ed.src.one = L;
+    ed.opt.light = item.aloneChiaro ? "halo" : "orig"; ed.opt.dark = item.aloneScuro ? "halo" : "orig";
+  }
+  paintSheet();
   if (!item && file) setTimeout(() => $("#f-name").select(), 400);
 }
-function info(f) { return `${f.w} × ${f.h} px · ${f.kb} KB · ${f.transparent ? "sfondo trasparente" : "sfondo pieno: con un PNG trasparente si vede meglio, anche in dark mode"}`; }
-function setPreviewImg(src, item) {
-  ["#f-img-l", "#f-img-d"].forEach((s) => { const im = $(s); im.dataset.r = "";
-    im.onerror = item ? () => { if (!im.dataset.r) { im.dataset.r = 1; im.src = CONFIG.raw + item.logo; } } : null;
-    if (src) im.src = src; else im.removeAttribute("src"); });
-}
+function info(f) { return `${f.w} × ${f.h} px · ${f.kb} KB · ${f.transparent ? "sfondo trasparente" : "sfondo pieno: con un PNG trasparente si vede meglio"}`; }
 function closeSheet() { sheet.hidden = true; state.edit = null; }
 sheet.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
 
-/* scelta del file: dalla scheda «Nuovo collaboratore», dalla zona tratteggiata, da «Cambia logo…», trascinando o incollando */
+/* scelta del file: dalla zona tratteggiata, da «Cambia logo…», da «Carica chiaro/scuro…», trascinando o incollando */
 const picker = document.createElement("input"); picker.type = "file"; picker.accept = $("#file").accept; picker.hidden = true; document.body.appendChild(picker);
 let pickTarget = "new";
 async function useFile(f) {
@@ -244,9 +351,13 @@ async function useFile(f) {
   if (!/^image\//.test(f.type) && !/\.(png|webp|jpe?g|svg)$/i.test(f.name)) { toast("Serve un'immagine: meglio un PNG con sfondo trasparente.", true); return; }
   try {
     const p = await processImage(f);
-    p.name = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").replace(/\blogo\b/i, "").trim();
-    if (pickTarget === "change" && state.edit) { state.edit.file = p; setPreviewImg(p.dataUrl); $("#f-imginfo").textContent = info(p); }
-    else openSheet(null, p);
+    p.name = f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").replace(/\b(logo|white|black|bianco|nero|dark|light)\b/gi, "").replace(/\s+/g, " ").trim() || f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ");
+    const ed = state.edit;
+    if (ed && !sheet.hidden && pickTarget !== "new") {
+      if (pickTarget === "change") { ed.mode = "one"; ed.src = { one: p.canvas, light: null, dark: null }; }
+      else { if (ed.mode !== "two") { ed.src.light = ed.src.one; ed.src.one = null; ed.mode = "two"; } ed.src[pickTarget] = p.canvas; }
+      ed.info = info(p); ed.dirty = true; autoOpts(ed); paintSheet();
+    } else openSheet(null, p);
   } catch (e) { toast(e.message, true); }
 }
 const pick = (target) => { pickTarget = target; picker.click(); };
@@ -258,10 +369,12 @@ const drop = $("#drop");
 ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("is-over")));
 drop.addEventListener("drop", (e) => { e.preventDefault(); e.stopPropagation(); pickTarget = "new"; useFile(e.dataTransfer.files[0]); });
 // su Mac si può trascinare il file in un punto qualsiasi della finestra, o incollarlo con ⌘V
+const dropTarget = (e) => { const s = e.target.closest && e.target.closest(".side"); if (!sheet.hidden && state.edit) return s ? (s.querySelector("[data-up]").dataset.up) : "change"; return "new"; };
 document.addEventListener("dragover", (e) => e.preventDefault());
-document.addEventListener("drop", (e) => { e.preventDefault(); if (!state.token) return; pickTarget = !sheet.hidden && state.edit ? "change" : "new"; useFile(e.dataTransfer.files[0]); });
+document.addEventListener("drop", (e) => { e.preventDefault(); if (!state.token) return; pickTarget = dropTarget(e); useFile(e.dataTransfer.files[0]); });
 document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (f && state.token) { pickTarget = !sheet.hidden && state.edit ? "change" : "new"; useFile(f); } });
 
+const canvasB64 = (cv) => cv.toDataURL("image/png").split(",")[1];
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const ed = state.edit; if (!ed) return;
@@ -270,27 +383,40 @@ $("#form").addEventListener("submit", async (e) => {
   const visibile = $("#f-vis").checked;
   if (!nome) { $("#f-name").focus(); toast("Scrivi il nome del collaboratore.", true); return; }
   if ($("#f-url").value.trim() && !sito) { toast("Il sito non sembra un indirizzo valido.", true); return; }
-  if (!ed.id && !ed.file) { toast("Scegli prima il logo.", true); return; }
+  if (!ed.id && !sourceFor(ed, "light")) { toast("Scegli prima il logo.", true); return; }
+  if (ed.dirty && !sourceFor(ed, "light")) { toast("Il logo non è ancora pronto: riprova tra un attimo.", true); return; }
   const btn = $("#save"); btn.disabled = true; btn.textContent = "Salvo…"; $("#form").classList.add("is-busy");
   try {
-    let newPath = null, oldPath = null;
-    if (ed.file) {
-      newPath = `${CONFIG.folder}/${slug(nome)}-${Date.now().toString(36)}.png`;
-      await putImage(newPath, ed.file.b64, `Collaboratori: logo di ${nome}`);
-      state.fresh[newPath] = ed.file.dataUrl;
+    const flags = { aloneChiaro: ed.opt.light === "halo", aloneScuro: ed.opt.dark === "halo" };
+    let paths = null, old = [];
+    if (ed.dirty) {
+      // carico il logo per lo sfondo chiaro e, se è diverso, quello per lo sfondo scuro
+      const L = outFor(ed, "light"), D = outFor(ed, "dark"), stamp = Date.now().toString(36);
+      paths = { logo: `${CONFIG.folder}/${slug(nome)}-${stamp}.png`, logoScuro: null };
+      await putImage(paths.logo, canvasB64(L), `Collaboratori: logo di ${nome}`);
+      state.fresh[paths.logo] = L.toDataURL("image/png");
+      if (D !== L) {
+        paths.logoScuro = `${CONFIG.folder}/${slug(nome)}-${stamp}-scuro.png`;
+        await putImage(paths.logoScuro, canvasB64(D), `Collaboratori: logo di ${nome} per la dark mode`);
+        state.fresh[paths.logoScuro] = D.toDataURL("image/png");
+      }
     }
     if (ed.id) {
       await commitDoc((doc) => {
         const it = doc.collaboratori.find((x) => x.id === ed.id);
         if (!it) throw new Error("Questo collaboratore non c'è più: riapri l'app per aggiornare l'elenco.");
-        if (newPath) { oldPath = it.logo; it.logo = newPath; }
-        Object.assign(it, { nome, sito, visibile });
+        if (paths) { old = [it.logo, it.logoScuro].filter(Boolean); it.logo = paths.logo; if (paths.logoScuro) it.logoScuro = paths.logoScuro; else delete it.logoScuro; }
+        Object.assign(it, { nome, sito, visibile }, flags);
+        if (!it.aloneChiaro) delete it.aloneChiaro; if (!it.aloneScuro) delete it.aloneScuro;
       }, `Collaboratori: aggiorno ${nome}`);
-      if (oldPath && oldPath !== newPath) await deleteImage(oldPath, `Collaboratori: tolgo il vecchio logo di ${nome}`);
+      for (const p of old) await deleteImage(p, `Collaboratori: tolgo il vecchio logo di ${nome}`);
     } else {
       await commitDoc((doc) => {
         let id = slug(nome), n = 2; while (doc.collaboratori.some((x) => x.id === id)) id = slug(nome) + "-" + n++;
-        doc.collaboratori.push({ id, nome, sito, logo: newPath, visibile });
+        const it = { id, nome, sito, logo: paths.logo, visibile };
+        if (paths.logoScuro) it.logoScuro = paths.logoScuro;
+        if (flags.aloneChiaro) it.aloneChiaro = true; if (flags.aloneScuro) it.aloneScuro = true;
+        doc.collaboratori.push(it);
       }, `Collaboratori: aggiungo ${nome}`);
     }
     closeSheet(); render();
@@ -305,9 +431,10 @@ $("#f-del").addEventListener("click", async () => {
   if (!confirm(`Eliminare ${it ? it.nome : "questo collaboratore"} dal sito? Il logo viene cancellato.`)) return;
   $("#form").classList.add("is-busy");
   try {
-    let path = null;
-    await commitDoc((doc) => { const i = doc.collaboratori.findIndex((x) => x.id === ed.id); if (i >= 0) { path = doc.collaboratori[i].logo; doc.collaboratori.splice(i, 1); } }, `Collaboratori: tolgo ${it ? it.nome : ed.id}`);
+    let path = null, pathD = null;
+    await commitDoc((doc) => { const i = doc.collaboratori.findIndex((x) => x.id === ed.id); if (i >= 0) { path = doc.collaboratori[i].logo; pathD = doc.collaboratori[i].logoScuro; doc.collaboratori.splice(i, 1); } }, `Collaboratori: tolgo ${it ? it.nome : ed.id}`);
     await deleteImage(path, `Collaboratori: cancello il logo di ${it ? it.nome : ed.id}`);
+    if (pathD) await deleteImage(pathD, `Collaboratori: cancello il logo scuro di ${it ? it.nome : ed.id}`);
     closeSheet(); render(); toast("Eliminato.");
   } catch (err) { toast(errText(err), true); }
   finally { $("#form").classList.remove("is-busy"); }
