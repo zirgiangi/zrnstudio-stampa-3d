@@ -1657,8 +1657,8 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     } else start();
   }
   function apply(c) { if (c === "yes") go(); else if (!started) gate.hidden = c !== "no"; }
-  var C = window.ZRNConsent;
-  if (C) { apply(C.get()); C.on(apply); }
+  var consenso = window.ZRNConsent;   // nome diverso da C (i colori della mappa)
+  if (consenso) { apply(consenso.get()); consenso.on(apply); }
 })();
 </script>
 </body>
