@@ -74,3 +74,14 @@ code { font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(
 @keyframes sheet-up { from { transform: translateY(60px); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
 body { padding-bottom: calc(var(--safe-b) + 32px); }
+
+/* Anteprima dal vivo della sezione del sito */
+.live__site { margin: 4px -8px 0; padding: 22px 8px 10px; border-radius: 18px; background: var(--bg); text-align: center; }
+.live__eyebrow { margin: 0 0 6px; font-family: var(--display); font-size: 9.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+.live__title { margin: 0 0 14px; font-family: var(--display); font-weight: 200; text-transform: uppercase; font-size: 22px; line-height: 1.08; }
+.live__title b { font-weight: 600; }
+.live .pv { height: 96px; margin: 0; }
+.live .pv__track img { height: 52px; }
+.pv.is-moving:hover .pv__track { animation-play-state: paused; }
+.pv__track img { transition: transform .45s var(--ease); }
+.pv__track img:hover { transform: translateY(-4px) rotate(-1.5deg) scale(1.04); }

@@ -182,6 +182,24 @@ function render() {
         <button class="mini" type="button" data-move="1" aria-label="Sposta dopo" ${i === all.length - 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
     </div>`).join("");
+  renderPreview();
+}
+/* Anteprima dal vivo: stessa logica del sito. Se i loghi non ci stanno, scorrono verso destra e ricompaiono a sinistra */
+function renderPreview() {
+  const box = $("#preview"), tr = $("#preview-track"), vis = visible();
+  box.classList.remove("is-moving", "is-still", "is-empty");
+  if (!vis.length) { tr.innerHTML = ""; box.classList.add("is-empty"); $("#pv-hint").textContent = ""; return; }
+  tr.innerHTML = vis.map((it) => imgTag(it)).join("");
+  const imgs = [...tr.querySelectorAll("img")]; let left = imgs.length;
+  const done = () => {
+    if (--left > 0 || !box.clientWidth) return;
+    if (tr.scrollWidth <= box.clientWidth) { box.classList.add("is-still"); $("#pv-hint").textContent = "I loghi stanno tutti nella riga: sul sito restano fermi e centrati."; return; }
+    tr.innerHTML += vis.map((it) => imgTag(it)).join("");
+    box.style.setProperty("--dur", Math.max(8, tr.scrollWidth / 2 / 40) + "s");
+    box.classList.add("is-moving");
+    $("#pv-hint").textContent = "Non ci stanno tutti: sul sito scorrono verso destra e ricompaiono dall'altra parte. Passandoci sopra si fermano.";
+  };
+  imgs.forEach((im) => (im.complete ? done() : (im.addEventListener("load", done, { once: true }), im.addEventListener("error", done, { once: true }))));
 }
 async function load(quiet) {
   try {
@@ -321,6 +339,9 @@ $("#w-go").addEventListener("click", async () => {
     store.set("token", t); msg.textContent = ""; go("home"); load(true);
   } catch (e) { state.token = old; msg.textContent = errText(e); }
 });
+
+$("#open-site").addEventListener("click", () => window.open(CONFIG.site + "#collaboratori", "_blank", "noopener"));
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderPreview, 150); });
 
 /* ---------------- Avvio ---------------- */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
