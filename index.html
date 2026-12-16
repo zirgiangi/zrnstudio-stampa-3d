@@ -699,11 +699,23 @@ html { scroll-padding-top: 84px; }
 .finals .final h2 { font-size: min(80px, 8.4cqi); white-space: nowrap; line-height: 1.04; }
 .finals .final p { margin: clamp(14px, 2vw, 20px) auto clamp(20px, 3vw, 28px); max-width: 32ch; font-size: clamp(17px, 1.9vw, 22px); line-height: 1.35; text-wrap: balance; }
 /* Collaboratori: solo il logo, si muove appena ci passi sopra */
-.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
-.partner a { display: block; width: min(80vw, 300px); border-radius: 12px; transition: transform 0.45s var(--ease), filter 0.45s var(--ease); }
+.marquee { position: relative; padding: 18px 0; }
+.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: clamp(32px, 6vw, 72px); }
+.partner { flex: none; }
+.partner a { display: block; border-radius: 12px; transition: transform 0.45s var(--ease), filter 0.45s var(--ease); }
 .partner a:hover, .partner a:focus-visible { transform: translateY(-6px) rotate(-1.5deg) scale(1.04); filter: drop-shadow(0 14px 22px rgba(20,23,28,0.16)); text-decoration: none; }
 .partner a:active { transform: translateY(-2px) scale(0.98); }
-.partner img { display: block; width: 100%; height: auto; }
+.partner img { display: block; height: clamp(56px, 8vw, 100px); width: auto; max-width: min(70vw, 300px); object-fit: contain; }
+/* Quando i loghi non ci stanno: scorrono verso destra a velocità costante e ricompaiono da sinistra */
+.marquee.is-moving { overflow: hidden; margin: 0 calc(-1 * var(--gutter));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee.is-moving .partners { justify-content: flex-start; width: max-content; padding-right: clamp(32px, 6vw, 72px); animation: partners-scroll var(--dur, 30s) linear infinite; }
+.marquee.is-moving:hover .partners, .marquee.is-moving:focus-within .partners { animation-play-state: paused; }
+@keyframes partners-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee.is-moving { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee.is-moving .partners { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) { .partner a { transition: none; } .partner a:hover { transform: none; } }
 /* Scheda "Vuoi creare con me?": stesso layout dell'altra, sfondo "Alba" del brand (Figma, 7 · Elementi grafici), light/dark col sistema */
 .final--collab .wrap {
@@ -1555,13 +1567,15 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
         <h2 id="collab-title"><span class="t-pieno">In buona</span><br>compagnia</h2>
         <p>Progetti, negozi e persone con cui ho stampato, progettato o fatto squadra</p>
       </div>
-      <ul class="partners reveal">
+      <div class="marquee reveal" id="marquee">
+      <ul class="partners" id="partners">
         <li class="partner">
           <a href="https://www.123fatto.net/" target="_blank" rel="noopener" aria-label="123fatto, apri il sito (nuova scheda)">
             <img src="img/123fatto.png" alt="Logo di 123fatto" width="598" height="203" loading="lazy" decoding="async">
           </a>
         </li>
       </ul>
+      </div>
     </div>
   </section>
 
@@ -2968,5 +2982,44 @@ function estMat(type) {
 })();
 </script>
 
+
+<script>
+/* Collaboratori: l'elenco arriva da collaboratori.json (lo aggiorna l'app /collab/).
+   Se i loghi non ci stanno nella riga, la fila si duplica e scorre verso destra senza fine. */
+(function () {
+  var box = document.getElementById("marquee"), list = document.getElementById("partners");
+  if (!box || !list) return;
+  var items = null;
+  function li(it, clone) {
+    var host = ""; try { host = it.sito ? new URL(it.sito).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    var img = '<img src="' + it.logo + '" alt="Logo di ' + it.nome.replace(/"/g, "&quot;") + '" loading="lazy" decoding="async">';
+    var inner = it.sito ? '<a href="' + it.sito + '" target="_blank" rel="noopener"' + (clone ? ' tabindex="-1"' : "") + ' aria-label="' + it.nome.replace(/"/g, "&quot;") + ', apri il sito (nuova scheda)">' + img + "</a>" : img;
+    return '<li class="partner"' + (clone ? ' aria-hidden="true"' : "") + ">" + inner + "</li>";
+  }
+  function layout() {
+    if (!items) return;
+    box.classList.remove("is-moving");
+    list.innerHTML = items.map(function (it) { return li(it); }).join("");
+    var imgs = list.querySelectorAll("img"), left = imgs.length;
+    function measure() {
+      if (list.scrollWidth <= box.clientWidth + 1) return;            // ci stanno: fila ferma e centrata
+      list.innerHTML += items.map(function (it) { return li(it, true); }).join("");
+      box.style.setProperty("--dur", Math.max(12, list.scrollWidth / 2 / 45) + "s");   // circa 45 px al secondo
+      box.classList.add("is-moving");
+    }
+    if (!left) return;
+    [].forEach.call(imgs, function (im) { if (im.complete) { if (!--left) measure(); } else im.addEventListener("load", function () { if (!--left) measure(); }, { once: true }), im.addEventListener("error", function () { if (!--left) measure(); }, { once: true }); });
+  }
+  fetch("collaboratori.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.collaboratori) return;
+      items = d.collaboratori.filter(function (x) { return x.visibile !== false && x.logo && x.nome; });
+      if (!items.length) { box.hidden = true; return; }
+      layout();
+    }).catch(function () {});
+  var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(layout, 150); });
+})();
+</script>
 </body>
 </html>
