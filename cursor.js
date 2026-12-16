@@ -1,6 +1,6 @@
 /* ZRNSTUDIO · cursore "liquid glass" su tutto il sito
    Un cerchio di vetro pieno (sfoca quello che c'è sotto), senza contorno, che segue mouse e trackpad.
-   Su link e pulsanti si gonfia un po', mentre premi si stringe. Su touch non fa nulla. */
+   Su link e pulsanti si gonfia un po', mentre premi si stringe. I pulsanti si ingrandiscono in hover. Su touch non fa nulla. */
 (function () {
   if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   var css = "" +
@@ -12,6 +12,11 @@
     "-webkit-backdrop-filter:blur(6px) saturate(1.7);backdrop-filter:blur(6px) saturate(1.7);" +
     "opacity:0;transition:opacity .2s ease,scale .25s cubic-bezier(.2,.8,.2,1);will-change:translate}" +
     ".gcur.is-on{opacity:1}.gcur.is-link{scale:1.55}.gcur.is-down{scale:.8}" +
+    /* pulsanti: in hover si ingrandiscono un po', mentre li premi tornano giù */
+    ".btn,.chip,.est__sample,.cc__b button,.cc__x{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)!important}" +
+    ".btn:hover,.chip:hover,.est__sample:hover,.cc__b button:hover,.cc__x:hover{transform:scale(1.06)}" +
+    ".btn:active,.chip:active,.est__sample:active,.cc__b button:active,.cc__x:active{transform:scale(.97)}" +
+    "@media (prefers-reduced-motion:reduce){.btn:hover,.chip:hover,.est__sample:hover,.cc__b button:hover,.cc__x:hover{transform:none}}" +
     "@media (prefers-color-scheme:dark){.gcur{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(41,151,255,.28) 55%,rgba(198,220,244,.16));box-shadow:0 6px 18px rgba(0,0,0,.5)}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var dot = document.createElement("div"); dot.className = "gcur"; dot.setAttribute("aria-hidden", "true");
