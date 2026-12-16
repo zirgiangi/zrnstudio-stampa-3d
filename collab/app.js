@@ -132,54 +132,100 @@ function hasAlpha(d) { for (let i = 3; i < d.length; i += 4 * 97) if (d[i] < 250
 const slug = (s) => (s || "logo").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "logo";
 const niceUrl = (u) => { u = (u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u; try { return new URL(u).href; } catch { return ""; } };
 const logoSrc = (it) => state.fresh[it.logo] || "../" + it.logo;
-const imgTag = (it, cls = "") => `<img class="${cls}" src="${esc(logoSrc(it))}" alt="${esc(it.nome)}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${CONFIG.raw}${esc(it.logo)}'}">`;
+const imgTag = (it, cls = "") => `<img class="${cls}" alt="${esc(it.nome)}" src="${esc(logoSrc(it))}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='${CONFIG.raw}${esc(it.logo)}'}">`;
 
-/* ---------------- Interfaccia ---------------- */
+/* ---------------- Interfaccia (stile Gestionale) ---------------- */
+let toastTimer;
 function toast(msg, err) {
-  const t = document.createElement("div"); t.className = "c-toast" + (err ? " c-toast--err" : ""); t.textContent = msg;
-  $("#toasts").appendChild(t); setTimeout(() => t.remove(), err ? 6000 : 3500);
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const t = document.createElement("div"); t.className = "toast is-in"; t.setAttribute("role", "status"); t.textContent = msg;
+  if (err) t.style.background = "rgba(142,43,43,.92)";
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.replace("is-in", "is-out"); setTimeout(() => t.remove(), 300); }, err ? 5500 : 3200);
 }
-function show(id) { ["#v-welcome", "#v-list"].forEach((v) => ($(v).hidden = v !== id)); }
+const VIEWS = ["welcome", "home", "list", "profile"];
+function go(v) {
+  VIEWS.forEach((n) => { const el = $("#view-" + n); el.hidden = n !== v; if (n === v) { el.classList.remove("view-in"); void el.offsetWidth; el.classList.add("view-in"); } });
+  $("#tabs").hidden = v === "welcome";
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-on", t.dataset.view === v));
+  window.scrollTo(0, 0);
+  if (v === "home") requestAnimationFrame(() => renderPreview());
+}
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => go(t.dataset.view)));
+
+const items = () => (state.doc && state.doc.collaboratori) || [];
+const visible = () => items().filter((i) => i.visibile !== false);
+const host = (u) => (u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+function when(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso), diff = (Date.now() - d) / 864e5;
+  if (diff < 1 && d.getDate() === new Date().getDate()) return "oggi alle " + d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+}
 
 function render() {
-  const items = (state.doc && state.doc.collaboratori) || [];
-  const vis = items.filter((i) => i.visibile !== false);
-  $("#summary").textContent = items.length ? `${items.length} ${items.length === 1 ? "collaboratore" : "collaboratori"} · ${vis.length} sul sito` : "";
-  $("#empty").hidden = items.length > 0;
-  $("#list").innerHTML = items.map((it, i) => `
-    <li class="c-item${it.visibile === false ? " is-hidden" : ""}" data-id="${esc(it.id)}">
-      <div class="c-item__logo">${imgTag(it)}</div>
-      <div class="c-item__txt" data-edit role="button" tabindex="0" aria-label="Modifica ${esc(it.nome)}">
-        <div class="c-item__name">${esc(it.nome)}${it.visibile === false ? " · nascosto" : ""}</div>
-        <div class="c-item__url">${esc((it.sito || "Nessun sito").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</div>
+  const all = items(), vis = visible();
+  // Home: saluto e numeri
+  const now = new Date(), h = now.getHours();
+  $("#hm-date").textContent = now.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+  $("#hm-hello").textContent = h < 13 ? "Buongiorno" : h < 18 ? "Ciao" : "Buonasera";
+  $("#hm-kpi").innerHTML = `<h2 class="label">I tuoi collaboratori</h2>
+    <div class="kpis">
+      <div class="kpi kpi--big"><span>Sul sito</span><b>${vis.length}</b></div>
+      <div class="kpi"><span>Nascosti</span><b>${all.length - vis.length}</b><small>${all.length - vis.length ? "non si vedono" : "nessuno"}</small></div>
+      <div class="kpi"><span>Ultima modifica</span><b style="font-size:17px">${esc(when(state.doc && state.doc.aggiornato))}</b></div>
+    </div>`;
+  const todo = [];
+  all.filter((i) => !i.sito).forEach((i) => todo.push({ t: `${i.nome}: manca il sito`, id: i.id }));
+  $("#hm-todo").innerHTML = todo.length
+    ? todo.map((x) => `<div class="todo"><span>${esc(x.t)}</span><button class="btn btn--ghost btn--sm" type="button" data-open="${esc(x.id)}">Sistema</button></div>`).join("")
+    : '<p class="empty">Tutto in ordine. Niente da fare per ora.</p>';
+  // Elenco
+  $("#empty").hidden = all.length > 0;
+  $("#list-card").hidden = !all.length;
+  $("#list").innerHTML = all.map((it, i) => `
+    <div class="lrow${it.visibile === false ? " is-hidden" : ""}" data-id="${esc(it.id)}">
+      <div class="lrow__logo">${imgTag(it)}</div>
+      <button class="lrow__main" type="button" data-edit aria-label="Modifica ${esc(it.nome)}">
+        <span class="lrow__t">${esc(it.nome)}</span>
+        <span class="lrow__s">${it.visibile === false ? "Nascosto · " : ""}${esc(host(it.sito) || "Nessun sito")}</span>
+      </button>
+      <div class="lrow__btns">
+        <button class="mini" type="button" data-move="-1" aria-label="Sposta prima" ${i === 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        <button class="mini" type="button" data-move="1" aria-label="Sposta dopo" ${i === all.length - 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
-      <div class="c-item__btns">
-        <button class="c-ico" type="button" data-move="-1" aria-label="Sposta prima" ${i === 0 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
-        <button class="c-ico" type="button" data-move="1" aria-label="Sposta dopo" ${i === items.length - 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-    </li>`).join("");
-  renderPreview(vis);
+    </div>`).join("");
+  // Profilo
+  $("#pf-token").textContent = state.token ? "Salvata · …" + state.token.slice(-4) : "—";
+  $("#pf-upd").textContent = when(state.doc && state.doc.aggiornato);
+  renderPreview();
 }
 /* Anteprima: stessa logica del sito. Se i loghi non ci stanno, scorrono verso destra e ricompaiono a sinistra */
-function renderPreview(vis) {
-  const box = $("#preview"), tr = $("#preview-track");
-  box.hidden = !vis.length; box.classList.remove("is-moving");
+function renderPreview() {
+  const box = $("#preview"), tr = $("#preview-track"), vis = visible();
+  box.classList.remove("is-moving", "is-still", "is-empty");
+  if (!vis.length) { tr.innerHTML = ""; box.classList.add("is-empty"); $("#pv-hint").textContent = ""; return; }
   tr.innerHTML = vis.map((it) => imgTag(it)).join("");
-  requestAnimationFrame(() => {
-    if (tr.scrollWidth <= box.clientWidth) { tr.style.left = "50%"; tr.style.transform = "translateX(-50%)"; return; }
-    tr.style.left = ""; tr.style.transform = "";
+  const imgs = [...tr.querySelectorAll("img")]; let left = imgs.length;
+  const done = () => {
+    if (--left > 0) return;
+    if (!box.clientWidth) return;                                      // scheda non visibile: lo rifaccio quando la apri
+    if (tr.scrollWidth <= box.clientWidth) { box.classList.add("is-still"); $("#pv-hint").textContent = "I loghi stanno tutti nella riga: sul sito restano fermi e centrati."; return; }
     tr.innerHTML += vis.map((it) => imgTag(it)).join("");
     box.style.setProperty("--dur", Math.max(8, tr.scrollWidth / 2 / 40) + "s");
     box.classList.add("is-moving");
-  });
+    $("#pv-hint").textContent = "Non ci stanno tutti: sul sito scorrono verso destra e ricompaiono dall'altra parte.";
+  };
+  imgs.forEach((im) => (im.complete ? done() : (im.addEventListener("load", done, { once: true }), im.addEventListener("error", done, { once: true }))));
 }
 
 async function load(quiet) {
-  if (!quiet) $("#summary").textContent = "Carico…";
   try {
     const r = await readDoc(); state.doc = r.doc; state.sha = r.sha; store.set("cache.collab", r.doc);
+    if (!quiet) toast("Elenco aggiornato.");
   } catch (e) {
-    state.doc = store.get("cache.collab", { collaboratori: [] });
+    state.doc = state.doc || store.get("cache.collab", { collaboratori: [] });
     toast(errText(e), true);
   }
   render();
@@ -191,24 +237,25 @@ function openSheet(item, file) {
   state.edit = { id: item ? item.id : null, file: file || null };
   $("#sheet-title").textContent = item ? "Modifica" : "Nuovo collaboratore";
   $("#f-name").value = item ? item.nome : (file && file.name) || "";
-  $("#f-url").value = item ? item.sito || "" : "";
+  $("#f-url").value = item ? host(item.sito) : "";
   $("#f-vis").checked = item ? item.visibile !== false : true;
   $("#f-del").hidden = !item;
   setPreviewImg(file ? file.dataUrl : item ? logoSrc(item) : "", item);
-  $("#f-imginfo").textContent = file ? info(file) : item ? "Logo attuale · tocca «Cambia logo…» per sostituirlo" : "";
+  $("#f-imginfo").textContent = file ? info(file) : item ? "Logo attuale. Per sostituirlo tocca «Cambia logo…»" : "Scegli il logo con «Cambia logo…»";
   sheet.hidden = false;
-  setTimeout(() => (item ? null : $("#f-name").focus()), 350);
+  if (!item && file) setTimeout(() => $("#f-name").select(), 400);
 }
-function info(f) { return `${f.w} × ${f.h} px · ${f.kb} KB${f.transparent ? " · sfondo trasparente" : " · sfondo pieno: con un PNG trasparente si vede meglio, anche in dark mode"}`; }
+function info(f) { return `${f.w} × ${f.h} px · ${f.kb} KB · ${f.transparent ? "sfondo trasparente" : "sfondo pieno: con un PNG trasparente si vede meglio, anche in dark mode"}`; }
 function setPreviewImg(src, item) {
-  ["#f-img-l", "#f-img-d"].forEach((s) => { const im = $(s); im.dataset.r = ""; im.src = src || "";
-    im.onerror = item ? () => { if (!im.dataset.r) { im.dataset.r = 1; im.src = CONFIG.raw + item.logo; } } : null; });
+  ["#f-img-l", "#f-img-d"].forEach((s) => { const im = $(s); im.dataset.r = "";
+    im.onerror = item ? () => { if (!im.dataset.r) { im.dataset.r = 1; im.src = CONFIG.raw + item.logo; } } : null;
+    if (src) im.src = src; else im.removeAttribute("src"); });
 }
 function closeSheet() { sheet.hidden = true; state.edit = null; }
 sheet.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) closeSheet(); });
 
-/* scelta del file: dal + , dalla zona tratteggiata, da «Cambia logo…» o trascinando */
+/* scelta del file: dalla scheda «Nuovo collaboratore», dalla zona tratteggiata, da «Cambia logo…», trascinando o incollando */
 const picker = document.createElement("input"); picker.type = "file"; picker.accept = $("#file").accept; picker.hidden = true; document.body.appendChild(picker);
 let pickTarget = "new";
 async function useFile(f) {
@@ -221,19 +268,21 @@ async function useFile(f) {
     else openSheet(null, p);
   } catch (e) { toast(e.message, true); }
 }
-$("#add").addEventListener("click", () => { pickTarget = "new"; picker.click(); });
-$("#f-change").addEventListener("click", () => { pickTarget = "change"; picker.click(); });
+const pick = (target) => { pickTarget = target; picker.click(); };
+$("#hm-add").addEventListener("click", () => pick("new"));
+$("#hm-list").addEventListener("click", () => go("list"));
+$("#hm-site").addEventListener("click", () => window.open(CONFIG.site + "#collaboratori", "_blank", "noopener"));
+$("#f-change").addEventListener("click", () => pick("change"));
 picker.addEventListener("change", () => { useFile(picker.files[0]); picker.value = ""; });
 $("#file").addEventListener("change", (e) => { pickTarget = "new"; useFile(e.target.files[0]); e.target.value = ""; });
 const drop = $("#drop");
 ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("is-over"); }));
 ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("is-over")));
-drop.addEventListener("drop", (e) => { e.preventDefault(); pickTarget = "new"; useFile(e.dataTransfer.files[0]); });
-// su Mac si può anche trascinare il file in un punto qualsiasi della finestra
+drop.addEventListener("drop", (e) => { e.preventDefault(); e.stopPropagation(); pickTarget = "new"; useFile(e.dataTransfer.files[0]); });
+// su Mac si può trascinare il file in un punto qualsiasi della finestra, o incollarlo con ⌘V
 document.addEventListener("dragover", (e) => e.preventDefault());
-document.addEventListener("drop", (e) => { if (e.target.closest("#drop")) return; e.preventDefault(); if (!sheet.hidden && state.edit) { pickTarget = "change"; } else pickTarget = "new"; useFile(e.dataTransfer.files[0]); });
-// incolla un'immagine copiata (⌘V)
-document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (f) { pickTarget = !sheet.hidden && state.edit ? "change" : "new"; useFile(f); } });
+document.addEventListener("drop", (e) => { e.preventDefault(); if (!state.token) return; pickTarget = !sheet.hidden && state.edit ? "change" : "new"; useFile(e.dataTransfer.files[0]); });
+document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (f && state.token) { pickTarget = !sheet.hidden && state.edit ? "change" : "new"; useFile(f); } });
 
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -241,10 +290,10 @@ $("#form").addEventListener("submit", async (e) => {
   const nome = $("#f-name").value.trim();
   const sito = niceUrl($("#f-url").value);
   const visibile = $("#f-vis").checked;
-  if (!nome) { $("#f-name").focus(); return; }
+  if (!nome) { $("#f-name").focus(); toast("Scrivi il nome del collaboratore.", true); return; }
   if ($("#f-url").value.trim() && !sito) { toast("Il sito non sembra un indirizzo valido.", true); return; }
   if (!ed.id && !ed.file) { toast("Scegli prima il logo.", true); return; }
-  const btn = $("#save"); btn.disabled = true; btn.textContent = "Salvo…"; $("#form").classList.add("c-busy");
+  const btn = $("#save"); btn.disabled = true; btn.textContent = "Salvo…"; $("#form").classList.add("is-busy");
   try {
     let newPath = null, oldPath = null;
     if (ed.file) {
@@ -255,7 +304,7 @@ $("#form").addEventListener("submit", async (e) => {
     if (ed.id) {
       await commitDoc((doc) => {
         const it = doc.collaboratori.find((x) => x.id === ed.id);
-        if (!it) throw new Error("Questo collaboratore non c'è più: ricarica l'elenco.");
+        if (!it) throw new Error("Questo collaboratore non c'è più: aggiorna l'elenco dal Profilo.");
         if (newPath) { oldPath = it.logo; it.logo = newPath; }
         Object.assign(it, { nome, sito, visibile });
       }, `Collaboratori: aggiorno ${nome}`);
@@ -269,61 +318,59 @@ $("#form").addEventListener("submit", async (e) => {
     closeSheet(); render();
     toast(`${nome} salvato. Sul sito tra circa un minuto.`);
   } catch (err) { toast(errText(err), true); }
-  finally { btn.disabled = false; btn.textContent = "Salva"; $("#form").classList.remove("c-busy"); }
+  finally { btn.disabled = false; btn.textContent = "Salva"; $("#form").classList.remove("is-busy"); }
 });
 
 $("#f-del").addEventListener("click", async () => {
   const ed = state.edit; if (!ed || !ed.id) return;
-  const it = state.doc.collaboratori.find((x) => x.id === ed.id);
+  const it = items().find((x) => x.id === ed.id);
   if (!confirm(`Eliminare ${it ? it.nome : "questo collaboratore"} dal sito? Il logo viene cancellato.`)) return;
-  $("#form").classList.add("c-busy");
+  $("#form").classList.add("is-busy");
   try {
     let path = null;
     await commitDoc((doc) => { const i = doc.collaboratori.findIndex((x) => x.id === ed.id); if (i >= 0) { path = doc.collaboratori[i].logo; doc.collaboratori.splice(i, 1); } }, `Collaboratori: tolgo ${it ? it.nome : ed.id}`);
     await deleteImage(path, `Collaboratori: cancello il logo di ${it ? it.nome : ed.id}`);
     closeSheet(); render(); toast("Eliminato.");
   } catch (err) { toast(errText(err), true); }
-  finally { $("#form").classList.remove("c-busy"); }
+  finally { $("#form").classList.remove("is-busy"); }
 });
 
 /* Elenco: modifica e ordine */
 $("#list").addEventListener("click", async (e) => {
-  const li = e.target.closest(".c-item"); if (!li) return;
-  const id = li.dataset.id;
-  if (e.target.closest("[data-edit]")) { openSheet(state.doc.collaboratori.find((x) => x.id === id)); return; }
+  const row = e.target.closest(".lrow"); if (!row) return;
+  const id = row.dataset.id;
+  if (e.target.closest("[data-edit]")) { openSheet(items().find((x) => x.id === id)); return; }
   const mv = e.target.closest("[data-move]"); if (!mv) return;
-  const d = +mv.dataset.move;
-  // sposto subito sullo schermo, poi salvo
-  const arr = state.doc.collaboratori, i = arr.findIndex((x) => x.id === id), j = i + d;
+  const d = +mv.dataset.move, arr = items(), i = arr.findIndex((x) => x.id === id), j = i + d;
   if (i < 0 || j < 0 || j >= arr.length) return;
-  [arr[i], arr[j]] = [arr[j], arr[i]]; render();
+  [arr[i], arr[j]] = [arr[j], arr[i]]; render();                       // sposto subito sullo schermo, poi salvo
   try {
     await commitDoc((doc) => { const a = doc.collaboratori, x = a.findIndex((y) => y.id === id), y = x + d; if (x >= 0 && y >= 0 && y < a.length) [a[x], a[y]] = [a[y], a[x]]; }, "Collaboratori: nuovo ordine");
     render();
   } catch (err) { toast(errText(err), true); load(true); }
 });
-$("#list").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-edit]")) { e.preventDefault(); e.target.click(); } });
+$("#hm-todo").addEventListener("click", (e) => { const b = e.target.closest("[data-open]"); if (b) openSheet(items().find((x) => x.id === b.dataset.open)); });
 
-$("#open-site").addEventListener("click", () => window.open(CONFIG.site + "#collaboratori", "_blank", "noopener"));
 $("#reload").addEventListener("click", () => load());
+$("#change").addEventListener("click", () => { $("#w-token").value = ""; $("#w-msg").textContent = ""; go("welcome"); });
 $("#logout").addEventListener("click", () => {
-  if (!confirm("Cancellare il token da questo dispositivo? I collaboratori sul sito restano dove sono.")) return;
-  store.del("token"); state.token = ""; $("#w-token").value = ""; show("#v-welcome");
+  if (!confirm("Cancellare la chiave da questo dispositivo? I collaboratori sul sito restano dove sono.")) return;
+  store.del("token"); state.token = ""; $("#w-token").value = ""; go("welcome");
 });
 
 /* ---------------- Benvenuto ---------------- */
 $("#w-go").addEventListener("click", async () => {
-  const t = $("#w-token").value.trim(), msg = $("#w-msg");
+  const t = $("#w-token").value.trim(), msg = $("#w-msg"), old = state.token;
   if (!t) { msg.textContent = "Incolla prima il token."; return; }
   state.token = t; msg.textContent = "Controllo il token…";
   try {
     const repo = await gh(""); if (!repo.permissions || !repo.permissions.push) throw new GhError(403, "sola lettura");
-    store.set("token", t); msg.textContent = ""; show("#v-list"); load();
-  } catch (e) { state.token = ""; msg.textContent = errText(e); }
+    store.set("token", t); msg.textContent = ""; go("home"); load(true);
+  } catch (e) { state.token = old; msg.textContent = errText(e); }
 });
 
 /* ---------------- Avvio ---------------- */
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-if (state.token) { show("#v-list"); state.doc = store.get("cache.collab", null); if (state.doc) render(); load(!!state.doc); }
-else show("#v-welcome");
-window.addEventListener("resize", () => { if (state.doc) renderPreview(state.doc.collaboratori.filter((i) => i.visibile !== false)); });
+if (state.token) { state.doc = store.get("cache.collab", null); go("home"); if (state.doc) render(); load(true); }
+else go("welcome");
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderPreview, 150); });

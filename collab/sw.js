@@ -1,8 +1,8 @@
 /* Service worker dell'app Collaboratori: tiene in cache solo la "shell" per aprirla anche offline.
    I dati (collaboratori.json, loghi) passano da api.github.com e non vengono mai messi in cache qui.
    Cambia VERSION quando aggiorni i file dell'app. */
-const VERSION = "collab-v1.0.0";
-const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.json", "icons/default-180.png", "icons/default-192.png", "icons/favicon-32.png"];
+const VERSION = "collab-v2.0.0";
+const SHELL = ["./", "index.html", "base.css", "style.css", "app.js", "manifest.json", "icons/icon-180.png", "icons/icon-192.png", "icons/favicon-32.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
