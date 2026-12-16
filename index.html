@@ -682,30 +682,26 @@ html { scroll-padding-top: 84px; }
   .finals .final h2 { font-size: clamp(26px, 3.6vw, 48px); }
 }
 @media (max-width: 999px) { .finals .final + .final { padding-top: 0; } }
-/* Collaboratori: loghi su schede di vetro */
-.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-.partner { width: min(100%, 340px); aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 28px 34px; border-radius: 28px;
-  background: var(--glass-bg); border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-.partner img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
-/* Scheda "Vuoi creare con me?": stesso layout dell'altra, colori del brand */
-.final--collab .wrap { color: #fff; border-color: rgba(255,255,255,0.22); overflow: hidden; isolation: isolate;
+/* Collaboratori: solo il logo, si muove appena ci passi sopra */
+.partners { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+.partner a { display: block; width: min(80vw, 300px); border-radius: 12px; transition: transform 0.45s var(--ease), filter 0.45s var(--ease); }
+.partner a:hover, .partner a:focus-visible { transform: translateY(-6px) rotate(-1.5deg) scale(1.04); filter: drop-shadow(0 14px 22px rgba(20,23,28,0.16)); text-decoration: none; }
+.partner a:active { transform: translateY(-2px) scale(0.98); }
+.partner img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) { .partner a { transition: none; } .partner a:hover { transform: none; } }
+/* Scheda "Vuoi creare con me?": stesso layout dell'altra, sfondo "Alba" del brand (Figma, 7 · Elementi grafici), light/dark col sistema */
+.final--collab .wrap {
+  --alba-bg: #f4f5f8; --alba-1: #c6dcf4; --alba-2: #f4e3d9; --alba-3: #ebe0f5;
+  overflow: hidden;
   background:
-    radial-gradient(60% 70% at 12% 8%, rgba(198,220,244,0.55), transparent 70%),
-    radial-gradient(55% 60% at 95% 20%, rgba(235,224,245,0.45), transparent 70%),
-    radial-gradient(70% 70% at 85% 105%, rgba(244,227,217,0.55), transparent 70%),
-    radial-gradient(60% 60% at 0% 100%, rgba(219,239,227,0.40), transparent 70%),
-    linear-gradient(160deg, #3a6ba0 0%, #2e5e91 45%, #1c3a5b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 24px 60px rgba(46,94,145,0.30); }
-.final--collab .wrap::before { content: ""; position: absolute; inset: -40%; z-index: -1; pointer-events: none;
-  background: conic-gradient(from 0deg at 50% 50%, transparent 0 60%, rgba(255,255,255,0.16) 75%, transparent 90%);
-  animation: collab-spin 18s linear infinite; }
-@keyframes collab-spin { to { transform: rotate(1turn); } }
-@media (prefers-reduced-motion: reduce) { .final--collab .wrap::before { animation: none; } }
-.final--collab h2, .final--collab .t-pieno { color: #fff; }
-.final--collab p { color: rgba(255,255,255,0.86); }
-.final--collab .btn--primary { background: #fff; color: #1c3a5b; box-shadow: 0 8px 24px rgba(20,23,28,0.18); }
-.final--collab .btn--primary:hover { background: #f4f5f8; color: #1c3a5b; }
+    radial-gradient(ellipse 42% 48% at 12% 15%, var(--alba-1) 0%, var(--alba-1) 30%, transparent 100%),
+    radial-gradient(ellipse 46% 52% at 85% 80%, var(--alba-2) 0%, var(--alba-2) 30%, transparent 100%),
+    radial-gradient(ellipse 30% 34% at 70% 5%, var(--alba-3) 0%, var(--alba-3) 25%, transparent 100%),
+    var(--alba-bg);
+}
+@media (prefers-color-scheme: dark) {
+  .final--collab .wrap { --alba-bg: #050507; --alba-1: #1b2a3d; --alba-2: #33261f; --alba-3: #2a2235; }
+}
 
 /* Icone delle regole dentro una piccola bolla di vetro */
 .step__icon {
@@ -1541,7 +1537,9 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       </div>
       <ul class="partners reveal">
         <li class="partner">
-          <img src="img/123fatto.png" alt="Logo di 123fatto" width="598" height="203" loading="lazy" decoding="async">
+          <a href="https://www.123fatto.net/" target="_blank" rel="noopener" aria-label="123fatto, apri il sito (nuova scheda)">
+            <img src="img/123fatto.png" alt="Logo di 123fatto" width="598" height="203" loading="lazy" decoding="async">
+          </a>
         </li>
       </ul>
     </div>
