@@ -906,6 +906,9 @@ html { scroll-padding-top: 60px; }
 .footer__cols li span { color: #6e6e73; }
 .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 8px; border-top: 1px solid #d2d2d7; }
 .footer__legal p { margin: 0; }
+.footer__id p + p { margin-top: 4px; }
+.footer__legal a { color: inherit; }
+.footer__notes a { color: inherit; text-decoration: underline; }
 .footer__links { display: inline-flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .footer__links li { padding: 0 8px; border-left: 1px solid #d2d2d7; line-height: 1; }
 .footer__links li:first-child { border-left: 0; padding-left: 0; }
@@ -998,6 +1001,11 @@ a.prow .prow__value { color: var(--accent-text); }     /* i valori cliccabili so
 /* Mappa navigabile sotto l'indirizzo, come nella scheda Contatti di iOS */
 .pmap { position: relative; height: 230px; margin: 0 12px 12px; border-radius: 18px; overflow: hidden; isolation: isolate;
   background: #f8f4ec; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+.pmap__gate { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 20px; text-align: center; background: repeating-linear-gradient(135deg, rgba(0,0,0,0.025) 0 12px, transparent 12px 24px), #f3f0e9; }
+.pmap__gate p { margin: 0; max-width: 34ch; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.pmap__gate a { color: var(--accent-text); }
+@media (prefers-color-scheme: dark) { .pmap__gate { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 12px, transparent 12px 24px), #262628; } }
 .pmap .pmap__map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }  /* più specifico di .maplibregl-map */
 .pmap__map .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.9);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
@@ -1310,6 +1318,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
                 <li><a href="index.html#materiali">Materiali</a></li>
                 <li><a href="index.html#prezzi">Prezzi</a></li>
                 <li><a href="index.html#come-funziona">Come funziona</a></li>
+                <li><a href="index.html#collaboratori">Collaboratori</a></li>
               </ul>
             </div>
             <div class="flyout__col">
@@ -1378,6 +1387,10 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       </div>
       <div class="pmap">
         <div class="pmap__map" id="pmap" role="region" aria-label="Mappa di Pianoro: trascina per spostarti, usa + e − per lo zoom"></div>
+        <div class="pmap__gate" id="pmap-gate">
+          <button class="btn btn--primary pmap__btn" type="button" id="pmap-load">Mostra la mappa</button>
+          <p>La mappa arriva da OpenFreeMap e jsDelivr: premendo il pulsante il tuo browser si collega a loro. Niente cookie. <a href="cookie.html">Dettagli</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -1417,7 +1430,9 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
         <li>Progettazione, finiture e spedizioni non sono incluse nel&nbsp;listino</li>
         <li>Le scorte dei filamenti cambiano spesso: se un colore ti serve davvero, chiedimelo&nbsp;prima</li>
       </ol>
-      <p>Il file che carichi per la stima resta sul tuo dispositivo e non viene inviato da nessuna&nbsp;parte</p>
+      <p>Il file che carichi per la stima resta sul tuo dispositivo. Esce solo se premi «Mandamelo via email»: in quel caso finisce in una cartella privata del mio Google Drive, come spiego nella <a href="privacy.html">privacy</a></p>
+      <p>Lavoro con prestazione occasionale, senza partita IVA: i prezzi sono compensi lordi, senza IVA, e ti rilascio una ricevuta. Se sei un'azienda o un professionista (sostituto d'imposta) sulla ricevuta c'è la ritenuta d'acconto del 20%, che trattieni e versi tu. Sopra i 77,47&nbsp;€ si aggiunge la marca da bollo da 2&nbsp;€</p>
+      <p>Ogni pezzo è fatto su misura per te: per questo non c'è il diritto di recesso (art. 59, lett. c, Codice del Consumo). Se però il pezzo non è conforme a quello che abbiamo concordato, lo rifaccio a costo&nbsp;zero</p>
     </section>
     <nav class="footer__cols" aria-label="Mappa del sito">
       <div>
@@ -1443,14 +1458,21 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
         <h3 class="footer__title">ZRNSTUDIO</h3>
         <ul>
           <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="index.html#collaboratori">Collaboratori</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookie.html">Cookie</a></li>
           <li><span>Pianoro, Bologna</span></li>
         </ul>
       </div>
     </nav>
     <div class="footer__legal">
-      <p>Copyright © <span id="year">2026</span> ZRNSTUDIO di Gian Gabriele Zironi. Tutti i diritti riservati</p>
+      <div class="footer__id">
+        <p>© <span id="year">2026</span> Gian Gabriele Zironi · ZRNSTUDIO è il nome del mio progetto, non un'impresa registrata</p>
+        <p>Prestazione occasionale · nessuna partita IVA<span class="footer__cf" hidden> · C.F. INSERISCI-CODICE-FISCALE</span> · <a href="mailto:zirgiangi@gmail.com">zirgiangi@gmail.com</a></p>
+      </div>
       <ul class="footer__links">
-        <li><a href="index.html#prezzi">Prezzi</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookie.html">Cookie</a></li>
         <li><a href="chi-sono.html">Contatto</a></li>
         <li><span>Italia</span></li>
       </ul>
@@ -1622,10 +1644,12 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
       load("script", { src: "https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" })
     ]).then(init).catch(function () { el.parentNode.classList.add("is-off"); });
   }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: "300px" });
-    io.observe(el);
-  } else start();
+  // Si carica solo quando la chiedi: prima del clic il browser non contatta nessun servizio esterno
+  var gate = document.getElementById("pmap-gate");
+  document.getElementById("pmap-load").addEventListener("click", function () {
+    if (gate) gate.remove();
+    start();
+  });
 })();
 </script>
 </body>

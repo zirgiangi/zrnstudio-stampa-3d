@@ -450,7 +450,7 @@ p { margin: 0; }
    ========================================================= */
 .steps { display: grid; gap: var(--s-3); grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
 @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(6, 1fr); } .steps > li { grid-column: span 2; } .steps > li:nth-child(4) { grid-column: 2 / span 2; } }
 .step__icon { width: 40px; height: 40px; color: var(--accent-text); margin-bottom: var(--s-3); }
 .step p { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
 
@@ -675,6 +675,20 @@ html { scroll-padding-top: 84px; }
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 @media (max-width: 1000px) { .final .wrap { margin: 0 var(--gutter); } }
+/* CTA finale e Collaboratori affiancati: stessa scheda di vetro, due colonne su schermi larghi */
+@media (min-width: 1000px) {
+  .finals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+  .finals .final .wrap { height: 100%; max-width: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .finals .final h2 { font-size: clamp(26px, 3.6vw, 48px); }
+}
+@media (max-width: 999px) { .finals .collab { padding-top: 0; } }
+.collab .eyebrow { display: block; margin-bottom: var(--s-2); }
+.collab__card { margin: 0 auto var(--s-5); width: min(100%, 300px); padding: 22px 26px; border-radius: 24px; background: rgba(255,255,255,0.7);
+  border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi); }
+.collab__card img { display: block; width: 100%; height: auto; max-height: 96px; object-fit: contain; }
+.collab__card figcaption { display: none; font-weight: 600; font-size: 20px; }
+.collab__card.is-empty img { display: none; }
+.collab__card.is-empty figcaption { display: block; }
 
 /* Icone delle regole dentro una piccola bolla di vetro */
 .step__icon {
@@ -906,6 +920,9 @@ html { scroll-padding-top: 60px; }
 .footer__cols li span { color: #6e6e73; }
 .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 8px; border-top: 1px solid #d2d2d7; }
 .footer__legal p { margin: 0; }
+.footer__id p + p { margin-top: 4px; }
+.footer__legal a { color: inherit; }
+.footer__notes a { color: inherit; text-decoration: underline; }
 .footer__links { display: inline-flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .footer__links li { padding: 0 8px; border-left: 1px solid #d2d2d7; line-height: 1; }
 .footer__links li:first-child { border-left: 0; padding-left: 0; }
@@ -1132,6 +1149,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
                 <li><a href="#materiali">Materiali</a></li>
                 <li><a href="#prezzi">Prezzi</a></li>
                 <li><a href="#come-funziona">Come funziona</a></li>
+                <li><a href="#collaboratori">Collaboratori</a></li>
               </ul>
             </div>
             <div class="flyout__col">
@@ -1347,7 +1365,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
 
       <!-- Pannello 2: stima dal file (STL / 3MF / OBJ / STEP) -->
       <div class="pricing__panel" id="panel-file" role="region" aria-label="Stima dal tuo file" hidden>
-        <p class="pricing__desc"><span class="pricing__ask">Droppa il 3D e guarda la&nbsp;magia</span>Il file resta sul tuo dispositivo: niente upload, solo un po' di&nbsp;stregoneria</p>
+        <p class="pricing__desc"><span class="pricing__ask">Droppa il 3D e guarda la&nbsp;magia</span>Il file resta sul tuo dispositivo: niente upload, solo un po' di&nbsp;stregoneria. Per i file STEP il browser scarica un lettore da jsDelivr, solo in quel&nbsp;momento</p>
       <div class="card est">
         <!-- Colonna sinistra: caricamento + anteprima 3D -->
         <div class="est__view">
@@ -1451,7 +1469,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
             </div>
             <a class="btn btn--primary js-mail" id="est-wa" href="mailto:zirgiangi@gmail.com" hidden data-mail-msg="">Mandamelo via email</a>
           </div>
-          <p class="est__disclaimer">Stima indicativa, calcolata dalla geometria del file. Il prezzo finale te lo confermo via email dopo aver preparato la stampa in Bambu Studio</p>
+          <p class="est__disclaimer">Stima indicativa, calcolata dalla geometria del file. Il prezzo finale te lo confermo via email dopo aver preparato la stampa in Bambu Studio. Se premi «Mandamelo via email», il file viene caricato in una cartella privata del mio Google Drive (<a href="privacy.html">privacy</a>)</p>
         </div>
       </div>
       </div>
@@ -1463,7 +1481,7 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
     <div class="wrap">
       <div class="section__head reveal">
         <span class="eyebrow">Come funziona</span>
-        <h2 id="come-title"><span class="t-pieno">Quattro regole</span><br>Tutto qui</h2>
+        <h2 id="come-title"><span class="t-pieno">Cinque regole</span><br>Tutto qui</h2>
       </div>
 
       <ol class="steps">
@@ -1487,21 +1505,44 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
           <svg class="step__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20a11 11 0 1 0 3.2-7.8"/><path d="M10 6v7h7"/></svg>
           <p>Se il pezzo non è conforme, lo rifaccio a costo zero</p>
         </li>
+        <li class="card step reveal">
+          <!-- icona: ricevuta -->
+          <svg class="step__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5h20v30l-3.3-2.5L23.3 35 20 32.5 16.7 35l-3.4-2.5L10 35Z"/><path d="M15 13h10M15 19h10M15 25h6"/></svg>
+          <p>Lavoro con prestazione occasionale: niente IVA, ti rilascio una ricevuta. Se sei un'azienda, c'è la ritenuta d'acconto del 20%</p>
+        </li>
       </ol>
     </div>
   </section>
 
-  <!-- ============ 7. CTA FINALE ============ -->
-  <section class="section final" aria-labelledby="final-title">
-    <div class="wrap reveal">
-      <h2 id="final-title">Hai un'idea<span class="hang">?</span><br><span class="t-pieno">Stampiamola</span></h2>
-      <p>Mandami un file, una foto o anche solo due righe. Ti rispondo io</p>
-      <a class="btn btn--primary js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao! Ho un'idea da stampare in 3D.">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
-        Scrivimi una email
-      </a>
-    </div>
-  </section>
+  <!-- ============ 7. CTA FINALE + COLLABORATORI ============ -->
+  <div class="finals">
+    <section class="section final" aria-labelledby="final-title">
+      <div class="wrap reveal">
+        <h2 id="final-title">Hai un'idea<span class="hang">?</span><br><span class="t-pieno">Stampiamola</span></h2>
+        <p>Mandami un file, una foto o anche solo due righe. Ti rispondo io</p>
+        <a class="btn btn--primary js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao! Ho un'idea da stampare in 3D.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          Scrivimi una email
+        </a>
+      </div>
+    </section>
+
+    <section class="section final collab" id="collaboratori" aria-labelledby="collab-title">
+      <div class="wrap reveal">
+        <span class="eyebrow">Collaboratori</span>
+        <h2 id="collab-title">Vuoi creare<br><span class="t-pieno">con me<span class="hang">?</span></span></h2>
+        <p>Designer, maker, negozi o altri progetti: se hai un'idea da costruire insieme, parliamone</p>
+        <figure class="collab__card">
+          <img src="img/123fatto.png" alt="Logo di 123fatto" width="240" height="96" loading="lazy" decoding="async" onerror="this.closest('.collab__card').classList.add('is-empty')">
+          <figcaption>123fatto</figcaption>
+        </figure>
+        <a class="btn btn--primary js-mail" href="mailto:zirgiangi@gmail.com" data-mail-msg="Ciao Gian Gabriele! Vorrei collaborare con te.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          Scrivimi una email
+        </a>
+      </div>
+    </section>
+  </div>
 
 </main>
 
@@ -1513,7 +1554,9 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
         <li>Progettazione, finiture e spedizioni non sono incluse nel&nbsp;listino</li>
         <li>Le scorte dei filamenti cambiano spesso: se un colore ti serve davvero, chiedimelo&nbsp;prima</li>
       </ol>
-      <p>Il file che carichi per la stima resta sul tuo dispositivo e non viene inviato da nessuna&nbsp;parte</p>
+      <p>Il file che carichi per la stima resta sul tuo dispositivo. Esce solo se premi «Mandamelo via email»: in quel caso finisce in una cartella privata del mio Google Drive, come spiego nella <a href="privacy.html">privacy</a></p>
+      <p>Lavoro con prestazione occasionale, senza partita IVA: i prezzi sono compensi lordi, senza IVA, e ti rilascio una ricevuta. Se sei un'azienda o un professionista (sostituto d'imposta) sulla ricevuta c'è la ritenuta d'acconto del 20%, che trattieni e versi tu. Sopra i 77,47&nbsp;€ si aggiunge la marca da bollo da 2&nbsp;€</p>
+      <p>Ogni pezzo è fatto su misura per te: per questo non c'è il diritto di recesso (art. 59, lett. c, Codice del Consumo). Se però il pezzo non è conforme a quello che abbiamo concordato, lo rifaccio a costo&nbsp;zero</p>
     </section>
     <nav class="footer__cols" aria-label="Mappa del sito">
       <div>
@@ -1539,14 +1582,21 @@ html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { let
         <h3 class="footer__title">ZRNSTUDIO</h3>
         <ul>
           <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="#collaboratori">Collaboratori</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookie.html">Cookie</a></li>
           <li><span>Pianoro, Bologna</span></li>
         </ul>
       </div>
     </nav>
     <div class="footer__legal">
-      <p>Copyright © <span id="year">2026</span> ZRNSTUDIO di Gian Gabriele Zironi. Tutti i diritti riservati</p>
+      <div class="footer__id">
+        <p>© <span id="year">2026</span> Gian Gabriele Zironi · ZRNSTUDIO è il nome del mio progetto, non un'impresa registrata</p>
+        <p>Prestazione occasionale · nessuna partita IVA<span class="footer__cf" hidden> · C.F. INSERISCI-CODICE-FISCALE</span> · <a href="mailto:zirgiangi@gmail.com">zirgiangi@gmail.com</a></p>
+      </div>
       <ul class="footer__links">
-        <li><a href="#prezzi">Prezzi</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookie.html">Cookie</a></li>
         <li><a href="chi-sono.html">Contatto</a></li>
         <li><span>Italia</span></li>
       </ul>

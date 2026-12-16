@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · ZRNSTUDIO</title>
+<meta name="description" content="Informativa privacy di ZRNSTUDIO: quali dati raccolgo, perché e per quanto.">
+<!-- Tema automatico: il sito segue la modalità chiara/scura del sistema (prefers-color-scheme), senza interruttori -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#050507" media="(prefers-color-scheme: dark)">
+<style>
+/* =========================================================
+   1. VARIABILI — colori, raggi, spaziature
+   ========================================================= */
+:root {
+  /* Colori (light) */
+  --bg: #ffffff;
+  --bg-alt: #f5f5f7;
+  --card: #ffffff;
+  --card-on-alt: #ffffff;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-text: #0066cc;          /* link su sfondo chiaro (AA) */
+  --on-accent: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --track: rgba(0, 0, 0, 0.07);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+
+  /* Badge disponibilità */
+  --ok-bg: #e3f5e8;   --ok-fg: #1a7a37;
+  --low-bg: #fff0e0;  --low-fg: #a64b00;
+  --full-bg: #e5f0fd; --full-fg: #0058b0;
+  --mid-bg: #ececf0;  --mid-fg: #4a4a4f;
+
+  /* Raggi */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-pill: 980px;
+
+  /* Spaziature */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 72px;
+  --section-y: clamp(72px, 12vw, 140px);
+  --gutter: clamp(20px, 5vw, 48px);
+  --maxw: 1080px;
+
+  /* Tipografia */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --h1: clamp(44px, 8vw, 80px);
+  --h2: clamp(36px, 6vw, 64px);
+  --lead: clamp(19px, 2.4vw, 26px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur: 0.8s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --bg-alt: #161617;
+    --card: #1c1c1e;
+    --card-on-alt: #232325;
+    --text: #f5f5f7;
+    --text-2: #a1a1a6;
+    --line: rgba(255, 255, 255, 0.14);
+    --accent-text: #2997ff;
+    --nav-bg: rgba(22, 22, 23, 0.72);
+    --track: rgba(255, 255, 255, 0.12);
+    --shadow: none;
+    --ok-bg: rgba(48, 209, 88, 0.16);   --ok-fg: #4cd964;
+    --low-bg: rgba(255, 159, 10, 0.16); --low-fg: #ffb340;
+    --full-bg: rgba(41, 151, 255, 0.16);--full-fg: #64b5ff;
+    --mid-bg: rgba(255, 255, 255, 0.1); --mid-fg: #d1d1d6;
+  }
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 56px; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+p { margin: 0; }
+
+/* Focus visibile per tastiera */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 200;
+  background: var(--accent); color: var(--on-accent);
+  padding: 10px 16px; border-radius: var(--r-pill); font-weight: 600;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: var(--section-y) 0; }
+.section--alt { background: var(--bg-alt); }
+.section__head { text-align: center; max-width: 760px; margin: 0 auto var(--s-6); }
+.section__head h2 { font-size: var(--h2); }
+.section__head p { margin-top: var(--s-2); font-size: var(--lead); color: var(--text-2); line-height: 1.3; }
+.eyebrow { display: block; font-size: 17px; font-weight: 600; color: var(--text-2); margin-bottom: var(--s-1); letter-spacing: -0.01em; }
+
+/* Logo SVG */
+.logo { display: block; height: auto; color: var(--text); }
+.logo--nav { width: 116px; }
+.logo--footer { width: 96px; color: var(--text); opacity: 0.85; }
+.hero__mark.logo { width: clamp(180px, 28vw, 260px); margin: 0 auto var(--s-4); }
+
+/* =========================================================
+   3. BOTTONI
+   ========================================================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 12px 24px;
+  border-radius: var(--r-pill); border: 1px solid transparent;
+  font: inherit; font-size: 17px; font-weight: 500; letter-spacing: -0.01em;
+  cursor: pointer; text-decoration: none;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.btn:hover { text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:hover { background: var(--accent-hover); }
+.btn--ghost { color: var(--accent-text); border-color: currentColor; background: transparent; }
+.btn--ghost:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+
+/* =========================================================
+   4. NAVBAR (sticky, vetro)
+   ========================================================= */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__inner { display: flex; align-items: center; justify-content: space-between; height: 48px; gap: var(--s-2); }
+.nav__brand { display: inline-flex; align-items: center; padding: 6px 0; color: var(--text); }
+.nav__brand:hover { text-decoration: none; }
+.nav__links { display: flex; gap: clamp(12px, 3vw, 28px); list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+.nav__links::-webkit-scrollbar { display: none; }
+.nav__links a { font-size: 13px; color: var(--text); opacity: 0.8; white-space: nowrap; padding: 6px 0; display: inline-block; }
+.nav__links a:hover { opacity: 1; text-decoration: none; }
+.nav__links a[aria-current="true"] { opacity: 1; color: var(--accent-text); }
+@media (max-width: 640px) {
+  .nav__links .hide-sm { display: none; }
+}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero { text-align: center; padding: clamp(80px, 14vw, 160px) 0 clamp(72px, 10vw, 120px); }
+.hero h1 { font-size: var(--h1); }
+.hero__sub { margin: var(--s-3) auto 0; max-width: 620px; font-size: var(--lead); color: var(--text-2); line-height: 1.3; }
+/* "Giangi" nel sottotitolo: passandoci sopra la faccia spunta da dietro la parola e fa una domanda */
+.hero__sub { margin-top: 64px; }
+.giangi { position: relative; display: inline-block; color: var(--text); cursor: pointer; outline: none; }
+.peek { position: absolute; left: 50%; bottom: 82%; display: block; width: 0; height: 0; text-decoration: none; }
+.peek:hover { text-decoration: none; }
+.peek__face {
+  position: absolute; left: -24px; bottom: -6px; width: 48px; height: 62px; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 16px); mask-image: linear-gradient(to top, transparent 0, #000 16px);
+}
+.peek__face img {
+  position: absolute; left: 4px; bottom: 2px; width: 40px; height: auto;
+  transform: translateY(110%);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;          /* all'uscita torna giù dopo il fumetto */
+}
+.peek__bubble {
+  position: absolute; left: 26px; bottom: 34px; white-space: nowrap; pointer-events: none;
+  padding: 7px 13px; border-radius: 18px; font-size: 15px; font-weight: 500; line-height: 1.2; letter-spacing: 0;
+  color: #fff; background: var(--accent); box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
+  transform-origin: 0% 100%; transform: translate(-18px, 44px) scale(0.2); opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, filter 0.2s ease;
+}
+.peek__bubble::before {             /* codina del fumetto, stile iMessage */
+  content: ""; position: absolute; left: -5px; bottom: 0; width: 16px; height: 14px;
+  background: var(--accent); border-bottom-right-radius: 14px 12px;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.peek--flip .peek__bubble { left: auto; right: 26px; transform-origin: 100% 100%; transform: translate(18px, 44px) scale(0.2); }
+.peek--flip .peek__bubble::before { left: auto; right: -5px; transform: scaleX(-1); }
+/* aperto: in hover, col focus da tastiera o col tap su touch */
+.giangi:hover .peek__face img, .giangi:focus-visible .peek__face img, .giangi:has(.peek:focus-visible) .peek__face img, .giangi.is-open .peek__face img {
+  transform: translateY(0); transition: transform 0.75s cubic-bezier(0.3, 1.18, 0.4, 1) 0s;
+}
+.giangi:hover .peek__face, .giangi:focus-visible .peek__face, .giangi:has(.peek:focus-visible) .peek__face, .giangi.is-open .peek__face { pointer-events: auto; }
+.giangi:hover .peek__bubble, .giangi:focus-visible .peek__bubble, .giangi:has(.peek:focus-visible) .peek__bubble, .giangi.is-open .peek__bubble {
+  transform: translate(0, 0) scale(1); opacity: 1; pointer-events: auto;
+  transition: transform 0.7s cubic-bezier(0.3, 1.18, 0.4, 1) 0.2s, opacity 0.35s ease 0.2s, filter 0.2s ease;
+}
+.peek__bubble:hover { filter: brightness(1.1); }
+@media (prefers-reduced-motion: reduce) {
+  .peek__face img, .peek__bubble { transition-duration: 0.01s !important; }
+}
+.hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); margin-top: var(--s-5); }
+
+/* =========================================================
+   6. LA MACCHINA
+   ========================================================= */
+.machine__img { margin: 0 auto var(--s-6); max-width: min(480px, 80vw); }
+.machine__img img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.10)); }
+@media (prefers-color-scheme: dark) { .machine__img img { filter: drop-shadow(0 30px 50px rgba(0,0,0,0.6)); } }
+/* Segnaposto immagine: evidente, da sostituire */
+.placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  text-align: center; padding: var(--s-3);
+  border: 2px dashed var(--accent); border-radius: var(--r-lg);
+  background: repeating-linear-gradient(45deg, transparent 0 14px, var(--track) 14px 28px);
+  color: var(--text-2); font-size: 15px;
+}
+.placeholder strong { color: var(--text); font-size: 17px; }
+.placeholder code { font-size: 13px; background: var(--card); padding: 2px 8px; border-radius: 6px; color: var(--text); }
+
+/* Specifiche della macchina: un'unica card a righe */
+.specs { max-width: 820px; margin: 0 auto; padding: 8px clamp(22px, 4vw, 44px); }
+.spec {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 24px; padding: clamp(20px, 3vw, 28px) 0;
+}
+.spec + .spec { border-top: 1px solid var(--line); }
+/* prima e ultima riga senza spazio extra: margini sopra/sotto uguali a quelli laterali */
+.specs .spec:first-child { padding-top: 0; }
+.specs .spec:last-child { padding-bottom: 0; }
+.spec__label { flex: 1 1 140px; font-size: clamp(17px, 2vw, 21px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.spec__label span { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--text-2); letter-spacing: -0.01em; }
+.spec__value {
+  flex: 0 0 auto; margin: 0 0 0 auto; text-align: right; white-space: nowrap;
+  font-size: clamp(32px, 6vw, 52px); font-weight: 600; letter-spacing: -0.035em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.spec__value small { font-size: 0.42em; font-weight: 600; letter-spacing: -0.01em; margin-left: 6px; color: var(--text-2); }
+@media (max-width: 380px) { .spec__value { font-size: 25px; } .specs { padding-left: 18px; padding-right: 18px; } }
+
+/* =========================================================
+   7. UGELLI
+   ========================================================= */
+.cards-2 { display: grid; gap: var(--s-3); grid-template-columns: 1fr; }
+@media (min-width: 760px) { .cards-2 { grid-template-columns: 1fr 1fr; } }
+.card {
+  background: var(--card); border-radius: var(--r-lg); padding: clamp(28px, 4vw, 44px);
+  box-shadow: var(--shadow);
+}
+.section--alt .card { background: var(--card-on-alt); }
+.nozzle__size { font-size: clamp(44px, 6vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1; }
+.nozzle__type { margin-top: var(--s-2); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+.nozzle__text { margin-top: var(--s-1); color: var(--text-2); }
+
+.speed { margin-top: var(--s-3); }
+.speed h3 { font-size: 21px; letter-spacing: -0.02em; margin-bottom: var(--s-3); }
+.speed__row { display: grid; grid-template-columns: 44px 1fr 40px; align-items: center; gap: var(--s-2); }
+.speed__row + .speed__row { margin-top: var(--s-2); }
+.speed__name { font-weight: 600; }
+.speed__val { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 12px; border-radius: var(--r-pill); background: var(--track); overflow: hidden; }
+.bar__fill {
+  height: 100%; width: 0; border-radius: inherit; background: var(--accent);
+  transition: width 1.4s var(--ease);
+}
+.speed.is-visible .bar__fill { width: var(--w); }
+
+/* =========================================================
+   8. MATERIALI
+   ========================================================= */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1); margin-bottom: var(--s-5); }
+.chip {
+  min-height: 40px; padding: 8px 18px; border-radius: var(--r-pill);
+  border: 1px solid var(--line); background: transparent; color: var(--text);
+  font: inherit; font-size: 15px; cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.chip:hover { border-color: var(--text-2); }
+.chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.materials { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 156px), 1fr)); list-style: none; margin: 0; padding: 0; }
+.mat { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: var(--s-4) var(--s-3); }
+@media (max-width: 520px) {
+  .materials { gap: 12px; }
+  .mat { padding: 20px 16px; }
+  .mat__name { font-size: 17px; }
+  .spool { width: 56px; height: 56px; -webkit-mask: radial-gradient(circle, transparent 0 10px, #000 11px); mask: radial-gradient(circle, transparent 0 10px, #000 11px); }
+}
+.mat[hidden] { display: none; }
+.spool {
+  width: 72px; height: 72px; border-radius: 50%; margin-bottom: var(--s-2);
+  background: var(--c);
+  /* foro centrale della bobina */
+  -webkit-mask: radial-gradient(circle, transparent 0 13px, #000 14px);
+  mask: radial-gradient(circle, transparent 0 13px, #000 14px);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+}
+.spool--light { box-shadow: inset 0 0 0 1.5px rgba(0,0,0,0.18); }
+.spool--clear {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), transparent 45%),
+    linear-gradient(135deg, rgba(200,215,225,0.55), rgba(160,175,190,0.35));
+  box-shadow: inset 0 0 0 1.5px rgba(120,130,140,0.35);
+}
+.mat__name { font-size: 19px; overflow-wrap: anywhere; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.mat__brand { font-size: 14px; color: var(--text-2); }
+.mat__note { font-size: 14px; color: var(--text-2); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: var(--s-2); }
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 600; letter-spacing: -0.005em;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.badge--good { background: var(--ok-bg); color: var(--ok-fg); }
+.badge--low  { background: var(--low-bg); color: var(--low-fg); }
+.badge--full { background: var(--full-bg); color: var(--full-fg); }
+.badge--half, .badge--sealed { background: var(--mid-bg); color: var(--mid-fg); }
+/* Barre di scorta (una per bobina) */
+.stocks { width: 100%; display: grid; gap: 12px; margin-top: auto; padding-top: var(--s-2); }
+.stock__top { display: flex; align-items: baseline; gap: 6px; }
+.stock__pct { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
+.stock__pct-label { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.stock .badge { margin-top: 10px; line-height: 1.25; border-radius: 10px; max-width: 100%; }
+.stock .badge::before { flex: none; }
+.stock__bar { height: 8px; margin-top: 8px; border-radius: var(--r-pill); background: var(--track); overflow: hidden; }
+.stock__fill {
+  height: 100%; width: 0; border-radius: inherit; background: var(--c);
+  transition: width 1.2s var(--ease);
+}
+.mat.is-visible .stock__fill { width: var(--w); }
+.stock__fill--light { background: #d1d1d6; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+.stock__fill--clear { background: linear-gradient(90deg, rgba(160,175,190,0.55), rgba(200,215,225,0.8)); box-shadow: inset 0 0 0 1px rgba(120,130,140,0.35); }
+@media (prefers-color-scheme: dark) { .stock__fill--dark { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); } }
+.badges { margin-top: 0; padding-top: 0; }
+.materials__empty { text-align: center; color: var(--text-2); margin-top: var(--s-3); }
+
+/* =========================================================
+   9. PREZZI
+   ========================================================= */
+.segmented {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  position: relative; padding: 2px; border-radius: 10px;
+  background: var(--track); border: 0; margin: 0;
+}
+.segmented legend { position: absolute; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented label {
+  position: relative; z-index: 1;
+  min-width: 112px; min-height: 36px; padding: 7px 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 500; cursor: pointer; border-radius: 8px;
+  color: var(--text); transition: color 0.2s var(--ease);
+}
+.segmented input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 1px; }
+.segmented__thumb {
+  position: absolute; top: 2px; bottom: 2px; left: 2px;
+  width: calc((100% - 4px) / var(--n, 2));
+  border-radius: 8px; background: var(--card);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12), 0 3px 1px rgba(0,0,0,0.04);
+  transform: translateX(calc(100% * var(--i, 0)));
+  transition: transform 0.3s var(--ease);
+}
+@media (prefers-color-scheme: dark) { .spool, .spool--light { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.22); } }
+@media (prefers-color-scheme: dark) { .segmented__thumb { background: #636366; } }
+
+.pricing__switch { text-align: center; margin-bottom: var(--s-3); }
+.pricing__desc { text-align: center; color: var(--text-2); font-size: 19px; min-height: 1.5em; margin-bottom: var(--s-4); }
+
+.table-card { padding: clamp(8px, 2vw, 16px) clamp(20px, 4vw, 44px); max-width: 820px; margin: 0 auto; }
+.price-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.price-table caption { text-align: left; }
+.price-table th, .price-table td { padding: 18px 0; text-align: right; }
+.price-table th:first-child, .price-table td:first-child { text-align: left; }
+.price-table thead th { font-size: 14px; font-weight: 500; color: var(--text-2); padding-top: 22px; }
+.price-table tbody tr { border-top: 1px solid var(--line); }
+.price-table tbody th { font-weight: 400; }
+.price-table td { font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
+.price-table td.quote { font-size: 17px; font-weight: 500; color: var(--text-2); letter-spacing: -0.01em; line-height: 1.2; }
+.price-table td + td, .price-table th + th { padding-left: 16px; }
+/* Schermi stretti (iPhone): "da concordare" va su due righe e il font scende un po' */
+@media (max-width: 560px) {
+  .price-table td.quote { font-size: 15px; }
+  .price-table td.quote .q { display: block; }
+  .price-table td { font-size: 22px; }
+}
+/* iPhone piccoli (SE, mini): righe e intestazioni su una riga sola */
+@media (max-width: 380px) {
+  .price-table th { white-space: nowrap; }
+  .price-table tbody th { font-size: 15px; }
+  .price-table thead th { font-size: 12px; }
+  .price-table td { font-size: 20px; }
+  .price-table td.quote { font-size: 14px; }
+  .price-table td + td, .price-table th + th { padding-left: 10px; }
+}
+.price-table tbody { transition: opacity 0.25s var(--ease); }
+.price-table.is-switching tbody { opacity: 0; }
+
+/* Calcolatore */
+.calc { max-width: 820px; margin: var(--s-5) auto 0; }
+.calc h3 { font-size: 28px; letter-spacing: -0.025em; }
+.calc__intro { color: var(--text-2); margin-top: 6px; }
+.calc__grid { display: grid; gap: var(--s-3); margin-top: var(--s-4); grid-template-columns: 1fr; }
+@media (min-width: 760px) { .calc__grid { grid-template-columns: 1fr 1fr; } }
+.field { border: 0; padding: 0; margin: 0; min-width: 0; }
+.field legend, .field > label { display: block; font-size: 14px; font-weight: 600; color: var(--text-2); margin-bottom: 10px; padding: 0; }
+.field--full { grid-column: 1 / -1; }
+.hours { display: flex; align-items: center; gap: var(--s-2); }
+.hours input[type="range"] { flex: 1; accent-color: var(--accent); height: 28px; }
+.hours output { min-width: 72px; text-align: right; font-weight: 600; font-size: 21px; font-variant-numeric: tabular-nums; }
+.calc__result {
+  margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3);
+}
+.calc__label { font-size: 14px; color: var(--text-2); }
+.calc__price { font-size: clamp(44px, 7vw, 64px); font-weight: 600; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+.calc__price.is-quote { font-size: clamp(30px, 5vw, 44px); }
+.calc__hint { font-size: 14px; color: var(--text-2); margin-top: 6px; }
+
+/* =========================================================
+   10. COME FUNZIONA
+   ========================================================= */
+.steps { display: grid; gap: var(--s-3); grid-template-columns: 1fr; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.step__icon { width: 40px; height: 40px; color: var(--accent-text); margin-bottom: var(--s-3); }
+.step p { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+
+/* =========================================================
+   11. CTA FINALE + FOOTER
+   ========================================================= */
+.final { text-align: center; }
+.final h2 { font-size: var(--h1); }
+.final p { margin: var(--s-3) auto var(--s-5); color: var(--text-2); font-size: var(--lead); max-width: 560px; line-height: 1.3; }
+
+.footer { background: var(--bg-alt); color: var(--text-2); font-size: 12px; padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1); }
+.footer__inner { align-items: center; }
+
+/* =========================================================
+   12. BANNER PLACEHOLDER (sparisce quando imposti il numero)
+   ========================================================= */
+.dev-banner {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 150;
+  width: min(560px, calc(100% - 24px));
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; border-radius: var(--r-md);
+  background: #1d1d1f; color: #f5f5f7; font-size: 14px; line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.dev-banner code { background: rgba(255,255,255,0.14); padding: 1px 6px; border-radius: 5px; }
+.dev-banner button { margin-left: auto; flex: none; background: transparent; border: 0; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+
+/* =========================================================
+   13. ANIMAZIONI (fade / slide-up)
+   ========================================================= */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   14. LIQUID GLASS
+   Strato finale: trasforma superfici, navbar e controlli in
+   vetro traslucido. Tutti i valori sono nelle variabili --glass-*.
+   ========================================================= */
+:root {
+  --glass-bg: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.38) 100%);
+  --glass-bg-strong: linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.58) 100%);
+  --glass-border: rgba(255,255,255,0.75);
+  --glass-hi: rgba(255,255,255,0.95);       /* riflesso sul bordo superiore */
+  --glass-lo: rgba(255,255,255,0.30);       /* riflesso debole in basso */
+  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-tint-blue: rgba(0, 113, 227, 0.14);
+  /* macchie di colore dello sfondo */
+  --blob-1: rgba(0, 113, 227, 0.34);
+  --blob-2: rgba(244, 122, 32, 0.26);
+  --blob-3: rgba(52, 199, 89, 0.24);
+  --blob-4: rgba(175, 82, 222, 0.24);
+  --bg: #f4f5f8;
+  --track: rgba(29, 29, 31, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: linear-gradient(180deg, rgba(58,58,62,0.55) 0%, rgba(36,36,40,0.45) 100%);
+    --glass-bg-strong: linear-gradient(180deg, rgba(64,64,70,0.72) 0%, rgba(40,40,46,0.62) 100%);
+    --glass-border: rgba(255,255,255,0.14);
+    --glass-hi: rgba(255,255,255,0.22);
+    --glass-lo: rgba(255,255,255,0.05);
+    --glass-shadow: 0 10px 40px rgba(0,0,0,0.45);
+    --glass-tint-blue: rgba(41, 151, 255, 0.22);
+    --blob-1: rgba(10, 132, 255, 0.30);
+    --blob-2: rgba(255, 149, 0, 0.16);
+    --blob-3: rgba(48, 209, 88, 0.14);
+    --blob-4: rgba(191, 90, 242, 0.20);
+    --bg: #050507;
+    --track: rgba(255,255,255,0.12);
+  }
+}
+
+/* Sfondo: macchie di colore molto sfocate, fisse dietro al vetro */
+body { background: var(--bg); }
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 18%, var(--blob-1), transparent 70%),
+    radial-gradient(34vmax 34vmax at 88% 22%, var(--blob-2), transparent 70%),
+    radial-gradient(40vmax 40vmax at 78% 82%, var(--blob-3), transparent 70%),
+    radial-gradient(36vmax 36vmax at 18% 86%, var(--blob-4), transparent 70%);
+  filter: blur(40px);
+}
+.section--alt { background: transparent; }
+
+/* Ricetta vetro, condivisa */
+.card, .nav__inner, .chip, .segmented, .btn--ghost, .footer__inner, .dev-banner, .stock__bar, .bar {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.card {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 32px;
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), var(--glass-shadow);
+}
+.section--alt .card { background: var(--glass-bg); }
+/* riflesso morbido nella parte alta della card */
+.card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 38%);
+  opacity: 0.7;
+}
+@media (prefers-color-scheme: dark) { .card::before { opacity: 0.18; } }
+.card > * { position: relative; }
+
+/* Navbar: capsula di vetro flottante */
+html { scroll-padding-top: 84px; }
+.nav {
+  background: transparent; border-bottom: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  padding: 12px 12px 0; pointer-events: none;
+}
+.nav__inner {
+  pointer-events: auto;
+  max-width: calc(var(--maxw) - 2 * var(--gutter) + 40px);
+  height: 52px; padding: 0 22px; border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+@media (max-width: 640px) { .nav__inner { padding: 0 18px; height: 48px; } }
+@media (max-width: 420px) { .nav__links .hide-xs { display: none; } }
+
+/* Bottoni */
+.btn--primary {
+  background: linear-gradient(180deg, #1a86f0 0%, #0071e3 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), inset 0 -1px 0 rgba(0,0,0,0.12), 0 6px 18px rgba(0,113,227,0.30);
+}
+.btn--primary:hover { background: linear-gradient(180deg, #2a90f3 0%, #0077ed 100%); }
+.btn--ghost {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+.btn--ghost:hover { background: var(--glass-tint-blue); border-color: var(--glass-border); color: var(--accent-text); }
+
+/* Filtri a pillola */
+.chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 8px rgba(15,23,42,0.05);
+}
+.chip:hover { border-color: var(--glass-border); background: var(--glass-bg-strong); }
+.chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #1a86f0 0%, #0071e3 100%);
+  color: #fff; border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px rgba(0,113,227,0.28);
+}
+
+/* Segmented control di vetro */
+.segmented {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill); padding: 3px;
+  box-shadow: inset 0 1px 2px rgba(15,23,42,0.06), inset 0 1px 0 var(--glass-hi);
+}
+.segmented label { border-radius: var(--r-pill); }
+.segmented__thumb {
+  top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n, 2));
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 4px 12px rgba(15,23,42,0.12);
+}
+@media (prefers-color-scheme: dark) { .segmented__thumb { background: rgba(120,120,128,0.55); } }
+
+/* Barre: binario di vetro */
+.bar, .stock__bar { background: var(--track); box-shadow: inset 0 1px 2px rgba(15,23,42,0.08); }
+.bar__fill { background: linear-gradient(90deg, #4aa3ff, #0071e3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
+.stock__fill { box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); }
+
+/* Badge un po' traslucidi */
+.badge { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); }
+
+/* Tabella: separatori più leggeri sul vetro */
+.price-table tbody tr { border-top-color: rgba(29,29,31,0.08); }
+@media (prefers-color-scheme: dark) { .price-table tbody tr { border-top-color: rgba(255,255,255,0.10); } }
+
+/* Foto stampante: ombra più morbida, come appoggiata */
+.machine__img img { filter: drop-shadow(0 40px 50px rgba(15,23,42,0.16)); }
+
+/* Footer: barra di vetro */
+.footer { background: transparent; border-top: 0; padding: var(--s-3) 0 var(--s-4); }
+.footer__inner {
+  padding: 16px 24px; border-radius: var(--r-pill);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+
+/* Banner placeholder di vetro scuro */
+.dev-banner { background: rgba(29,29,31,0.78); border: 1px solid rgba(255,255,255,0.14); }
+
+
+
+/* Hero: alone luminoso dietro al titolo */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; left: 50%; top: 45%; width: min(900px, 120vw); height: 420px;
+  transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, var(--glass-tint-blue), transparent);
+  filter: blur(30px);
+}
+
+/* CTA finale: grande pannello di vetro */
+.final .wrap {
+  position: relative; max-width: 920px;
+  padding: clamp(56px, 9vw, 96px) clamp(24px, 6vw, 72px);
+  border-radius: 40px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+@media (max-width: 1000px) { .final .wrap { margin: 0 var(--gutter); } }
+
+/* Icone delle regole dentro una piccola bolla di vetro */
+.step__icon {
+  width: 56px; height: 56px; padding: 12px; border-radius: 18px;
+  background: var(--glass-tint-blue); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+
+/* Niente scroll orizzontale da aloni e sfondi */
+html, body { overflow-x: clip; }
+.hero { overflow-x: clip; }
+/* L'attributo hidden deve vincere su display dei bottoni */
+[hidden] { display: none !important; }
+/* In dark le macchie di colore un po' più presenti */
+@media (prefers-color-scheme: dark) {
+  :root { --blob-1: rgba(10,132,255,0.42); --blob-2: rgba(255,149,0,0.24); --blob-3: rgba(48,209,88,0.22); --blob-4: rgba(191,90,242,0.30); }
+}
+
+/* =========================================================
+   15. STIMA DAL FILE (STL / 3MF / OBJ / STEP)
+   ========================================================= */
+.est { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); padding: clamp(20px, 3vw, 36px); }
+@media (min-width: 900px) { .est { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; } }
+.est__view { position: relative; min-width: 0; }
+.est__stage { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+.drop, .est__canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; }
+.drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  text-align: center; padding: 24px; cursor: pointer;
+  border: 2px dashed rgba(0, 113, 227, 0.45); background: var(--glass-tint-blue);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.drop:hover { border-color: var(--accent); }
+.drop.is-over { border-style: solid; border-color: var(--accent); background: rgba(0, 113, 227, 0.22); transform: scale(0.985); }
+.drop svg { width: 52px; height: 52px; color: var(--accent-text); }
+.drop strong { font-size: 21px; letter-spacing: -0.02em; }
+.drop span { color: var(--text-2); font-size: 15px; }
+.est__input:focus-visible + .est__stage .drop { outline: 3px solid var(--accent); outline-offset: 3px; }
+.est__canvas {
+  display: block; touch-action: none; cursor: grab;
+  border: 1px solid var(--glass-border);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0.08));
+}
+.est__canvas:active { cursor: grabbing; }
+@media (prefers-color-scheme: dark) { .est__canvas { background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.08), rgba(255,255,255,0.01)); } }
+.est__hint3d { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 12px; color: var(--text-2); pointer-events: none; }
+.est__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.est__file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15px; }
+.btn--small { min-height: 36px; padding: 6px 16px; font-size: 15px; flex: none; }
+.est__sample { margin-top: 12px; padding: 8px 0; background: none; border: 0; font: inherit; font-size: 15px; color: var(--accent-text); cursor: pointer; }
+.est__sample:hover { text-decoration: underline; }
+.est__status { min-height: 1.4em; margin-top: 6px; font-size: 14px; color: var(--text-2); }
+.est__status.is-error { color: var(--low-fg); font-weight: 600; }
+
+.est__panel { min-width: 0; }
+.est__opts { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 560px) { .est__opts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.est__opts .field--full { grid-column: 1 / -1; }
+.segmented--fill { display: grid; width: 100%; }
+.segmented--fill label { min-width: 0; padding: 7px 6px; }
+.segmented input:disabled + label { opacity: 0.35; cursor: not-allowed; }
+.input {
+  width: 100%; min-height: 40px; padding: 8px 12px;
+  font: inherit; font-size: 16px; /* 16px: niente zoom automatico su iPhone */
+  color: var(--text); background: var(--glass-bg-strong);
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.est__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.est__mini { display: block; font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
+.est__note-inline { margin-top: 8px; font-size: 13px; color: var(--text-2); }
+
+.est__auto { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; vertical-align: 1px; background: var(--glass-tint-blue); color: var(--accent-text); }
+/* Interruttore stile iOS */
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; cursor: pointer; }
+.switch span { font-size: 15px; }
+.switch input {
+  appearance: none; -webkit-appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
+  width: 51px; height: 31px; border-radius: 31px; background: var(--track);
+  transition: background-color 0.25s var(--ease);
+}
+.switch input::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.15), 0 1px 1px rgba(0,0,0,0.16);
+  transition: transform 0.25s var(--ease);
+}
+.switch input:checked { background: #34c759; }
+.switch input:checked::before { transform: translateX(20px); }
+.switch input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.est__stats { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin: 28px 0 0; }
+.est__stats > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--track); }
+.est__stats dt { font-size: 14px; color: var(--text-2); }
+.est__stats dd { margin: 0; text-align: right; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.est__fit { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 15px; font-weight: 500; }
+.est__fit:empty { display: none; }
+.est__fit.is-ok { color: var(--ok-fg); }
+.est__fit.is-bad { color: var(--low-fg); }
+.est__fit svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.est .calc__result { margin-top: 20px; padding-top: 20px; }
+.est__disclaimer { margin-top: 16px; font-size: 13px; color: var(--text-2); line-height: 1.45; }
+
+/* Interruttore principale dei prezzi (Listino / Dal tuo file) */
+.pricing__mode { text-align: center; margin-bottom: var(--s-5); }
+.segmented--lg label { min-width: clamp(132px, 30vw, 180px); min-height: 44px; font-size: 17px; font-weight: 500; }
+.pricing__panel { animation: panelIn 0.45s var(--ease); }
+@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pricing__panel { animation: none; } }
+
+/* iPhone piccoli: in navbar restano solo Prezzi e Chi sono */
+@media (max-width: 360px) { .nav__links .hide-xxs { display: none; } }
+
+/* =========================================================
+   16. NAVBAR: Home con pannello a comparsa (stile apple.com) + Contatto
+   ========================================================= */
+.nav__inner { position: relative; }
+.nav__links { overflow: visible; gap: clamp(18px, 3vw, 28px); }
+.nav__links a[aria-current="page"] { opacity: 1; color: var(--accent-text); }
+.nav__trigger { font-size: 13px; }
+.nav.is-open .nav__trigger { opacity: 1; color: var(--text); }
+
+.flyout {
+  position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 2;
+  border-radius: 28px; overflow: hidden;
+  background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 24px 60px rgba(15, 23, 42, 0.16);
+  -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.99); transform-origin: top center;
+  transition: opacity 0.28s var(--ease), transform 0.36s var(--ease), visibility 0s linear 0.36s;
+  max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain;
+}
+.nav.is-open .flyout { opacity: 1; visibility: visible; transform: none; transition: opacity 0.28s var(--ease), transform 0.36s var(--ease), visibility 0s; }
+.flyout__inner { display: grid; gap: 28px 40px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); padding: 34px 44px 40px; }
+.flyout__title { font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--text-2); margin: 0 0 14px; line-height: 1.3; }
+.flyout ul { list-style: none; margin: 0; padding: 0; }
+.flyout__big li + li { margin-top: 6px; }
+.flyout__big a { display: inline-block; font-size: clamp(22px, 2.4vw, 26px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; color: var(--text); opacity: 1; padding: 2px 0; }
+.flyout__small li + li { margin-top: 10px; }
+.flyout__small a { display: inline-block; font-size: 13px; font-weight: 600; color: var(--text); opacity: 1; padding: 2px 0; }
+.flyout a:hover { color: var(--accent-text); text-decoration: none; }
+.flyout a[aria-current="true"] { color: var(--accent-text); }
+/* Le voci entrano una dopo l'altra, come su apple.com */
+.flyout li { opacity: 0; transform: translateY(-4px); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.nav.is-open .flyout li { opacity: 1; transform: none; }
+.nav.is-open .flyout li:nth-child(2) { transition-delay: 0.03s; } .nav.is-open .flyout li:nth-child(3) { transition-delay: 0.06s; }
+.nav.is-open .flyout li:nth-child(4) { transition-delay: 0.09s; } .nav.is-open .flyout li:nth-child(5) { transition-delay: 0.12s; }
+.nav.is-open .flyout li:nth-child(6) { transition-delay: 0.15s; }
+@media (max-width: 760px) {
+  .flyout__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 26px 26px 30px; }
+  .flyout__col--main { grid-column: 1 / -1; }
+}
+/* Sfondo della pagina sfocato quando il pannello è aperto */
+.nav-scrim {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0;
+  background: rgba(20, 20, 24, 0.18);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  transition: opacity 0.3s var(--ease);
+}
+.menu-open .nav-scrim { opacity: 1; pointer-events: auto; }
+@media (prefers-color-scheme: dark) { .nav-scrim { background: rgba(0, 0, 0, 0.45); } }
+@media (prefers-reduced-motion: reduce) { .flyout, .flyout li, .nav-scrim { transition: none !important; transform: none !important; } }
+
+/* Fallback: browser senza backdrop-filter → vetro più opaco */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-bg: rgba(255,255,255,0.92); --glass-bg-strong: rgba(255,255,255,0.96); }
+  @media (prefers-color-scheme: dark) { :root { --glass-bg: rgba(36,36,40,0.94); --glass-bg-strong: rgba(44,44,48,0.96); } }
+}
+/* Accessibilità: chi riduce la trasparenza vede superfici piene */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-bg: #ffffff; --glass-bg-strong: #ffffff; }
+  body::before { display: none; }
+  .card::before { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+  :root { --glass-bg: #1c1c1e; --glass-bg-strong: #2c2c2e; }
+}
+
+/* =========================================================
+   TIPOGRAFIA: niente vedove (una parola sola sull'ultima riga)
+   ========================================================= */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, dt, figcaption, small, label, .mat__note, .prow__note, .prow__value { text-wrap: pretty; }
+.mat__type, .mat__color { display: block; }
+.nw { white-space: nowrap; }
+.pricing__ask { display: block; margin-bottom: 4px; font-size: 1.15em; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+
+/* =========================================================
+   17. NAVBAR E FOOTER COME SU APPLE.COM
+   ========================================================= */
+html { scroll-padding-top: 60px; }
+/* Barra sottile a tutta larghezza, traslucida, contenuto centrato a 1024 px */
+.nav {
+  padding: 0; pointer-events: auto; border-bottom: 0;
+  background: rgba(250, 250, 252, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.nav__inner {
+  position: static; max-width: 1024px; height: 44px; padding: 0 22px; margin: 0 auto;
+  border-radius: 0; background: transparent; border: 0; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+@media (max-width: 640px) { .nav__inner { height: 48px; padding: 0 16px; } }
+.logo--nav { width: 92px; }
+.nav__links { gap: clamp(24px, 4vw, 40px); }
+.nav__links > li > a { font-size: 12px; font-weight: 400; letter-spacing: -0.01em; color: var(--text); opacity: 0.8; }
+.nav__links > li > a:hover, .nav.is-open .nav__trigger { opacity: 1; color: var(--text); }
+.nav__links > li > a[aria-current="page"], .nav__links > li > a[aria-current="true"] { color: var(--text); opacity: 1; }
+/* Pannello: si apre a tutta larghezza sotto la barra, come il menu di apple.com */
+.flyout {
+  left: 0; right: 0; top: 100%; border-radius: 0; border: 0;
+  background: rgba(250, 250, 252, 0.97); box-shadow: 0 30px 40px -30px rgba(0, 0, 0, 0.12);
+  transform: translateY(-6px);
+}
+.flyout__inner { max-width: 1024px; margin: 0 auto; padding: 40px 22px 64px; }
+@media (max-width: 760px) { .flyout__inner { padding: 28px 22px 40px; } }
+
+/* Footer: testo piccolo grigio, note, colonne di link, riga legale */
+.footer { background: #f5f5f7; border-top: 0; padding: 0; color: #6e6e73; font-size: 12px; line-height: 1.33337; letter-spacing: -0.01em; }
+.footer__wrap { max-width: 1024px; margin: 0 auto; padding: 17px 22px 21px; }
+.footer a { color: #424245; }
+.footer a:hover { text-decoration: underline; color: #1d1d1f; }
+.footer__notes { padding: 17px 0 11px; border-bottom: 1px solid #d2d2d7; }
+.footer__notes p, .footer__notes li { margin: 0 0 0.8em; text-wrap: pretty; }
+.footer__notes ol { margin: 0 0 0.8em; padding-left: 1.6em; }
+.footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; padding: 20px 0 6px; max-width: 760px; }
+.footer__title { margin: 0 0 0.8em; font-size: 12px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.01em; }
+.footer__cols ul { list-style: none; margin: 0 0 24px; padding: 0; }
+.footer__cols li { margin: 0 0 0.8em; }
+.footer__cols li span { color: #6e6e73; }
+.footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 8px; border-top: 1px solid #d2d2d7; }
+.footer__legal p { margin: 0; }
+.footer__id p + p { margin-top: 4px; }
+.footer__legal a { color: inherit; }
+.footer__notes a { color: inherit; text-decoration: underline; }
+.footer__links { display: inline-flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.footer__links li { padding: 0 8px; border-left: 1px solid #d2d2d7; line-height: 1; }
+.footer__links li:first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 734px) {
+  .footer__wrap { padding: 17px 16px 21px; }
+  .footer__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer__legal { flex-direction: column; }
+}
+@media (prefers-color-scheme: dark) {
+  .nav { background: rgba(22, 22, 23, 0.8); }
+  .flyout { background: rgba(22, 22, 23, 0.97); }
+  .footer { background: #1d1d1f; color: #86868b; }
+  .footer a { color: #d2d2d7; }
+  .footer a:hover { color: #f5f5f7; }
+  .footer__title { color: #f5f5f7; }
+  .footer__notes, .footer__legal { border-color: #424245; }
+  .footer__links li { border-color: #424245; }
+  .footer__cols li span { color: #86868b; }
+}
+
+</style>
+<style>
+/* =========================================================
+   PAGINA CONTATTO — come la scheda contatto di iOS, su sfondo chiaro
+   ========================================================= */
+.page-contact::before { display: none; }            /* niente macchie multicolore: qui solo blu */
+.poster { position: relative; padding: 8px var(--gutter) clamp(56px, 8vw, 96px); }
+.poster__wrap { position: relative; max-width: 560px; margin: 0 auto; text-align: center; }
+
+.poster__memoji {
+  position: relative; display: block; width: min(60vw, 300px); height: auto; margin: clamp(28px, 5vw, 48px) auto 22px;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.12));
+}
+.poster__name {
+  font-family: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  font-size: clamp(28px, 8.4vw, 50px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.05; color: var(--text);
+}
+.poster__role { margin-top: 8px; font-size: 19px; font-weight: 500; color: var(--text-2); }
+
+/* Bottoni rotondi in vetro con icone blu */
+.poster__actions { display: flex; justify-content: center; gap: clamp(14px, 4vw, 22px); margin: 26px 0 30px; }
+.pbtn {
+  width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--accent-text); background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.pbtn:hover { text-decoration: none; transform: scale(1.04); }
+.pbtn:active { transform: scale(0.94); }
+.pbtn svg { width: 30px; height: 30px; }
+
+/* Card di vetro con le righe, come l'app Contatti */
+.pcard {
+  position: relative; display: block; text-align: left; margin-top: 14px; border-radius: 26px;
+  color: var(--text); background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.prow { position: relative; display: flex; align-items: center; gap: 14px; padding: 15px 22px; color: inherit; text-decoration: none; }
+.prow > * { position: relative; z-index: 1; }
+/* separatore rientrato, come nelle liste iOS */
+.prow + .prow::after { content: ""; position: absolute; top: 0; left: 22px; right: 22px; height: 1px; background: var(--line); }
+/* forma della riga: invisibile, in hover diventa una "card" che esce dalla card */
+a.prow::before {
+  content: ""; position: absolute; inset: 0; border-radius: 10px;
+  background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+  opacity: 0; transition: opacity 0.25s var(--ease);
+}
+@media (prefers-color-scheme: dark) { a.prow::before { background: #2c2c2e; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); } }
+a.prow:first-child::before { border-top-left-radius: 26px; border-top-right-radius: 26px; }
+a.prow:last-child::before { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
+a.prow:hover { z-index: 2; }
+a.prow:hover::before { opacity: 1; }
+a.prow:hover::after, a.prow:hover + .prow::after { opacity: 0; }
+a.prow, a.pcard { transition: transform 0.25s var(--ease); }
+a.prow:hover, a.pcard:hover { text-decoration: none; transform: scale(1.03); }
+a.prow:active, a.pcard:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { a.prow, a.pcard, a.prow::before { transition: none; } }
+.prow__text { flex: 1; min-width: 0; }
+.prow__label { display: block; font-size: 15px; font-weight: 600; color: var(--text); }
+.prow__value { display: block; margin-top: 2px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); overflow-wrap: anywhere; }
+a.prow .prow__value { color: var(--accent-text); }     /* i valori cliccabili sono blu, come in iOS */
+.prow__note { display: block; margin-top: 3px; font-size: 14px; color: var(--text-2); }
+.prow__icon { flex: none; width: 24px; height: 24px; color: var(--accent-text); }
+.prow__avatar { flex: none; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--glass-border); }
+.prow__thumb { flex: none; width: 56px; height: 56px; object-fit: contain; }
+.prow__single { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--text); }
+.prow__chev { flex: none; width: 14px; height: 22px; color: var(--text-2); }
+/* Mappa navigabile sotto l'indirizzo, come nella scheda Contatti di iOS */
+.pmap { position: relative; height: 230px; margin: 0 12px 12px; border-radius: 18px; overflow: hidden; isolation: isolate;
+  background: #f8f4ec; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06); }
+.pmap__gate { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 20px; text-align: center; background: repeating-linear-gradient(135deg, rgba(0,0,0,0.025) 0 12px, transparent 12px 24px), #f3f0e9; }
+.pmap__gate p { margin: 0; max-width: 34ch; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.pmap__gate a { color: var(--accent-text); }
+@media (prefers-color-scheme: dark) { .pmap__gate { background: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 12px, transparent 12px 24px), #262628; } }
+.pmap .pmap__map { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }  /* più specifico di .maplibregl-map */
+.pmap__map .maplibregl-ctrl-group { border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.pmap__map .maplibregl-ctrl-group button { width: 34px; height: 34px; }
+.pmap__map .maplibregl-ctrl-attrib { font-size: 10px; }
+.pmap__pin { position: relative; width: 30px; height: 40px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3)); }
+.pmap__pin svg { display: block; width: 30px; height: 40px; }
+.pmap__pin span { position: absolute; left: 36px; top: 9px; font-size: 13px; font-weight: 600; color: #1d1d1f; white-space: nowrap;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; }
+.pmap__open { position: absolute; top: 10px; right: 10px; z-index: 5; padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  color: var(--accent-text); background: rgba(255,255,255,0.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15); text-decoration: none; transition: transform 0.2s var(--ease); }
+.pmap__open:hover { text-decoration: none; transform: scale(1.04); }
+.pmap__open:active { transform: scale(0.97); }
+@media (prefers-color-scheme: dark) {
+  .pmap { background: #252527; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .pmap__map .maplibregl-ctrl-group, .pmap__open { background: rgba(44,44,46,0.9); }
+  .pmap__map .maplibregl-ctrl-group button + button { border-top-color: rgba(255,255,255,0.12); }
+  .pmap__map .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1); }
+  .pmap__pin span { color: #f5f5f7; text-shadow: 0 0 2px #000, 0 0 3px #000; }
+}
+@media (prefers-reduced-motion: reduce) { .pmap__open { transition: none; } }
+.pnote { padding: 16px 22px 20px; }
+.pnote p { font-size: 18px; line-height: 1.5; color: var(--text); }
+.pnote p + p { margin-top: 10px; }
+@media (max-width: 420px) { .prow__value { font-size: 18px; } .pbtn { width: 64px; height: 64px; } }
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%232E5E91'/><path transform='translate(80.7 210.1) scale(.3595)' fill='%23fff' d='M28.6658 10.6738H292.991V48.6727L94.9971 207.001H292.991V245H28.6658V207.001L226.66 48.6727H28.6658V10.6738ZM565.553 142.67C588.552 146.336 600.885 161.336 600.885 185.335V245H558.553V195.668C558.553 172.002 552.553 166.002 525.888 166.002H380.892V245H338.227V10.6738H513.221C567.886 10.6738 603.885 31.0065 603.885 81.3383C603.885 113.337 589.552 132.67 565.553 142.67ZM502.222 48.3393H380.892V128.67H502.222C526.554 128.67 558.22 128.67 558.22 88.3381C558.22 48.3393 526.554 48.3393 502.222 48.3393ZM903.941 204.335V10.6738H946.606V245H885.608L697.614 51.3393V245H654.949V10.6738H715.947L903.941 204.335Z'/></svg>">
+<script>
+/* Su dispositivi non Apple: Inter al posto di SF Pro Display (caricato solo lì) */
+(function(){var d=document.documentElement,n=navigator,u=n.userAgentData,p=(u&&u.platform)||n.platform||'';
+var apple=/mac|iphone|ipad|ipod/i.test(p)||/iPhone|iPad|iPod|Macintosh/.test(n.userAgent);
+d.classList.add(apple?'is-apple':'no-sf');
+if(!apple){var l=document.createElement('link');l.rel='stylesheet';l.href='inter.css';document.head.appendChild(l);}})();
+</script>
+<link rel="stylesheet" href="fonts.css">
+<style id="brand-identity">
+/* =========================================================
+   18. BRAND IDENTITY v1.0 — colori, caratteri e logo
+   Ultimo strato: allinea il sito alla brand identity
+   (Nebbia/Notte, Blu Pianoro, atmosfera pastello, Manrope +
+   Monument Extended). Non cambia disposizione né elementi.
+   ========================================================= */
+:root {
+  /* Caratteri: Manrope per i testi, Monument Extended per i titoli
+     (se non è installato si usa Unbounded, che ha proporzioni simili) */
+  --font: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Monument Extended", "Unbounded", "Manrope", -apple-system, sans-serif;
+  --h1: clamp(34px, 6.2vw, 68px);
+  --h2: clamp(28px, 4.4vw, 48px);
+  --lead: clamp(18px, 2.2vw, 22px);
+
+  /* Base: Nebbia, Bianco, Inchiostro */
+  --bg: #f4f5f8;
+  --bg-alt: #eceef2;
+  --card: #ffffff;
+  --card-on-alt: #ffffff;
+  --text: #14171c;
+  --text-2: #5e6672;
+  --line: rgba(20, 23, 28, 0.10);
+  --track: rgba(20, 23, 28, 0.08);
+
+  /* Azione: Blu Pianoro */
+  --accent: #2e5e91;
+  --accent-hover: #244b75;
+  --accent-pressed: #1c3a5b;
+  --accent-text: #2e5e91;
+  --on-accent: #ffffff;
+  --accent-grad: linear-gradient(180deg, #3a6ba0 0%, #2e5e91 100%);
+  --accent-grad-hover: linear-gradient(180deg, #2f5f92 0%, #244b75 100%);
+  --accent-shadow: rgba(46, 94, 145, 0.28);
+
+  /* Semantici morbidi (coppie fondo + testo, contrasto AA) */
+  --ok-bg: #ddf1e3;   --ok-fg: #22603a;
+  --low-bg: #fbe6d6;  --low-fg: #8a4a1c;
+  --full-bg: #ddeaf8; --full-fg: #22507f;
+  --mid-bg: #eceef2;  --mid-fg: #3a4049;
+
+  /* Vetro e atmosfera (Cielo, Pesca, Salvia, Lavanda) */
+  --glass-tint-blue: rgba(46, 94, 145, 0.10);
+  --glass-shadow: 0 8px 32px rgba(20, 23, 28, 0.07), 0 1px 2px rgba(20, 23, 28, 0.04);
+  --blob-1: rgba(198, 220, 244, 0.9);
+  --blob-2: rgba(244, 227, 217, 0.9);
+  --blob-3: rgba(219, 239, 227, 0.9);
+  --blob-4: rgba(235, 224, 245, 0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #050507;
+    --bg-alt: #101217;
+    --card: #171a20;
+    --card-on-alt: #1d2027;
+    --text: #eceef2;
+    --text-2: #a3aab5;
+    --line: rgba(255, 255, 255, 0.12);
+    --track: rgba(255, 255, 255, 0.12);
+
+    --accent: #9cc3ee;
+    --accent-hover: #bad5f3;
+    --accent-pressed: #d6e6f8;
+    --accent-text: #9cc3ee;
+    --on-accent: #14171c;
+    --accent-grad: linear-gradient(180deg, #b0d0f1 0%, #9cc3ee 100%);
+    --accent-grad-hover: linear-gradient(180deg, #c4dcf4 0%, #bad5f3 100%);
+    --accent-shadow: rgba(156, 195, 238, 0.22);
+
+    --ok-bg: rgba(34, 96, 58, 0.38);    --ok-fg: #9fdcb2;
+    --low-bg: rgba(138, 74, 28, 0.38);  --low-fg: #f2bf95;
+    --full-bg: rgba(46, 94, 145, 0.40); --full-fg: #b4d2f2;
+    --mid-bg: rgba(255, 255, 255, 0.10); --mid-fg: #c9ced6;
+
+    --glass-tint-blue: rgba(156, 195, 238, 0.14);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    --blob-1: #1b2a3d;
+    --blob-2: #33261f;
+    --blob-3: #1d2e25;
+    --blob-4: #2a2235;
+  }
+}
+
+/* Caratteri */
+body { font-family: var(--font); letter-spacing: -0.005em; }
+.hero h1, .section__head h2, .final h2 {
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  letter-spacing: 0; line-height: 1.08;
+}
+h3, .nozzle__size, .spec__value, .calc__price, .price-table td, .mat__name, .stock__pct, .flyout__big a { letter-spacing: -0.02em; }
+.eyebrow, .flyout__title {
+  font-family: var(--font-display); font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-text);
+}
+.btn, .chip, .segmented label { font-weight: 600; letter-spacing: 0; }
+
+/* Pulsanti e controlli in Blu Pianoro */
+.btn--primary, .chip[aria-pressed="true"] {
+  background: var(--accent-grad); color: var(--on-accent); border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.10), 0 6px 18px var(--accent-shadow);
+}
+.btn--primary:hover { background: var(--accent-grad-hover); }
+.btn--primary:active { background: var(--accent-pressed); }
+.btn--ghost:hover { color: var(--accent-text); }
+.bar__fill { background: linear-gradient(90deg, #9cc3ee, var(--accent)); }
+@media (prefers-color-scheme: dark) { .bar__fill { background: linear-gradient(90deg, #2e5e91, var(--accent)); } }
+.drop { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.drop.is-over { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.switch input:checked { background: var(--accent); }
+.peek__bubble { color: var(--on-accent); box-shadow: 0 6px 18px var(--accent-shadow); }
+.input { border-radius: 10px; }
+
+/* Barra in alto e pannello: Nebbia traslucida */
+.nav { background: rgba(244, 245, 248, 0.8); }
+.flyout { background: rgba(244, 245, 248, 0.97); }
+
+/* Footer: neutri freddi */
+.footer { background: #eceef2; color: #5e6672; }
+.footer a { color: #3a4049; }
+.footer a:hover { color: #14171c; }
+.footer__title { color: #14171c; }
+.footer__notes, .footer__legal, .footer__links li { border-color: #dee1e7; }
+.footer__cols li span { color: #5e6672; }
+@media (prefers-color-scheme: dark) {
+  .nav { background: rgba(5, 5, 7, 0.78); }
+  .flyout { background: rgba(16, 18, 23, 0.97); }
+  .footer { background: #101217; color: #a3aab5; }
+  .footer a { color: #dee1e7; }
+  .footer a:hover { color: #f4f5f8; }
+  .footer__title { color: #f4f5f8; }
+  .footer__notes, .footer__legal, .footer__links li { border-color: #262a31; }
+  .footer__cols li span { color: #a3aab5; }
+  .segmented__thumb { background: rgba(156, 195, 238, 0.22); }
+}
+@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+  :root { --glass-bg: #171a20; --glass-bg-strong: #1d2027; }
+}
+
+/* Pagina "Chi sono" */
+.poster__name { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; font-size: clamp(24px, 6.4vw, 40px); line-height: 1.1; }
+@media (prefers-color-scheme: dark) { a.prow::before { background: #1d2027; } }
+
+/* Titolo finale: sugli schermi stretti "Stampiamola." deve stare su una riga */
+.final h2 { font-size: clamp(26px, 6.2vw, 68px); }
+
+/* Testi in SF Pro Display (come in origine); i titoli restano in Monument Extended/Unbounded.
+   Titoli "pieno + sottile" come il logo: base sottile, parole chiave piene. */
+:root { --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+body { letter-spacing: -0.022em; }
+.btn, .chip, .segmented label { font-weight: 500; letter-spacing: -0.01em; }
+.hero h1, .section__head h2, .final h2, .poster__name { font-weight: 200; }
+.t-pieno { font-weight: 600; }
+
+/* Dispositivi non Apple: Inter con spaziatura tarata per somigliare a SF Pro Display */
+html.no-sf { --font: "Inter", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html.no-sf body { letter-spacing: -0.026em; font-optical-sizing: auto; font-feature-settings: "kern" 1, "calt" 1; }
+html.no-sf .hero__sub, html.no-sf .section__head p, html.no-sf .final p, html.no-sf .pricing__desc { letter-spacing: -0.03em; }
+html.no-sf .nav__links a, html.no-sf .footer, html.no-sf .flyout__small a, html.no-sf .badge, html.no-sf .mat__brand,
+html.no-sf .mat__note, html.no-sf .calc__hint, html.no-sf .price-table thead th, html.no-sf small { letter-spacing: 0; }
+html.no-sf .spec__value, html.no-sf .nozzle__size, html.no-sf .calc__price { letter-spacing: -0.028em; }
+
+/* =========================================================
+   PAGINA CONTATTO v2 — impaginazione alla Apple (pagine persona, "Contatta Apple", negozi)
+   ========================================================= */
+.ct { --ct-max: 980px; padding: 0 var(--gutter) clamp(56px, 8vw, 96px); }
+.ct > section { max-width: var(--ct-max); margin-left: auto; margin-right: auto; }
+.ct-link { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 500; color: var(--accent-text); text-decoration: none; }
+.ct-link:hover { text-decoration: underline; }
+.ct-chev { width: 7px; height: 12px; flex: none; transform: translateY(0.5px); }
+.ct-h2 { font-family: var(--font-display); font-weight: 200; text-transform: uppercase; letter-spacing: 0; font-size: clamp(24px, 3.6vw, 38px); line-height: 1.1; margin-bottom: clamp(20px, 3vw, 32px); }
+.ct-sec { padding-top: clamp(56px, 8vw, 104px); }
+
+/* 1. Intro */
+.ct-hero { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: clamp(24px, 5vw, 64px); padding-top: clamp(32px, 6vw, 80px); }
+.ct-title { font-family: var(--font-display); font-weight: 200; text-transform: uppercase; letter-spacing: 0; font-size: clamp(30px, 5.6vw, 58px); line-height: 1.06; }
+.ct-lead { margin-top: 14px; font-size: var(--lead); line-height: 1.3; color: var(--text-2); }
+/* correzione ottica: le lettere di Monument Extended hanno spalla a sinistra, il titolo va allineato al testo sotto */
+@media (min-width: 834px) { .ct-title { margin-left: -0.04em; white-space: nowrap; font-size: clamp(30px, 3.3vw, 46px); } }
+.ct-hero__text { align-self: center; }
+.ct-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
+.ct-memoji { display: block; width: min(100%, 360px); height: auto; margin: 0 auto; filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.14)); }
+
+/* 2. Riquadri */
+.ct-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ct-tile, .ct-place, .ct-site {
+  border-radius: 28px; color: var(--text); background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.ct-tile { display: flex; flex-direction: column; gap: 10px; padding: 28px 26px 26px; text-decoration: none; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.ct-tile:hover { text-decoration: none; transform: translateY(-4px) scale(1.01); }
+.ct-tile:active { transform: scale(0.985); }
+.ct-tile:hover .ct-link { text-decoration: underline; }
+.ct-tile__icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; color: var(--accent-text); background: var(--glass-tint-blue); }
+.ct-tile__icon svg { width: 26px; height: 26px; }
+.ct-tile__title { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
+.ct-tile__text { flex: 1; font-size: 16px; line-height: 1.42; color: var(--text-2); overflow-wrap: anywhere; }
+.ct-tile .ct-link { margin-top: 6px; }
+
+/* 3. Dove sono */
+.ct-place { display: grid; grid-template-columns: 0.85fr 1.15fr; overflow: hidden; }
+.ct-place__info { padding: clamp(26px, 3.4vw, 36px); display: flex; flex-direction: column; justify-content: center; }
+.ct-kicker { font-size: 14px; font-weight: 600; color: var(--text-2); }
+.ct-place__name { margin: 6px 0 14px; font-size: clamp(26px, 3.2vw, 34px); font-weight: 600; letter-spacing: -0.02em; }
+.ct-place__info p { margin: 0 0 10px; font-size: 17px; line-height: 1.42; color: var(--text-2); }
+.ct-place__info .ct-link { margin-top: 10px; }
+.ct-place .pmap { height: auto; min-height: 0; margin: 10px; border-radius: 20px; }   /* la mappa prende l'altezza del testo: niente vuoti */
+
+/* 4. Chi sono */
+.ct-bio { display: grid; grid-template-columns: 0.6fr 1.4fr; gap: clamp(16px, 4vw, 56px); align-items: start; }
+.ct-bio__title { margin: 0; }
+.ct-bio__text p { margin: 0 0 1em; font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; color: var(--text); }
+.ct-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(32px, 5vw, 56px) 0 0; border-top: 1px solid var(--line); }
+.ct-spec { position: relative; padding: 26px 20px 4px 0; display: flex; flex-direction: column; gap: 0; }
+.ct-spec + .ct-spec { padding-left: 24px; border-left: 1px solid var(--line); }
+.ct-spec dt { order: 2; margin-top: 8px; font-size: 15px; font-weight: 500; line-height: 1.25; color: var(--text-2); }
+.ct-spec dd { order: 1; margin: 0; font-family: var(--font-display); font-size: clamp(30px, 4.4vw, 48px); font-weight: 400; line-height: 1; letter-spacing: 0; color: var(--text); }
+.ct-spec dd small { font-size: 0.45em; font-weight: 400; }
+.ct-spec__note { order: 3; margin-top: 1px; font-size: 14px; line-height: 1.25; color: var(--text-2); }
+.ct-spec dd.ct-spec__name { font-family: inherit; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.ct-spec--img img { order: 0; width: 56px; height: 56px; object-fit: contain; margin-bottom: 6px; }
+
+/* 5. Chiusura */
+.ct-final { display: flex; justify-content: center; }
+.ct-site { display: flex; align-items: center; gap: 16px; width: min(100%, 520px); padding: 16px 22px; text-decoration: none; transition: transform 0.25s var(--ease); }
+.ct-site:hover { text-decoration: none; transform: scale(1.02); }
+.ct-site:active { transform: scale(0.98); }
+.ct-site img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.ct-site > span { flex: 1; min-width: 0; }
+.ct-site__name { display: block; font-size: 19px; font-weight: 600; color: var(--accent-text); letter-spacing: -0.01em; }
+.ct-site__note { display: block; margin-top: 2px; font-size: 14px; color: var(--text-2); }
+.ct-site .ct-chev { width: 8px; height: 14px; color: var(--text-2); }
+
+
+@media (max-width: 833px) {
+  .ct-hero { grid-template-columns: 1fr; text-align: center; }
+  .ct-hero__media { order: -1; }
+  .ct-memoji { width: min(56vw, 260px); }
+  .ct-lead { margin-left: auto; margin-right: auto; }
+  .ct-hero__actions { justify-content: center; }
+  .ct-tiles { grid-template-columns: 1fr; }
+  .ct-place { grid-template-columns: 1fr; }
+  .ct-place .pmap { order: -1; min-height: 260px; margin: 10px 10px 0; }
+  .ct-bio { grid-template-columns: 1fr; }
+  .ct-specs { grid-template-columns: 1fr; }
+  .ct-spec + .ct-spec { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .ct-spec { padding-bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .ct-tile, .ct-site { transition: none; } }
+</style>
+<style id="pagine-legali">
+/* Privacy e Cookie: stessa griglia della pagina Contatto, testo da leggere */
+.lg { max-width: 760px; margin: 0 auto; padding-top: clamp(32px, 6vw, 80px); }
+.lg .ct-lead { margin-bottom: clamp(28px, 4vw, 44px); }
+.lg h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin: clamp(32px, 4vw, 44px) 0 10px; }
+.lg p, .lg li { font-size: 17px; line-height: 1.5; color: var(--text); }
+.lg p { margin: 0 0 0.9em; }
+.lg ul { margin: 0 0 0.9em; padding-left: 1.2em; }
+.lg li { margin: 0 0 0.5em; }
+.lg a { color: var(--accent-text); }
+.lg .lg-box { margin: 0 0 12px; padding: 22px 24px; border-radius: 24px; background: var(--glass-bg); border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.lg .lg-box h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.lg .lg-box p { margin: 0 0 0.4em; color: var(--text-2); font-size: 16px; }
+.lg .lg-box p:last-child { margin: 0; }
+.lg small { display: block; margin-top: 40px; font-size: 13px; color: var(--text-2); }
+</style>
+</head>
+<body class="no-js page-contact">
+
+<!-- Logo ZRNSTUDIO (SVG originale, colore = currentColor: si adatta a chiaro/scuro) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="zrn-logo" viewBox="0 0 2602 304"><path d="M28.6658 10.6738H292.991V48.6727L94.9971 207.001H292.991V245H28.6658V207.001L226.66 48.6727H28.6658V10.6738ZM565.553 142.67C588.552 146.336 600.885 161.336 600.885 185.335V245H558.553V195.668C558.553 172.002 552.553 166.002 525.888 166.002H380.892V245H338.227V10.6738H513.221C567.886 10.6738 603.885 31.0065 603.885 81.3383C603.885 113.337 589.552 132.67 565.553 142.67ZM502.222 48.3393H380.892V128.67H502.222C526.554 128.67 558.22 128.67 558.22 88.3381C558.22 48.3393 526.554 48.3393 502.222 48.3393ZM903.941 204.335V10.6738H946.606V245H885.608L697.614 51.3393V245H654.949V10.6738H715.947L903.941 204.335Z"/><path d="M1035.62 171.817C1035.62 187.667 1039.8 200.305 1048.15 209.73C1056.72 219.154 1070 226.009 1087.99 230.293C1105.98 234.362 1129.97 236.397 1159.96 236.397C1195.52 236.397 1221.86 232.649 1239 225.152C1256.13 217.441 1264.7 204.696 1264.7 186.918C1264.7 174.923 1261.28 166.034 1254.42 160.25C1247.78 154.467 1236.86 150.397 1221.65 148.041C1206.66 145.685 1182.88 143.543 1150.32 141.615C1117.76 139.687 1092.6 136.582 1074.82 132.298C1057.25 127.799 1044.62 121.159 1036.9 112.377C1029.41 103.595 1025.66 91.4931 1025.66 76.0709C1025.66 54.0086 1035.62 38.4793 1055.54 29.4831C1075.67 20.2726 1106.73 15.6674 1148.71 15.6674C1190.7 15.6674 1222.18 22.0933 1243.18 34.9451C1264.17 47.5827 1274.66 67.0746 1274.66 93.4208H1255.06C1255.06 78.2129 1250.89 66.2178 1242.53 57.4358C1234.18 48.4395 1221.76 42.1207 1205.26 38.4793C1188.98 34.6238 1167.99 32.696 1142.29 32.696C1118.73 32.696 1099.88 34.1954 1085.74 37.1942C1071.82 39.9787 1061.54 44.584 1054.9 51.0099C1048.47 57.4358 1045.26 66.0036 1045.26 76.7135C1045.26 88.7085 1048.47 97.8119 1054.9 104.024C1061.54 110.021 1072.03 114.412 1086.38 117.197C1100.73 119.981 1122.05 122.337 1150.32 124.265C1185.88 126.621 1212.33 129.299 1229.68 132.298C1247.03 135.082 1260.42 140.651 1269.84 149.005C1279.48 157.144 1284.3 169.568 1284.3 186.275C1284.3 211.336 1273.48 228.793 1251.85 238.646C1230.22 248.499 1198.84 253.426 1157.71 253.426C1125.58 253.426 1099.24 250.963 1078.67 246.036C1058.32 240.895 1042.79 232.435 1032.08 220.654C1021.59 208.659 1016.23 192.38 1016.02 171.817H1035.62ZM1558.37 22.0933V39.1219L1438.2 39.1219V247L1419.57 247V39.1219L1299.4 39.1219V22.0933L1558.37 22.0933ZM1869.12 137.438C1869.12 173.852 1858.95 202.34 1838.6 222.903C1818.46 243.252 1785.05 253.426 1738.35 253.426C1691.66 253.426 1658.24 243.252 1638.11 222.903C1617.98 202.34 1607.91 173.852 1607.91 137.438V22.0933L1626.54 22.0933V137.438C1626.54 166.783 1634.36 190.666 1650 209.087C1665.85 227.294 1695.3 236.397 1738.35 236.397C1781.62 236.397 1811.07 227.294 1826.71 209.087C1842.56 190.666 1850.49 166.783 1850.49 137.438V22.0933L1869.12 22.0933V137.438ZM2066.49 22.0933C2087.49 22.0933 2106.55 26.2701 2123.69 34.6238C2140.82 42.9775 2154.53 55.6151 2164.81 72.5366C2175.09 89.4582 2180.23 110.128 2180.23 134.547C2180.23 158.965 2175.09 179.635 2164.81 196.557C2154.53 213.478 2140.82 226.116 2123.69 234.469C2106.55 242.823 2087.49 247 2066.49 247L1925.12 247V22.0933L2066.49 22.0933ZM2057.82 229.971C2090.59 229.971 2115.87 222.046 2133.65 206.195C2151.64 190.131 2160.63 166.248 2160.63 134.547C2160.63 102.846 2151.64 79.0697 2133.65 63.2191C2115.87 47.1543 2090.59 39.1219 2057.82 39.1219L1943.76 39.1219V229.971L2057.82 229.971ZM2229.48 22.0933L2248.11 22.0933V247H2229.48V22.0933ZM2435.33 253.426C2405.99 253.426 2380.93 248.606 2360.15 238.968C2339.59 229.115 2323.95 215.192 2313.24 197.199C2302.53 179.207 2297.17 158.215 2297.17 134.225C2297.17 110.235 2302.53 89.3511 2313.24 71.5728C2323.95 53.7944 2339.59 40.0858 2360.15 30.447C2380.93 20.5939 2405.99 15.6674 2435.33 15.6674C2464.46 15.6674 2489.42 20.5939 2510.19 30.447C2530.97 40.0858 2546.71 53.9015 2557.42 71.8941C2568.13 89.6724 2573.49 110.45 2573.49 134.225C2573.49 158.215 2568.13 179.207 2557.42 197.199C2546.71 214.978 2530.97 228.793 2510.19 238.646C2489.42 248.499 2464.46 253.426 2435.33 253.426ZM2435.33 236.397C2459.96 236.397 2481.17 232.328 2498.95 224.188C2516.73 215.834 2530.22 204.054 2539.43 188.846C2548.86 173.423 2553.57 155.217 2553.57 134.225C2553.57 113.234 2548.86 95.1344 2539.43 79.9264C2530.22 64.7185 2516.73 53.0447 2498.95 44.9053C2481.38 36.7658 2460.18 32.696 2435.33 32.696C2410.49 32.696 2389.17 36.7658 2371.39 44.9053C2353.62 53.0447 2340.01 64.7185 2330.59 79.9264C2321.38 95.1344 2316.77 113.234 2316.77 134.225C2316.77 155.431 2321.38 173.745 2330.59 189.167C2340.01 204.375 2353.62 216.049 2371.39 224.188C2389.17 232.328 2410.49 236.397 2435.33 236.397Z"/></symbol></svg>
+
+<a class="skip-link" href="#main">Vai al contenuto</a>
+
+<header class="nav">
+  <nav class="wrap nav__inner" aria-label="Principale">
+    <a class="nav__brand" href="index.html" aria-label="ZRNSTUDIO, torna alla home"><svg class="logo logo--nav" viewBox="0 0 2602 304" fill="currentColor" aria-hidden="true" focusable="false"><use href="#zrn-logo"/></svg></a>
+    <ul class="nav__links">
+      <li class="nav__menu" id="nav-menu">
+        <a class="nav__trigger" href="index.html#top" aria-haspopup="true" aria-expanded="false" aria-controls="nav-flyout">Home</a>
+        <!-- Pannello a comparsa (hover su desktop, tocco su mobile) -->
+        <div class="flyout" id="nav-flyout">
+          <div class="flyout__inner">
+            <div class="flyout__col flyout__col--main">
+              <h2 class="flyout__title">Esplora</h2>
+              <ul class="flyout__big">
+                <li><a href="index.html#top">Panoramica</a></li>
+                <li><a href="index.html#macchina">La macchina</a></li>
+                <li><a href="index.html#ugelli">Gli ugelli</a></li>
+                <li><a href="index.html#materiali">Materiali</a></li>
+                <li><a href="index.html#prezzi">Prezzi</a></li>
+                <li><a href="index.html#come-funziona">Come funziona</a></li>
+                <li><a href="index.html#collaboratori">Collaboratori</a></li>
+              </ul>
+            </div>
+            <div class="flyout__col">
+              <h2 class="flyout__title">Link rapidi</h2>
+              <ul class="flyout__small">
+                <li><a href="index.html#stima">Stima dal tuo file</a></li>
+                <li><a href="index.html#prezzi">Listino prezzi</a></li>
+                <li><a href="mailto:zirgiangi@gmail.com?subject=Stampa%203D%20%E2%80%93%20richiesta%20dal%20sito&amp;body=Ciao%20Gian%20Gabriele%21%20Ho%20visto%20il%20tuo%20sito%20e%20vorrei%20stampare%20una%20cosa.">Scrivimi una email</a></li>
+              </ul>
+            </div>
+            <div class="flyout__col">
+              <h2 class="flyout__title">ZRNSTUDIO</h2>
+              <ul class="flyout__small">
+                <li><a href="chi-sono.html">Contatto</a></li>
+                <li><a href="https://www.instagram.com/zironidesign/" target="_blank" rel="noopener">Instagram</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li><a class="nav__link" href="chi-sono.html">Contatto</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+
+<main id="main" class="ct">
+  <article class="lg" aria-labelledby="lg-title">
+    <h1 class="ct-title" id="lg-title">Privacy</h1>
+    <p class="ct-lead">Quali dati mi arrivano, perché, per quanto li tengo e cosa puoi chiedermi. In breve: pochi, solo per risponderti e fare il lavoro</p>
+
+    <h2>Chi tratta i dati</h2>
+    <p>Io, Gian Gabriele Zironi, Pianoro (BO). ZRNSTUDIO è il nome del mio progetto, non un'impresa registrata. Per qualsiasi cosa scrivimi a <a href="mailto:zirgiangi@gmail.com">zirgiangi@gmail.com</a></p>
+
+    <h2>Cosa raccolgo e perché</h2>
+    <div class="lg-box">
+      <h3>Quando mi scrivi</h3>
+      <p>Il tuo nome, l'indirizzo email, quello che scrivi e i file che alleghi</p>
+      <p>Perché: risponderti, farti il preventivo e, se decidi di procedere, stampare e consegnarti il pezzo</p>
+      <p>Base giuridica: misure precontrattuali e contratto (art. 6.1.b GDPR)</p>
+      <p>Quanto li tengo: il tempo che serve a chiudere la richiesta e il lavoro, poi al massimo 24 mesi per eventuali rifacimenti o domande. I dati che finiscono sulla ricevuta li conservo 10 anni, perché lo chiede la legge fiscale (art. 6.1.c GDPR, art. 2220 c.c.)</p>
+    </div>
+    <div class="lg-box">
+      <h3>Quando usi la stima dal file</h3>
+      <p>Il file viene letto solo dal tuo browser, sul tuo dispositivo: a me non arriva nulla. Se carichi un file STEP, il browser scarica un lettore gratuito da jsDelivr, che vede il tuo indirizzo IP come qualsiasi sito. Il file però non lascia il tuo dispositivo</p>
+    </div>
+    <div class="lg-box">
+      <h3>Quando premi «Mandamelo via email»</h3>
+      <p>Solo in quel caso il file viene caricato in una cartella privata del mio Google Drive, per poterti mandare il link nella email. Lo uso solo per il preventivo e la stampa (art. 6.1.b GDPR)</p>
+      <p>Quanto lo tengo: le cartelle si cancellano da sole dopo 14 giorni, o prima se il file l'ho già salvato per il lavoro</p>
+    </div>
+    <div class="lg-box">
+      <h3>Quando apri il sito</h3>
+      <p>Il sito è ospitato su GitHub Pages: GitHub, come ogni hosting, può registrare l'indirizzo IP e i dati tecnici della visita per tenere il servizio sicuro (legittimo interesse, art. 6.1.f GDPR). Io non uso statistiche, pubblicità né profilazione</p>
+      <p>La mappa nella pagina Contatto si carica solo se premi «Mostra la mappa»: in quel momento il browser si collega a jsDelivr e OpenFreeMap</p>
+    </div>
+
+    <h2>Con chi li condivido</h2>
+    <p>Con nessuno per fini suoi. Uso solo i servizi che servono a far funzionare le cose: Google (Gmail e Drive), GitHub (hosting), jsDelivr e OpenFreeMap (solo come detto sopra). Google e GitHub possono trattare i dati anche negli Stati Uniti, con le garanzie previste dal GDPR (EU-US Data Privacy Framework e clausole contrattuali standard). Se clicchi i link a Instagram o Apple Mappe vai sui loro siti, con le loro regole</p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedermi in qualsiasi momento di vedere i tuoi dati, correggerli, cancellarli, limitarne l'uso, averne una copia o opporti al trattamento (artt. 15–22 GDPR). Basta una email a <a href="mailto:zirgiangi@gmail.com">zirgiangi@gmail.com</a>: ti rispondo entro un mese. Se pensi che abbia sbagliato qualcosa, puoi fare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a></p>
+    <p>Darmi i dati non è obbligatorio, ma senza un'email non riesco a risponderti. Nessuna decisione viene presa in automatico</p>
+
+    <small>Ultimo aggiornamento: 16 dicembre 2026 · Vedi anche la <a href="cookie.html">cookie policy</a></small>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="footer__wrap">
+    <section class="footer__notes" aria-label="Note">
+      <p>* Le stime dal tuo file sono indicative: il prezzo vero te lo confermo via email prima di accendere la&nbsp;stampante</p>
+      <ol>
+        <li>Progettazione, finiture e spedizioni non sono incluse nel&nbsp;listino</li>
+        <li>Le scorte dei filamenti cambiano spesso: se un colore ti serve davvero, chiedimelo&nbsp;prima</li>
+      </ol>
+      <p>Il file che carichi per la stima resta sul tuo dispositivo. Esce solo se premi «Mandamelo via email»: in quel caso finisce in una cartella privata del mio Google Drive, come spiego nella <a href="privacy.html">privacy</a></p>
+      <p>Lavoro con prestazione occasionale, senza partita IVA: i prezzi sono compensi lordi, senza IVA, e ti rilascio una ricevuta. Se sei un'azienda o un professionista (sostituto d'imposta) sulla ricevuta c'è la ritenuta d'acconto del 20%, che trattieni e versi tu. Sopra i 77,47&nbsp;€ si aggiunge la marca da bollo da 2&nbsp;€</p>
+      <p>Ogni pezzo è fatto su misura per te: per questo non c'è il diritto di recesso (art. 59, lett. c, Codice del Consumo). Se però il pezzo non è conforme a quello che abbiamo concordato, lo rifaccio a costo&nbsp;zero</p>
+    </section>
+    <nav class="footer__cols" aria-label="Mappa del sito">
+      <div>
+        <h3 class="footer__title">Stampa</h3>
+        <ul>
+          <li><a href="index.html#macchina">La macchina</a></li>
+          <li><a href="index.html#ugelli">Ugelli</a></li>
+          <li><a href="index.html#materiali">Materiali</a></li>
+          <li><a href="index.html#prezzi">Prezzi</a></li>
+          <li><a href="index.html#stima">Stima dal tuo file</a></li>
+          <li><a href="index.html#come-funziona">Come funziona</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">Contatti</h3>
+        <ul>
+          <li><a href="mailto:zirgiangi@gmail.com">Email</a></li>
+          <li><a href="https://www.instagram.com/zironidesign/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="chi-sono.html">Contatto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__title">ZRNSTUDIO</h3>
+        <ul>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="index.html#collaboratori">Collaboratori</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="cookie.html">Cookie</a></li>
+          <li><span>Pianoro, Bologna</span></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="footer__legal">
+      <div class="footer__id">
+        <p>© <span id="year">2026</span> Gian Gabriele Zironi · ZRNSTUDIO è il nome del mio progetto, non un'impresa registrata</p>
+        <p>Prestazione occasionale · nessuna partita IVA<span class="footer__cf" hidden> · C.F. INSERISCI-CODICE-FISCALE</span> · <a href="mailto:zirgiangi@gmail.com">zirgiangi@gmail.com</a></p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookie.html">Cookie</a></li>
+        <li><a href="chi-sono.html">Contatto</a></li>
+        <li><span>Italia</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.body.classList.remove("no-js");
+  document.getElementById("year").textContent = new Date().getFullYear();
+  /* ---------- Navbar: pannello "Home" ---------- */
+  (function navFlyout() {
+    const nav = document.querySelector(".nav"), menu = document.getElementById("nav-menu");
+    if (!nav || !menu) return;
+    const trig = menu.querySelector(".nav__trigger"), fly = document.getElementById("nav-flyout"), scrim = document.getElementById("nav-scrim");
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let timer;
+    const isOpen = () => nav.classList.contains("is-open");
+    const open = () => { clearTimeout(timer); nav.classList.add("is-open"); document.documentElement.classList.add("menu-open"); trig.setAttribute("aria-expanded", "true"); };
+    const close = () => { clearTimeout(timer); nav.classList.remove("is-open"); document.documentElement.classList.remove("menu-open"); trig.setAttribute("aria-expanded", "false"); };
+    menu.addEventListener("mouseenter", () => { if (canHover.matches) { clearTimeout(timer); timer = setTimeout(open, 60); } });
+    menu.addEventListener("mouseleave", () => { if (canHover.matches) { clearTimeout(timer); timer = setTimeout(close, 200); } });
+    // Su touch il primo tocco apre il pannello; con il mouse "Home" porta alla home
+    trig.addEventListener("click", (e) => { if (!canHover.matches) { e.preventDefault(); isOpen() ? close() : open(); } else close(); });
+    trig.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") { e.preventDefault(); open(); setTimeout(() => { const f = fly.querySelector("a"); if (f) f.focus(); }, 40); } });
+    menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget)) close(); });
+    fly.addEventListener("focusin", open);
+    trig.addEventListener("focus", () => { if (trig.matches(":focus-visible")) open(); }); // da tastiera: Tab entra nel pannello
+    fly.addEventListener("click", (e) => { if (e.target.closest("a")) close(); });
+    scrim.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { close(); trig.focus(); } });
+  })();
+
+})();
+</script>
+<script>
+(function () {
+  /* ---------- Niente vedove: ultime due parole sempre insieme ---------- */
+  function noWidows(root) {
+    const SEL = "p, li, dd, small, figcaption, .mat__note, .prow__note, .hero__sub, .section__lead";
+    (root || document).querySelectorAll(SEL).forEach((el) => {
+      if (el.dataset.nw || el.querySelector("p, li, ul, ol, div")) return;
+      el.dataset.nw = "1";
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = []; let n; while ((n = walker.nextNode())) if (n.data.trim()) nodes.push(n);
+      if (!nodes.length) return;
+      const words = el.textContent.trim().split(/\s+/);
+      if (words.length < 4) return;
+      const last = nodes[nodes.length - 1];
+      const m = last.data.match(/^([\s\S]*\S)\s+(\S{1,14}\s*)$/);
+      if (m) last.data = m[1] + "\u00a0" + m[2];
+      else if (/^\s*\S+\s*$/.test(last.data) && nodes.length > 1) {      /* ultima parola in un nodo a sé (es. dentro un link) */
+        const prev = nodes[nodes.length - 2]; prev.data = prev.data.replace(/\s+$/, "\u00a0");
+      }
+    });
+  }
+  noWidows();
+  new MutationObserver((list) => list.forEach((r) => r.addedNodes.forEach((nd) => nd.nodeType === 1 && noWidows(nd.parentNode || nd))))
+    .observe(document.body, { childList: true, subtree: true });
+
+})();
+</script>
+</body>
+</html>
