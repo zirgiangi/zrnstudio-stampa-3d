@@ -1,13 +1,13 @@
 {
  "version": 1,
- "updatedAt": "2026-12-16T12:32:28.437Z",
+ "updatedAt": "2026-12-21T13:23:18.848Z",
  "brands": [
   {
    "id": "bambu-lab",
    "name": "Bambu Lab",
    "website": "https://bambulab.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "github.com/bambulab/BambuStudio · filaments_color_codes.json (colori e hex ufficiali)",
    "popularity": 1,
    "materials": [
@@ -4981,7 +4981,7 @@
    "name": "eSUN",
    "website": "https://www.esun3d.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "esun3d.com pagine prodotto (Magento, colori e hex ufficiali)",
    "popularity": 2,
    "materials": [
@@ -9996,7 +9996,7 @@
    "name": "Polymaker",
    "website": "https://shop.polymaker.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "shop.polymaker.com/products.json (Shopify)",
    "popularity": 3,
    "materials": [
@@ -19055,7 +19055,7 @@
    "name": "Prusament",
    "website": "https://www.prusa3d.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "prusament.com/materials (pagine delle linee)",
    "popularity": 4,
    "materials": [
@@ -36034,7 +36034,7 @@
    "name": "Sunlu",
    "website": "https://store.sunlu.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "store.sunlu.com/products.json (Shopify)",
    "popularity": 6,
    "materials": [
@@ -41606,6 +41606,20 @@
        "verified": true,
        "source": "auto",
        "addedAt": "2026-12-14T23:06:41.833Z"
+      },
+      {
+       "id": "sunlu/basic-collection/dlz-eu-sl-pla-pbl-1kg",
+       "name": "Pastel Blue",
+       "sku": "DLZ-EU-SL-PLA-PBL-1KG",
+       "hex": "#A7CEDD",
+       "hexSource": "swatch",
+       "finish": "glossy",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/PLA_Pastel_Pastel_Blue_1KG_SUNLU.jpg?v=1789497051",
+       "url": "https://store.sunlu.com/products/sunlu-basic-filament-collection-pla-series-petg-pla-matte-pla-meta-from-everyday-prints-to-pro-results?variant=53898296328474",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-21T13:23:18.848Z"
       }
      ]
     },
@@ -46800,7 +46814,7 @@
    "name": "Geeetech",
    "website": "https://www.geeetech.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "www.geeetech.com/products.json (Shopify)",
    "popularity": 7,
    "materials": [
@@ -47082,12 +47096,12 @@
       {
        "id": "geeetech/pla/de39-71191",
        "name": "Sand Gold",
-       "sku": "DE39-71191",
+       "sku": "7-1191",
        "hex": "#CA9A6C",
        "hexSource": "swatch",
        "finish": "glossy",
-       "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-pla-3d-printer-filament-175mm-1kg-spool-6-rolls-bundle-6661853.jpg?v=1783415004",
-       "url": "https://www.geeetech.com/products/pla-filament-1-75mm-1kg-spool-3d-printer-filament-6kg-6rolls?variant=48910271054072",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-pla-3d-printer-filament-175mm-1kg-spool-6564527.jpg?v=1782872185",
+       "url": "https://www.geeetech.com/products/pla-3d-printer-filament-1-75mm-1kg-spool-50-rolls-bundle?variant=68871817462008",
        "discontinued": false,
        "verified": true,
        "source": "auto",
@@ -47382,7 +47396,7 @@
        "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-petg-3d-printer-filament-175mm-1kg-spool-6948636.jpg?v=1794464206",
-       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-spool-100-rolls-bundle?variant=67789444284664",
+       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-spool-50-rolls-bundle?variant=68872498577656",
        "discontinued": false,
        "verified": true,
        "source": "auto"
@@ -47420,8 +47434,8 @@
        "hex": "#955E91",
        "hexSource": "swatch",
        "finish": "glossy",
-       "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/PETG_pink_12.png?v=1794992210",
-       "url": "https://www.geeetech.com/products/petg-filament-1-75mm-1kg-spool-3d-printer-filament-12kg-12-rolls?variant=67924569981176",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-petg-3d-printer-filament-175mm-1kg-spool-9607001.jpg?v=1794992246",
+       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-spool-50-rolls-bundle?variant=68872570863864",
        "discontinued": false,
        "verified": true,
        "source": "auto",
@@ -47430,12 +47444,12 @@
       {
        "id": "geeetech/petg/700-001-1742",
        "name": "Skin",
-       "sku": "700-001-1742",
+       "sku": "71742",
        "hex": "#78635B",
        "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-petg-3d-printer-filament-175mm-1kg-spool-2091067.jpg?v=1794464170",
-       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll?variant=48411099758840",
+       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-spool-50-rolls-bundle?variant=68872645312760",
        "discontinued": false,
        "verified": true,
        "source": "auto",
@@ -47444,12 +47458,12 @@
       {
        "id": "geeetech/petg/700-001-1321",
        "name": "Silver",
-       "sku": "700-001-1321",
+       "sku": "7-1321",
        "hex": "#5D6A74",
        "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-petg-3d-printer-filament-175mm-1kg-spool-9920561.jpg?v=1782872179",
-       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll?variant=48411099889912",
+       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-spool-50-rolls-bundle?variant=68872383660280",
        "discontinued": false,
        "verified": true,
        "source": "auto",
@@ -47472,12 +47486,12 @@
       {
        "id": "geeetech/petg/700-001-2207",
        "name": "Army Green",
-       "sku": "700-001-2207",
+       "sku": "72207",
        "hex": "#29352A",
        "hexSource": "swatch",
        "finish": "glossy",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/PETG_army_green.jpg?v=1791617095",
-       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll?variant=67613943333112",
+       "url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-spool-50-rolls-bundle?variant=68872867152120",
        "discontinued": false,
        "verified": true,
        "source": "auto",
@@ -47824,10 +47838,11 @@
        "finish": "silk",
        "imageUrl": "https://cdn.shopify.com/s/files/1/0828/0581/7592/files/geeetech-pla-silk-3d-printer-filament-175mm-1kg-spool-1386858.jpg?v=1782872180",
        "url": "https://www.geeetech.com/products/pla-silk-3d-printer-filament-1-75mm-1kg-roll?variant=48411001192696",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z"
+       "addedAt": "2026-12-05T08:37:52.059Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "geeetech/pla-silk/700-001-1235",
@@ -49639,7 +49654,7 @@
    "name": "Creality",
    "website": "https://www.creality.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "store.creality.com sitemap + pagine prodotto",
    "popularity": 8,
    "materials": [
@@ -52233,7 +52248,7 @@
    "name": "Overture",
    "website": "https://overture3d.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "overture3d.com/products.json (Shopify)",
    "popularity": 9,
    "materials": [
@@ -53994,7 +54009,7 @@
    "name": "Eryone",
    "website": "https://eryone3d.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "eryone3d.com/products.json (Shopify)",
    "popularity": 10,
    "materials": [
@@ -59986,10 +60001,10 @@
        "id": "eryone/pla-luminous/b0108055",
        "name": "US (TO US ONLY) / PLA-Glow in the Dark Pink-Pink Line",
        "sku": "B0108055",
-       "hex": "#E8792F",
+       "hex": "#E97A2F",
        "hexSource": "swatch",
        "finish": "glow",
-       "imageUrl": "https://cdn.shopify.com/s/files/1/0252/0412/9841/files/1_8a869de5-a620-43fe-9fe0-2d4a7fec1f16.png?v=1797409210",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0252/0412/9841/files/1_8a869de5-a620-43fe-9fe0-2d4a7fec1f16.png?v=1797480011",
        "url": "https://eryone3d.com/products/glow-in-the-dark-pla?variant=69232680993134",
        "discontinued": false,
        "verified": true,
@@ -60000,10 +60015,10 @@
        "id": "eryone/pla-luminous/b0108050",
        "name": "US (TO US ONLY) / PLA-Glow in the Dark Green-Green Line",
        "sku": "B0108050",
-       "hex": "#75C54E",
+       "hex": "#76C64F",
        "hexSource": "swatch",
        "finish": "glow",
-       "imageUrl": "https://cdn.shopify.com/s/files/1/0252/0412/9841/files/1_69920d58-6bb0-49db-b214-e6d51a668258.png?v=1797409317",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0252/0412/9841/files/1_69920d58-6bb0-49db-b214-e6d51a668258.png?v=1797480011",
        "url": "https://eryone3d.com/products/glow-in-the-dark-pla?variant=69232681025902",
        "discontinued": false,
        "verified": true,
@@ -60014,10 +60029,10 @@
        "id": "eryone/pla-luminous/b0108049",
        "name": "US (TO US ONLY) / PLA-Glow in the Dark Blue-Blue Line",
        "sku": "B0108049",
-       "hex": "#60BECA",
+       "hex": "#61BFCC",
        "hexSource": "swatch",
        "finish": "glow",
-       "imageUrl": "https://cdn.shopify.com/s/files/1/0252/0412/9841/files/1_6d32d208-a649-4e34-b9b0-5331e3ef2d3a.png?v=1797409413",
+       "imageUrl": "https://cdn.shopify.com/s/files/1/0252/0412/9841/files/1_6d32d208-a649-4e34-b9b0-5331e3ef2d3a.png?v=1797480011",
        "url": "https://eryone3d.com/products/glow-in-the-dark-pla?variant=69232681058670",
        "discontinued": false,
        "verified": true,
@@ -60763,7 +60778,7 @@
    "name": "Kingroon",
    "website": "https://kingroon.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "kingroon.com/products.json (Shopify)",
    "popularity": 11,
    "materials": [
@@ -63815,7 +63830,7 @@
    "name": "Anycubic",
    "website": "https://www.anycubic.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "store.anycubic.com/products.json (Shopify)",
    "popularity": 12,
    "materials": [
@@ -67251,7 +67266,7 @@
    "name": "Jayo",
    "website": "https://jayo3d.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "jayo3d.com/products.json (Shopify)",
    "popularity": 13,
    "materials": [
@@ -67410,7 +67425,7 @@
    "name": "ColorFabb",
    "website": "https://colorfabb.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "colorfabb.com/filaments (un prodotto per colore)",
    "popularity": 14,
    "materials": [
@@ -69855,7 +69870,7 @@
    "name": "Fiberlogy",
    "website": "https://fiberlogy.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "fiberlogy.com Store API (WooCommerce)",
    "popularity": 15,
    "materials": [
@@ -76251,7 +76266,7 @@
    "name": "Extrudr",
    "website": "https://extrudr.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "extrudr.com pagine prodotto (schema.org ProductGroup)",
    "popularity": 16,
    "materials": [
@@ -77772,7 +77787,7 @@
      "type": "PLA",
      "weightG": 1100,
      "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-     "discontinued": true,
+     "discontinued": false,
      "source": "auto",
      "colors": [
       {
@@ -77784,11 +77799,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400027-3840px-pla_high_speed_black-0377_80fc97a9.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400010",
@@ -77799,11 +77813,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400010-3840px-pla_high_speed_white-0396_7b8722bd.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400270",
@@ -77814,11 +77827,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400270-3840px-pla_high_speed_neon_green-0387_b399ae55.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400287",
@@ -77829,11 +77841,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400287-3840px-pla_high_speed_neon_orange-0388_613eda02.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400300",
@@ -77844,11 +77855,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400300-3840px-pla_high_speed_neon_yellow-0389_7710d6b4.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400263",
@@ -77859,11 +77869,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400263-3840px-pla_high_speed_hellfire_red-0380_1a392420.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400140",
@@ -77874,11 +77883,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400140-3840px-pla_high_speed_navy_blue-0386_5eef349c.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400065",
@@ -77889,11 +77897,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400065-3840px-pla_high_speed_anthracite-0376_ad26b6e5.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400058",
@@ -77904,11 +77911,10 @@
        "finish": "metal",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400058-3840px-pla_high_speed_metallic-0382_0b06a2df.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400089",
@@ -77919,11 +77925,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400089-3840px-pla_high_speed_silver-0394_e309bb4d.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400041",
@@ -77934,11 +77939,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400041-3840px-pla_high_speed_grey-0379_289b5d1b.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400430",
@@ -77949,11 +77953,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400430-3840px-pla_high_speed_military_beige-0383_9dbeb13f.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400164",
@@ -77964,11 +77967,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400164-3840px-pla_high_speed_yellow-0397_ec3e5bfb.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400171",
@@ -77979,11 +77981,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400171-3840px-pla_high_speed_orange-0390_3aeeb5e5.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400157",
@@ -77994,11 +77995,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400157-3840px-pla_high_speed_red-0393_661b27a7.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400232",
@@ -78009,11 +78009,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400232-3840px-pla_high_speed_light_blue-0381_03d5508e.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400201",
@@ -78024,11 +78023,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400201-3840px-pla_high_speed_turquoise-0395_142d4fe6.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400256",
@@ -78039,11 +78037,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400256-3840px-pla_high_speed_military_green-0385_baf816d7.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400447",
@@ -78054,11 +78051,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400447-3840px-pla_high_speed_military_dark_green-0384_adc932ae.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400225",
@@ -78069,11 +78065,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400225-3840px-pla_high_speed_brown-0378_9b34c267.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400454",
@@ -78084,11 +78079,10 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400454-3840px-pla_high_speed_pastel_green-0392_96153986.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       },
       {
        "id": "extrudr/pla-hs/9010241400461",
@@ -78099,14 +78093,12 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400461-3840px-pla_high_speed_pastel_blue-0391_814c8f45.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": true,
+       "discontinued": false,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-05T08:37:52.059Z",
-       "discontinuedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-05T08:37:52.059Z"
       }
-     ],
-     "discontinuedAt": "2026-12-13T12:12:48.420Z"
+     ]
     },
     {
      "id": "extrudr/greentec-pro-cf",
@@ -80007,7 +79999,7 @@
      "type": "PLA",
      "weightG": 1100,
      "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-     "discontinued": false,
+     "discontinued": true,
      "source": "auto",
      "colors": [
       {
@@ -80019,10 +80011,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400027-3840px-pla_high_speed_black-0377_80fc97a9.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400010",
@@ -80033,10 +80026,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400010-3840px-pla_high_speed_white-0396_7b8722bd.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400270",
@@ -80047,10 +80041,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400270-3840px-pla_high_speed_neon_green-0387_b399ae55.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400287",
@@ -80061,10 +80056,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400287-3840px-pla_high_speed_neon_orange-0388_613eda02.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400300",
@@ -80075,10 +80071,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400300-3840px-pla_high_speed_neon_yellow-0389_7710d6b4.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400263",
@@ -80089,10 +80086,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400263-3840px-pla_high_speed_hellfire_red-0380_1a392420.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400140",
@@ -80103,10 +80101,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400140-3840px-pla_high_speed_navy_blue-0386_5eef349c.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400065",
@@ -80117,10 +80116,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400065-3840px-pla_high_speed_anthracite-0376_ad26b6e5.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400058",
@@ -80131,10 +80131,11 @@
        "finish": "metal",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400058-3840px-pla_high_speed_metallic-0382_0b06a2df.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400089",
@@ -80145,10 +80146,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400089-3840px-pla_high_speed_silver-0394_e309bb4d.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400041",
@@ -80159,10 +80161,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400041-3840px-pla_high_speed_grey-0379_289b5d1b.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400430",
@@ -80173,10 +80176,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400430-3840px-pla_high_speed_military_beige-0383_9dbeb13f.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400164",
@@ -80187,10 +80191,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400164-3840px-pla_high_speed_yellow-0397_ec3e5bfb.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400171",
@@ -80201,10 +80206,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400171-3840px-pla_high_speed_orange-0390_3aeeb5e5.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400157",
@@ -80215,10 +80221,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400157-3840px-pla_high_speed_red-0393_661b27a7.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400232",
@@ -80229,10 +80236,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400232-3840px-pla_high_speed_light_blue-0381_03d5508e.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400201",
@@ -80243,10 +80251,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400201-3840px-pla_high_speed_turquoise-0395_142d4fe6.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400256",
@@ -80257,10 +80266,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400256-3840px-pla_high_speed_military_green-0385_baf816d7.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400447",
@@ -80271,10 +80281,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400447-3840px-pla_high_speed_military_dark_green-0384_adc932ae.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400225",
@@ -80285,10 +80296,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400225-3840px-pla_high_speed_brown-0378_9b34c267.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400454",
@@ -80299,10 +80311,11 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400454-3840px-pla_high_speed_pastel_green-0392_96153986.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       },
       {
        "id": "extrudr/pla-high-speed/9010241400461",
@@ -80313,12 +80326,14 @@
        "finish": "glossy",
        "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241400461-3840px-pla_high_speed_pastel_blue-0391_814c8f45.png&w=1200&q=75",
        "url": "https://extrudr.com/en/inlt/products/pla-hs/",
-       "discontinued": false,
+       "discontinued": true,
        "verified": true,
        "source": "auto",
-       "addedAt": "2026-12-13T12:12:48.420Z"
+       "addedAt": "2026-12-13T12:12:48.420Z",
+       "discontinuedAt": "2026-12-21T13:23:18.848Z"
       }
-     ]
+     ],
+     "discontinuedAt": "2026-12-21T13:23:18.848Z"
     },
     {
      "id": "extrudr/xpetg-cf",
@@ -80344,6 +80359,59 @@
        "addedAt": "2026-12-13T12:12:48.420Z"
       }
      ]
+    },
+    {
+     "id": "extrudr/pla-galaxy",
+     "name": "PLA Galaxy",
+     "type": "PLA",
+     "weightG": 1100,
+     "url": "https://extrudr.com/en/inlt/products/pla-galaxy/",
+     "discontinued": false,
+     "source": "auto",
+     "colors": [
+      {
+       "id": "extrudr/pla-galaxy/9010241601660",
+       "name": "Wizard Purple",
+       "sku": "9010241601660",
+       "hex": "#6A3FA0",
+       "hexSource": "approx",
+       "finish": "galaxy",
+       "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241601660-pla_galaxy-wizard_purple-175_v5_d74cf41c.png&w=1200&q=75",
+       "url": "https://extrudr.com/en/inlt/products/pla-galaxy/",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-21T13:23:18.848Z"
+      },
+      {
+       "id": "extrudr/pla-galaxy/9010241601653",
+       "name": "Black Gold",
+       "sku": "9010241601653",
+       "hex": "#D4AF37",
+       "hexSource": "approx",
+       "finish": "galaxy",
+       "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241601653-pla_galaxy-black_gold-175_65eadcb8.png&w=1200&q=75",
+       "url": "https://extrudr.com/en/inlt/products/pla-galaxy/",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-21T13:23:18.848Z"
+      },
+      {
+       "id": "extrudr/pla-galaxy/9010241601677",
+       "name": "Black Silver",
+       "sku": "9010241601677",
+       "hex": "#C0C0C0",
+       "hexSource": "approx",
+       "finish": "galaxy",
+       "imageUrl": "https://extrudr.com/_next/image/?url=https%3A%2F%2Fs3.extrudr.com%2Fextrudr-media%2Fproducts%2F9010241601677-pla_galaxy-black_silver-175_1_e3a5e28e.png&w=1200&q=75",
+       "url": "https://extrudr.com/en/inlt/products/pla-galaxy/",
+       "discontinued": false,
+       "verified": true,
+       "source": "auto",
+       "addedAt": "2026-12-21T13:23:18.848Z"
+      }
+     ]
     }
    ]
   },
@@ -80352,7 +80420,7 @@
    "name": "Fillamentum",
    "website": "https://fillamentum.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "shop.fillamentum.com/products.json (Shopify)",
    "popularity": 17,
    "materials": [
@@ -82489,7 +82557,7 @@
    "name": "Spectrum",
    "website": "https://spectrumfilaments.com",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "us.spectrumfilaments.com/products.json (Shopify)",
    "popularity": 18,
    "materials": [
@@ -88114,7 +88182,7 @@
    "name": "Das Filament",
    "website": "https://dasfilament.de",
    "source": "auto",
-   "lastSync": "2026-12-16T12:32:28.437Z",
+   "lastSync": "2026-12-21T13:23:18.848Z",
    "syncSource": "dasfilament.de Store API (WooCommerce, hex ufficiale quando c'è)",
    "popularity": 21,
    "materials": [
